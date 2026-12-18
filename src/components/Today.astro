@@ -1,0 +1,47 @@
+---
+import { t, SEASONS } from '../i18n/ui.js';
+import { people, festivals, loc, placeName, seasonName, L } from '../lib/site.js';
+const { lang } = Astro.props;
+const ui = t(lang);
+const events = [
+  ...festivals.map((f) => ({ s: f.season, d: f.day, icon: '🎉', title: loc(f.name, lang), sub: placeName(f.place, lang), href: L(lang, 'calendario') + '#' + f.id })),
+  ...people.map((p) => ({ s: p.birthday.season, d: p.birthday.day, icon: '🎂', title: `${ui.birthdayOf} ${p.name}`, sub: loc(p.role, lang), href: L(lang, `pessoas/${p.id}`) })),
+];
+---
+<section class="card today-card">
+  <h2 style="margin-top:0">📆 {ui.today}</h2>
+  <p class="muted" style="margin-top:0">{ui.todayHelp}</p>
+  <div class="today">
+    <select id="today-season" aria-label={ui.season}>
+      {SEASONS.map((s) => <option value={s}>{seasonName(s, lang)}</option>)}
+    </select>
+    <select id="today-day" aria-label={ui.day}>
+      {Array.from({ length: 30 }, (_, i) => <option value={i + 1}>{i + 1}</option>)}
+    </select>
+  </div>
+  <div id="today-list" class="list"></div>
+  <script type="application/json" id="today-data" set:html={JSON.stringify({ events, none: ui.nothingToday })}></script>
+</section>
+<script>
+  const data = JSON.parse(document.getElementById('today-data').textContent);
+  const sSel = document.getElementById('today-season');
+  const dSel = document.getElementById('today-day');
+  const list = document.getElementById('today-list');
+  const saved = JSON.parse(localStorage.getItem('today') || '{"s":"spring","d":1}');
+  sSel.value = saved.s; dSel.value = String(saved.d);
+  function draw() {
+    const s = sSel.value, d = Number(dSel.value);
+    localStorage.setItem('today', JSON.stringify({ s, d }));
+    // Mostra o dia escolhido e o seguinte (convites acontecem na véspera).
+    const hits = data.events.filter((e) => e.s === s && (e.d === d || e.d === d + 1)).sort((a, b) => a.d - b.d);
+    list.replaceChildren();
+    if (!hits.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = data.none; list.append(p); return; }
+    for (const e of hits) {
+      const a = document.createElement('a'); a.className = 'card tile'; a.href = e.href;
+      const strong = document.createElement('strong'); strong.textContent = `${e.icon} ${e.title}` + (e.d !== d ? ` (${e.d})` : '');
+      const small = document.createElement('small'); small.className = 'muted'; small.textContent = e.sub;
+      a.append(strong, small); list.append(a);
+    }
+  }
+  sSel.addEventListener('change', draw); dSel.addEventListener('change', draw); draw();
+</script>

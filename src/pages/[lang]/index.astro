@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Today from '../../components/Today.astro';
+import { t } from '../../i18n/ui.js';
+import { L, langPaths } from '../../lib/site.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const ui = t(lang);
+const tiles = [
+  { href: 'calendario', icon: '📅', label: ui.calendar },
+  { href: 'pessoas', icon: '🧑‍🌾', label: ui.people },
+  { href: 'plantacoes', icon: '🌱', label: ui.crops },
+  { href: 'power-berries', icon: '🍓', label: ui.berries },
+  { href: 'pesca', icon: '🎣', label: ui.fishing },
+];
+---
+<Base lang={lang}>
+  <h1>🌾 {ui.siteName}</h1>
+  <p class="muted">{ui.tagline}</p>
+  <Today lang={lang} />
+  <h2>{ui.sections}</h2>
+  <div class="grid">
+    {tiles.map((x) => <a class="card tile" href={L(lang, x.href)}><span class="ico">{x.icon}</span><strong>{x.label}</strong></a>)}
+  </div>
+  <h2>📲 {ui.install}</h2>
+  <p class="muted">{ui.installHelp}</p>
+  <p class="foot">
+    {ui.sources}: <a href="https://wiki.ranchstory.farm/index.php/Harvest_Moon:_Back_to_Nature" rel="noopener">Ranch Story Wiki</a>,
+    <a href="https://almarsguides.com/retro/walkthroughs/ps1/games/harvestmoonbacktonature/" rel="noopener">Almar's Guides</a>.
+    Harvest Moon: Back to Nature © Marvelous / Natsume. Fan site, sem fins lucrativos.
+  </p>
+</Base>

@@ -1,0 +1,53 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { t, LANGS } from '../../../i18n/ui.js';
+import { people, loc, dateLabel, placeName, itemName, personById, seasonName, L } from '../../../lib/site.js';
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => people.map((p) => ({ params: { lang, id: p.id } })));
+}
+const { lang, id } = Astro.params;
+const ui = t(lang);
+const p = personById(id);
+const rival = p.rival && personById(p.rival);
+const heartColor = { purple: '💜', blue: '💙', yellow: '💛', orange: '🧡', red: '❤️' };
+const giftGroups = ['loved', 'liked', 'disliked', 'hated'].filter((g) => p.gifts?.[g]?.length);
+---
+<Base lang={lang} title={p.name} path={`pessoas/${p.id}`}>
+  <p><a href={L(lang, 'pessoas')}>← {ui.people}</a></p>
+  <h1>{p.name}</h1>
+  <p class="muted">{loc(p.role, lang)}</p>
+  <div class="card">
+    <dl class="facts">
+      <dt>🎂 {ui.birthday}</dt>
+      <dd>
+        <span class={`season s-${p.birthday.season}`}>{dateLabel(p.birthday.season, p.birthday.day, lang)}</span>
+        {p.birthday.verify && <span class="verify"> ⚠ {ui.toVerify}</span>}
+        {p.birthday.alt && <div class="muted" style="font-size:.85rem">{ui.altBirthday} {p.birthday.alt}.</div>}
+      </dd>
+      <dt>📍 {ui.lives}</dt>
+      <dd>{p.places.map((x) => <span class="pill">{placeName(x, lang)}</span>)}</dd>
+      {rival && <><dt>⚔️ {ui.rival}</dt><dd><a href={L(lang, `pessoas/${rival.id}`)}>{rival.name}</a></dd></>}
+    </dl>
+  </div>
+  {giftGroups.length > 0 && <h2>🎁 {ui.gifts}</h2>}
+  {giftGroups.map((g) => (
+    <div class={`g-${g}`} style="margin-bottom:10px">
+      <h3>{ui[g]}</h3>
+      <div class="chips">{p.gifts[g].map((i) => <span class="chip">{itemName(i, lang)}</span>)}</div>
+    </div>
+  ))}
+  {p.events?.length > 0 && (
+    <>
+      <h2>💗 {ui.heartEvents}</h2>
+      <div class="list">
+        {p.events.map((e) => (
+          <div class="card">
+            <strong>{heartColor[e.heart] || '✨'} {placeName(e.place, lang)}</strong>
+            <div>{e[lang] || e.pt}</div>
+          </div>
+        ))}
+      </div>
+    </>
+  )}
+  {p.notes && <><h2>📝 {ui.note}</h2><p>{loc(p.notes, lang)}</p></>}
+</Base>

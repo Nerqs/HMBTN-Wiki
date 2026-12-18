@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t } from '../../i18n/ui.js';
+import { berries, loc, placeName, langPaths } from '../../lib/site.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const ui = t(lang);
+const intro = {
+  pt: 'Cada Power Berry aumenta sua energia máxima. Marque as que já pegou: fica salvo neste aparelho.',
+  en: 'Each Power Berry raises your max stamina. Tick the ones you have: saved on this device.',
+  es: 'Cada Power Berry aumenta tu energía máxima. Marca las que ya tienes: se guarda en este dispositivo.',
+};
+---
+<Base lang={lang} title={ui.berries} path="power-berries">
+  <h1>🍓 {ui.berries}</h1>
+  <p class="muted">{loc(intro, lang)} <strong id="berry-count"></strong></p>
+  <div class="list">
+    {berries.map((b) => (
+      <label class="card" id={b.id} style="display:flex;gap:12px;align-items:flex-start;cursor:pointer">
+        <input type="checkbox" data-berry={b.id} style="width:22px;height:22px;margin-top:2px" />
+        <span>
+          <strong>{loc(b.name, lang)}</strong> <span class="pill">{placeName(b.place, lang)}</span>
+          <div>{loc(b.how, lang)}</div>
+        </span>
+      </label>
+    ))}
+  </div>
+  <script>
+    const key = 'berries';
+    const got = new Set(JSON.parse(localStorage.getItem(key) || '[]'));
+    const boxes = document.querySelectorAll('[data-berry]');
+    const count = document.getElementById('berry-count');
+    const update = () => (count.textContent = `${got.size}/${boxes.length}`);
+    boxes.forEach((b) => {
+      b.checked = got.has(b.dataset.berry);
+      b.addEventListener('change', () => {
+        b.checked ? got.add(b.dataset.berry) : got.delete(b.dataset.berry);
+        localStorage.setItem(key, JSON.stringify([...got]));
+        update();
+      });
+    });
+    update();
+  </script>
+</Base>

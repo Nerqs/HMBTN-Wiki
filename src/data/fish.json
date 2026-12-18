@@ -1,0 +1,23 @@
+{
+  "pole": { "pt": "O Greg te dá a vara de pesca melhor depois que você pescar 50 peixes.", "en": "Greg gives you the better fishing pole after you catch 50 fish.", "es": "Greg te da la caña mejor después de pescar 50 peces." },
+  "legendary": [
+    { "id": "catfish", "place": "winter_mine",
+      "name": { "pt": "Bagre", "en": "Catfish", "es": "Siluro" },
+      "how": { "pt": "No fundo da Mina de inverno (o lago congelado).", "en": "At the bottom of the Winter Mine (the frozen lake).", "es": "En el fondo de la Mina de invierno (el lago helado)." } },
+    { "id": "squid", "place": "ocean",
+      "name": { "pt": "Lula", "en": "Squid", "es": "Calamar" },
+      "how": { "pt": "Jogue um peixe pequeno no mar como isca e pesque no mesmo dia.", "en": "Throw a small fish into the ocean as bait and fish the same day.", "es": "Lanza un pez pequeño al mar como cebo y pesca ese mismo día." } },
+    { "id": "sea-bream", "place": "ocean",
+      "name": { "pt": "Pargo", "en": "Sea Bream", "es": "Besugo" },
+      "how": { "pt": "Depois de enviar 200 peixes, pesque no mar na primavera, verão ou outono.", "en": "After shipping 200 fish, fish in the ocean in spring, summer or fall.", "es": "Tras enviar 200 peces, pesca en el mar en primavera, verano u otoño." } },
+    { "id": "angler", "place": "ocean",
+      "name": { "pt": "Peixe-pescador", "en": "Angler", "es": "Rape" },
+      "how": { "pt": "Pesque no mar no inverno entre 23h e 8h.", "en": "Fish in the ocean in winter between 11 PM and 8 AM.", "es": "Pesca en el mar en invierno entre las 23 h y las 8 h." } },
+    { "id": "char", "place": "farm",
+      "name": { "pt": "Truta-alpina", "en": "Char", "es": "Salvelino" },
+      "how": { "pt": "Com as receitas de sashimi, peixe grelhado e sushi, pesque no rio da fazenda ou perto da Cachoeira.", "en": "Once you have the sashimi, grilled fish and sushi recipes, fish in the farm river or by the Waterfall.", "es": "Con las recetas de sashimi, pescado a la parrilla y sushi, pesca en el río de la granja o junto a la Cascada." } },
+    { "id": "carp", "place": "mothers_lake",
+      "name": { "pt": "Carpa", "en": "Carp", "es": "Carpa" },
+      "how": { "pt": "Depois dos outros 5 lendários, pesque no lago do Monte da Mãe (menos no inverno).", "en": "After the other 5 legendaries, fish in Mother's Lake (any season but winter).", "es": "Tras los otros 5 legendarios, pesca en el lago del Monte Madre (salvo en invierno)." } }
+  ]
+}

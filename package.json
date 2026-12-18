@@ -1,0 +1,17 @@
+{
+  "name": "hmbtn-wiki",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Wiki offline e sem anúncios de Harvest Moon: Back to Nature (PS1)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/gen-sw.mjs",
+    "preview": "astro preview",
+    "icons": "node scripts/gen-icons.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.2",
+    "minisearch": "^7.2.0"
+  }
+}

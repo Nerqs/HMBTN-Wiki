@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t } from '../../i18n/ui.js';
+import { fish, loc, placeName, langPaths } from '../../lib/site.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const ui = t(lang);
+---
+<Base lang={lang} title={ui.fishing} path="pesca">
+  <h1>🎣 {ui.fishing}</h1>
+  <div class="card"><strong>{ui.fishingPole}:</strong> {loc(fish.pole, lang)}</div>
+  <h2>🐟 {ui.legendaryFish}</h2>
+  <div class="list">
+    {fish.legendary.map((f) => (
+      <div class="card" id={f.id}>
+        <strong>{loc(f.name, lang)}</strong> <span class="pill">{placeName(f.place, lang)}</span>
+        <div>{loc(f.how, lang)}</div>
+      </div>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import { t, LANGS, LANG_LABEL, LANG_HTML } from '../i18n/ui.js';
+import { L, url } from '../lib/site.js';
+
+const { lang, title, path = '' } = Astro.props;
+const ui = t(lang);
+const pageTitle = title ? `${title} · ${ui.siteName}` : ui.siteName;
+const nav = [
+  { href: '', label: ui.home, icon: '🏠' },
+  { href: 'calendario', label: ui.calendar, icon: '📅' },
+  { href: 'pessoas', label: ui.people, icon: '🧑‍🌾' },
+  { href: 'plantacoes', label: ui.crops, icon: '🌱' },
+  { href: 'power-berries', label: ui.berries, icon: '🍓' },
+  { href: 'pesca', label: ui.fishing, icon: '🎣' },
+];
+const current = path.split('/')[0];
+---
+<!doctype html>
+<html lang={LANG_HTML[lang]} data-lang={lang} data-base={url('')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={ui.tagline} />
+    <meta name="theme-color" content="#3f7d3a" />
+    <link rel="manifest" href={url('manifest.webmanifest')} />
+    <link rel="icon" href={url('icons/icon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('icons/icon-192.png')} />
+    {LANGS.filter((l) => l !== lang).map((l) => <link rel="alternate" hreflang={LANG_HTML[l]} href={L(l, path)} />)}
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href={L(lang)}><span aria-hidden="true">🌾</span> {ui.siteName}</a>
+      <div class="search" role="search">
+        <input id="q" type="search" autocomplete="off" placeholder={ui.searchPlaceholder} aria-label={ui.searchPlaceholder} />
+        <div id="results" class="results" hidden></div>
+      </div>
+      <label class="lang">
+        <span class="sr">{ui.language}</span>
+        <select id="lang-select" aria-label={ui.language}>
+          {LANGS.map((l) => <option value={l} selected={l === lang} data-href={L(l, path)}>{LANG_LABEL[l]}</option>)}
+        </select>
+      </label>
+    </header>
+
+    <nav class="side" aria-label={ui.sections}>
+      {nav.map((n) => (
+        <a href={L(lang, n.href)} aria-current={current === n.href ? 'page' : undefined}>
+          <span aria-hidden="true">{n.icon}</span> {n.label}
+        </a>
+      ))}
+    </nav>
+
+    <main>
+      <slot />
+    </main>
+
+    <nav class="bottom" aria-label={ui.sections}>
+      {nav.slice(0, 5).map((n) => (
+        <a href={L(lang, n.href)} aria-current={current === n.href ? 'page' : undefined}>
+          <span aria-hidden="true">{n.icon}</span><small>{n.label}</small>
+        </a>
+      ))}
+    </nav>
+
+    <script id="i18n-search" type="application/json" set:html={JSON.stringify({ none: ui.searchNoResults, hint: ui.searchHint, types: ui.types })}></script>
+    <script>
+      import './../lib/search-client.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t } from '../../i18n/ui.js';
+import { crops, loc, itemName, placeName, seasonName, langPaths } from '../../lib/site.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const ui = t(lang);
+const groups = ['spring', 'summer', 'fall', 'hothouse'];
+const label = (s) => (s === 'hothouse' ? ui.hothouse : seasonName(s, lang));
+---
+<Base lang={lang} title={ui.crops} path="plantacoes">
+  <h1>🌱 {ui.crops}</h1>
+  <div class="tabs" role="toolbar">
+    <button aria-pressed="true" data-season="all">{ui.seeAll}</button>
+    {groups.map((s) => <button class={`s-${s}`} data-season={s} aria-pressed="false">{label(s)}</button>)}
+  </div>
+  <div class="list" style="margin-top:12px">
+    {crops.map((c) => (
+      <div class="card crop" id={c.id} data-seasons={c.season.join(' ')}>
+        <h3>{itemName(c.id, lang)} {c.season.map((s) => <span class={`season s-${s}`}>{label(s)}</span>)}</h3>
+        <dl class="facts">
+          <dt>{ui.seed}</dt><dd>{c.seed}G · {placeName(c.shop, lang)}</dd>
+          <dt>{ui.daysToHarvest}</dt><dd>{c.days}</dd>
+          <dt>{ui.regrows}</dt><dd>{c.regrow ? `${ui.every} ${c.regrow} ${ui.days}` : ui.no}</dd>
+          {c.price && <><dt>{ui.sellPrice}</dt><dd>{c.price}G</dd></>}
+        </dl>
+        {c.note && <p class="muted" style="margin:.5em 0 0">{loc(c.note, lang)}</p>}
+      </div>
+    ))}
+  </div>
+  <script>
+    const buttons = document.querySelectorAll('.tabs button');
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll('.crop').forEach((c) => {
+        c.hidden = b.dataset.season !== 'all' && !c.dataset.seasons.split(' ').includes(b.dataset.season);
+      });
+    }));
+  </script>
+</Base>

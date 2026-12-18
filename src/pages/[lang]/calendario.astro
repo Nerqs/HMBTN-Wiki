@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Today from '../../components/Today.astro';
+import { t, SEASONS } from '../../i18n/ui.js';
+import { people, festivals, loc, placeName, seasonName, L, langPaths } from '../../lib/site.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const ui = t(lang);
+const bySeason = Object.fromEntries(SEASONS.map((s) => {
+  const days = {};
+  for (const f of festivals.filter((x) => x.season === s)) (days[f.day] ||= []).push({ kind: 'festival', f });
+  for (const p of people.filter((x) => x.birthday.season === s)) (days[p.birthday.day] ||= []).push({ kind: 'birthday', p });
+  return [s, Object.entries(days).map(([d, items]) => ({ d: Number(d), items })).sort((a, b) => a.d - b.d)];
+}));
+---
+<Base lang={lang} title={ui.calendar} path="calendario">
+  <h1>📅 {ui.calendar}</h1>
+  <Today lang={lang} />
+  <div class="tabs" role="toolbar" style="margin-top:16px">
+    {SEASONS.map((s, i) => <button class={`s-${s}`} data-season={s} aria-pressed={i === 0 ? 'true' : 'false'}>{seasonName(s, lang)}</button>)}
+  </div>
+  {SEASONS.map((s, i) => (
+    <section class={`season-block s-${s}`} data-season={s} hidden={i !== 0}>
+      <h2><span class="season">{seasonName(s, lang)}</span></h2>
+      <div class="list">
+        {bySeason[s].map(({ d, items }) => (
+          <div class="card">
+            <h3>{ui.day} {d}</h3>
+            {items.map((it) => it.kind === 'festival' ? (
+              <div id={it.f.id} style="margin:6px 0">
+                <strong>🎉 {loc(it.f.name, lang)}</strong> <span class="pill">{placeName(it.f.place, lang)}</span>
+                <div class="muted">{loc(it.f.desc, lang)}</div>
+              </div>
+            ) : (
+              <div style="margin:6px 0">🎂 <a href={L(lang, `pessoas/${it.p.id}`)}>{ui.birthdayOf} {it.p.name}</a></div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+  <script>
+    const buttons = document.querySelectorAll('.tabs button');
+    const blocks = document.querySelectorAll('.season-block');
+    function show(season) {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.season === season)));
+      blocks.forEach((s) => (s.hidden = s.dataset.season !== season));
+    }
+    buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.season)));
+    // Abrir direto na estação do festival quando vier de um link da busca.
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) { show(target.closest('.season-block').dataset.season); target.scrollIntoView(); }
+  </script>
+</Base>

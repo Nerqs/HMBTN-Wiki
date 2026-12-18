@@ -1,0 +1,35 @@
+# Wiki Back to Nature
+
+Guia rápido, offline e sem anúncios de **Harvest Moon: Back to Nature** (PS1), em português, inglês e espanhol.
+Funciona no navegador do PC e pode ser instalado no celular Android como app (PWA).
+
+## Rodar no PC
+
+Precisa do [Node.js](https://nodejs.org) 20 ou mais novo.
+
+```
+npm install
+npm run dev
+```
+
+Abra http://localhost:4321 no navegador.
+
+Para gerar a versão final (pasta `dist/`): `npm run build`, e `npm run preview` para ver.
+
+## Onde fica cada coisa
+
+- `src/data/*.json`: todo o conteúdo (pessoas, festivais, plantações, power berries, pesca, nomes de itens e lugares nos 3 idiomas). Para corrigir ou adicionar algo, é só editar aqui.
+- `src/i18n/ui.js`: textos da interface nos 3 idiomas.
+- `src/pages/[lang]/`: as páginas.
+- `src/lib/search-client.js`: a busca geral (MiniSearch, ignora acentos e aceita erro de digitação).
+- `scripts/gen-sw.mjs`: gera o modo offline depois do build.
+
+## Publicar no GitHub Pages
+
+Faça o build com `SITE_BASE=/HMBTN-Wiki npm run build` (o nome do repositório) e publique a pasta `dist/`.
+
+## Fontes
+
+Fatos levantados de [Ranch Story Wiki](https://wiki.ranchstory.farm/index.php/Harvest_Moon:_Back_to_Nature) e
+[Almar's Guides](https://almarsguides.com/retro/walkthroughs/ps1/games/harvestmoonbacktonature/), com textos reescritos.
+Harvest Moon: Back to Nature © Marvelous / Natsume. Projeto de fã, sem fins lucrativos.
