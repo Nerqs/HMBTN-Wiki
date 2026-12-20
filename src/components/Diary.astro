@@ -27,7 +27,7 @@ const data = {
   places: Object.fromEntries(['supermarket', 'poultry_farm', 'gotz_house', 'yodel_ranch', 'library', 'clinic', 'blacksmith', 'winery', 'kai_house'].map((x) => [x, placeName(x, lang)])),
   tools: [1, 6, 11, 16, 21].map((base) => ({ base, names: [0, 1, 2, 3, 4].map((k) => catName(base + k, lang)) })),
   ores: [124, 123, 122, 96].map((i) => catName(i, lang)),
-  crops: crops.map((c) => ({ id: c.id, name: itemName(c.id, lang), days: c.days, regrow: c.regrow, seasons: c.season.map((s) => SEASONS.indexOf(s)), art: c.game ? `item:${c.game}` : null })),
+  crops: crops.map((c) => ({ id: c.id, name: itemName(c.id, lang), days: c.days, regrow: c.regrow, price: c.price, seed: c.seed, seasons: c.season.map((s) => SEASONS.indexOf(s)), art: c.game ? `item:${c.game}` : null })),
 };
 ---
 <section class="diary" id="diary">
@@ -89,6 +89,8 @@ const data = {
         </form>
         <form class="job-form" id="f-crop" hidden>
           <label>{d.crop} <select name="crop"></select></label>
+          <label class="inline"><input type="checkbox" name="house" /> {d.inHouse}</label>
+          <div class="tip plan" id="f-crop-plan" aria-live="polite"></div>
           <div class="row"><button class="btn">{d.save}</button><button type="button" class="btn btn-ghost" data-close>{d.cancel}</button></div>
         </form>
         <form class="job-form" id="f-custom" hidden>

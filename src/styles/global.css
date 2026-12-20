@@ -299,3 +299,9 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .shot-row .thumb .art-shot { width: 64px; height: 40px; object-fit: cover; border-width: 1px; border-radius: 4px; }
 .shot-row .btn { padding: 4px 10px; }
 .shot-row .del[hidden] { display: none; }
+/* plano da plantação no diário */
+.job-form label.inline { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+.job-form label.inline input { width: auto; }
+.plan:empty { display: none; }
+.plan p { margin: 0 0 4px; }
+.plan p:last-child { margin: 0; }

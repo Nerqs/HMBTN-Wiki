@@ -109,10 +109,17 @@ export function initDiary() {
       tx.append(el('strong', null, title));
       if (j.kind === 'tool' && j.cost) tx.append(el('small', 'muted', j.cost));
       if (j.dies) tx.append(el('small', 'warn', T.cropDies));
+      else if (j.kind === 'crop' && j.regrow && j.last != null) {
+        const left = Math.floor((j.last - j.ready) / j.regrow) + 1;
+        if (left >= 1) tx.append(el('small', 'muted', T.harvestsLeft(left)));
+      }
       const btn = el('button', 'chip', due ? '✓ ' + T.done : T.remove);
       btn.type = 'button';
       btn.addEventListener('click', () => {
-        if (due && j.kind === 'crop' && j.regrow) { j.ready = Math.max(view, j.ready) + j.regrow; j.dies = parts(j.ready).s !== parts(j.from).s && !j.house; }
+        if (due && j.kind === 'crop' && j.regrow && (j.house || j.last == null || j.ready < j.last)) {
+          j.ready = Math.max(view, j.ready) + j.regrow;
+          if (j.last == null && !j.house) j.dies = parts(j.ready).s !== parts(j.from).s;
+        }
         else st.jobs = st.jobs.filter((x) => x !== j);
         save(); jobs(); cal();
       });
@@ -125,17 +132,44 @@ export function initDiary() {
     while (parts(n).wd === 4 || isHoliday(n)) n++;
     return n;
   }
+  // plano de uma plantação: colheitas até o fim da estação (na estufa não há limite)
+  function plan(c, from, house) {
+    const end = from - (from % 30) + 29, first = from + c.days;
+    if (house) return { first, n: Infinity, last: null };
+    if (first > end) return { first, n: 0, last: null, left: end - from + 1 };
+    const n = c.regrow ? 1 + Math.floor((end - first) / c.regrow) : 1;
+    return { first, n, last: first + (n - 1) * (c.regrow || 0) };
+  }
+  function planText(c, from, house) {
+    const p = plan(c, from, house), out = [];
+    if (house) return [T.planHouse(label(p.first), c.regrow)];
+    if (!p.n) return [T.planNo(c.days, p.left)];
+    if (!c.regrow) out.push(T.planOne(parts(p.first).d));
+    else if (p.n === 1) out.push(T.planFew(parts(p.first).d));
+    else out.push(T.planMany(parts(p.first).d, p.n, parts(p.last).d));
+    if (c.price && c.seed) { const bag = 9 * p.n * c.price; out.push(T.planMoney(bag, c.seed, bag - c.seed)); }
+    if (c.regrow) out.push(T.planStop(parts(p.last).d));
+    return out;
+  }
   const forms = { tool: $('f-tool'), crop: $('f-crop'), custom: $('f-custom') };
   const tSel = forms.tool.elements.tool, lSel = forms.tool.elements.lvl, cSel = forms.crop.elements.crop;
   D.tools.forEach((t, i) => tSel.append(new Option(t.names[0], String(i))));
   T.levels.forEach((l, i) => lSel.append(new Option(l, String(i))));
   const showCost = () => { $('f-tool-cost').textContent = T.toolCost(COST[lSel.value], D.ores[lSel.value]); };
   lSel.addEventListener('change', showCost); showCost();
+  const hBox = forms.crop.elements.house;
   function cropOptions() {
     cSel.replaceChildren();
-    const s = parts(st.now).s;
-    for (const c of D.crops) if (c.seasons.includes(s) || c.seasons.includes(-1)) cSel.append(new Option(c.name, c.id));
+    const s = parts(st.now).s, house = hBox.checked;
+    for (const c of D.crops) if (house ? c.seasons.length : c.seasons.includes(s)) cSel.append(new Option(c.name, c.id));
+    showPlan();
   }
+  function showPlan() {
+    const c = D.crops.find((x) => x.id === cSel.value), box = $('f-crop-plan');
+    box.replaceChildren(...(c ? planText(c, st.now, hBox.checked || c.seasons.includes(-1)) : []).map((t) => el('p', null, t)));
+  }
+  cSel.addEventListener('change', showPlan);
+  hBox.addEventListener('change', cropOptions);
   root.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => {
     Object.values(forms).forEach((f) => (f.hidden = true));
     if (b.dataset.open === 'crop') cropOptions();
@@ -152,8 +186,9 @@ export function initDiary() {
     e.preventDefault();
     const c = D.crops.find((x) => x.id === cSel.value);
     if (!c) return;
-    const ready = st.now + c.days, house = c.seasons.includes(-1);
-    st.jobs.push({ kind: 'crop', name: c.name, art: c.art, from: st.now, ready, regrow: c.regrow, house, dies: !house && parts(ready).s !== parts(st.now).s });
+    const ready = st.now + c.days, house = hBox.checked || c.seasons.includes(-1);
+    const p = plan(c, st.now, house);
+    st.jobs.push({ kind: 'crop', name: c.name, art: c.art, from: st.now, ready, regrow: c.regrow, house, dies: !p.n, last: p.last });
     forms.crop.hidden = true; save(); jobs(); cal();
   });
   forms.custom.addEventListener('submit', (e) => {
