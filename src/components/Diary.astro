@@ -1,0 +1,130 @@
+---
+// Diário: a tela inicial mostra o seu dia no jogo, planos, anotações, o seu par e lembretes.
+import { SEASONS } from '../i18n/ui.js';
+import { DIARY } from '../i18n/diary.js';
+import { people, festivals, crops, loc, placeName, seasonName, L, tastesFor, catName, itemName } from '../lib/site.js';
+const { lang } = Astro.props;
+const d = DIARY[lang];
+const ROMANCE = ['new-year', 'goddess', 'spring-thanks', 'fireworks', 'music', 'moon', 'winter-thanks', 'star-night'];
+const EVE = ['goddess', 'star-night', 'dog-race'];
+const data = {
+  lang,
+  seasons: SEASONS.map((s) => seasonName(s, lang)),
+  fest: festivals.map((f) => ({ id: f.id, s: SEASONS.indexOf(f.season), d: f.day, name: loc(f.name, lang), place: placeName(f.place, lang), desc: loc(f.desc, lang), romance: ROMANCE.includes(f.id), eve: EVE.includes(f.id), href: L(lang, 'calendario') + '#' + f.id })),
+  bday: people.map((p) => ({ id: p.id, name: p.name, s: SEASONS.indexOf(p.birthday.season), d: p.birthday.day, href: L(lang, `pessoas/${p.id}`) })),
+  girls: people.filter((p) => p.group === 'bachelorette').map((p) => ({
+    id: p.id, name: p.name, href: L(lang, `pessoas/${p.id}`),
+    loves: tastesFor(p.id).loved.map((i) => ({ id: i, name: catName(i, lang), href: L(lang, `itens/${i}`) })),
+    places: p.places.map((x) => placeName(x, lang)), note: loc(p.notes, lang),
+    events: p.events.map((e) => ({ heart: e.heart, text: loc(e, lang) })),
+  })),
+  closed: {
+    0: ['supermarket', 'poultry_farm', 'gotz_house'], 1: ['yodel_ranch', 'library'], 2: ['supermarket'],
+    3: ['clinic'], 4: ['blacksmith'], 5: [], 6: ['winery'],
+  },
+  places: Object.fromEntries(['supermarket', 'poultry_farm', 'gotz_house', 'yodel_ranch', 'library', 'clinic', 'blacksmith', 'winery', 'kai_house'].map((x) => [x, placeName(x, lang)])),
+  tools: [1, 6, 11, 16, 21].map((base) => ({ base, names: [0, 1, 2, 3, 4].map((k) => catName(base + k, lang)) })),
+  ores: [124, 123, 122, 96].map((i) => catName(i, lang)),
+  crops: crops.map((c) => ({ id: c.id, name: itemName(c.id, lang), days: c.days, regrow: c.regrow, seasons: c.season.map((s) => SEASONS.indexOf(s)), art: c.game ? `item:${c.game}` : null })),
+};
+---
+<section class="diary" id="diary">
+  <div class="card day-head">
+    <div class="day-date">
+      <span class="day-wd" id="dy-wd"></span>
+      <strong class="day-big" id="dy-day"></strong>
+      <span id="dy-season" class="season"></span>
+      <span class="muted" id="dy-year"></span>
+    </div>
+    <div class="day-btns">
+      <button type="button" class="btn btn-ghost" id="dy-back" aria-label={d.back}>◀</button>
+      <button type="button" class="btn" id="dy-sleep" title={d.sleepHelp}>🌙 {d.sleep}</button>
+    </div>
+    <p class="muted planning" id="dy-planning" hidden>{d.planning} <button type="button" class="link" id="dy-today">{d.goToday}</button></p>
+    <details class="set-date">
+      <summary>{d.setDate}</summary>
+      <div class="today">
+        <select id="dy-set-s" aria-label="season">{SEASONS.map((s, i) => <option value={i}>{seasonName(s, lang)}</option>)}</select>
+        <select id="dy-set-d" aria-label="day">{Array.from({ length: 30 }, (_, i) => <option value={i + 1}>{i + 1}</option>)}</select>
+        <select id="dy-set-y" aria-label={d.year}>{Array.from({ length: 30 }, (_, i) => <option value={i + 1}>{d.year} {i + 1}</option>)}</select>
+      </div>
+    </details>
+  </div>
+
+  <div class="diary-cols">
+    <div class="col">
+      <section class="card">
+        <h2>📅 {d.calendar}</h2>
+        <div class="cal" id="dy-cal"></div>
+        <p class="muted small legend">
+          <span class="dot dot-f"></span> {d.legend.festival}
+          <span class="dot dot-b"></span> {d.legend.birthday}
+          <span class="dot dot-h"></span> {d.legend.heart}
+          <span class="dot dot-r"></span> {d.legend.reminder}
+        </p>
+        <p class="muted small">{d.pickDay}</p>
+      </section>
+      <section class="card">
+        <h2>✨ {d.happens}</h2>
+        <div id="dy-events" class="list"></div>
+        <p class="closed" id="dy-closed"></p>
+      </section>
+
+      <section class="card">
+        <h2>⏰ {d.reminders}</h2>
+        <div id="dy-jobs" class="list"></div>
+        <div class="job-add">
+          <button type="button" class="chip" data-open="tool">⚒️ {d.addTool}</button>
+          <button type="button" class="chip" data-open="crop">🌱 {d.addCrop}</button>
+          <button type="button" class="chip" data-open="custom">📝 {d.addCustom}</button>
+        </div>
+        <form class="job-form" id="f-tool" hidden>
+          <label>{d.tool} <select name="tool"></select></label>
+          <label>{d.level} <select name="lvl"></select></label>
+          <p class="muted small" id="f-tool-cost"></p>
+          <p class="muted small">{d.toolHelp}</p>
+          <div class="row"><button class="btn">{d.save}</button><button type="button" class="btn btn-ghost" data-close>{d.cancel}</button></div>
+        </form>
+        <form class="job-form" id="f-crop" hidden>
+          <label>{d.crop} <select name="crop"></select></label>
+          <div class="row"><button class="btn">{d.save}</button><button type="button" class="btn btn-ghost" data-close>{d.cancel}</button></div>
+        </form>
+        <form class="job-form" id="f-custom" hidden>
+          <label>{d.customLabel} <input name="label" required maxlength="80" /></label>
+          <label>{d.customDays} <input name="days" type="number" min="1" max="120" value="1" required /></label>
+          <div class="row"><button class="btn">{d.save}</button><button type="button" class="btn btn-ghost" data-close>{d.cancel}</button></div>
+        </form>
+      </section>
+
+    </div>
+
+    <div class="col">
+      <section class="card">
+        <h2>📝 {d.plans}</h2>
+        <ul class="todo" id="dy-todo"></ul>
+        <form class="todo-add" id="dy-todo-form">
+          <input id="dy-todo-in" placeholder={d.planPlaceholder} maxlength="120" aria-label={d.plans} />
+          <button class="btn">{d.addPlan}</button>
+        </form>
+        <h3 class="notes-h">{d.notes}</h3>
+        <textarea id="dy-notes" rows="4" placeholder={d.notesPlaceholder}></textarea>
+      </section>
+      <section class="card partner" id="dy-partner">
+        <h2>💗 {d.partner}</h2>
+        <div id="dy-pick" class="pick" hidden>
+          <p class="muted">{d.pickPartner}</p>
+          <div class="pick-grid">
+            {data.girls.map((g) => <button type="button" class="pick-girl" data-girl={g.id}><span class="art art-l" data-art={`face:${g.id}`}>💗</span>{g.name}</button>)}
+          </div>
+        </div>
+        <div id="dy-girl"></div>
+      </section>
+
+    </div>
+  </div>
+  <script type="application/json" id="diary-data" set:html={JSON.stringify(data)}></script>
+</section>
+<script>
+  import { initDiary } from '../lib/diary.js';
+  initDiary();
+</script>

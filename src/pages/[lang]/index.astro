@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Today from '../../components/Today.astro';
+import Diary from '../../components/Diary.astro';
 import { t } from '../../i18n/ui.js';
 import { L, langPaths } from '../../lib/site.js';
 export const getStaticPaths = langPaths;
@@ -18,10 +18,9 @@ const tiles = [
 ];
 ---
 <Base lang={lang}>
-  <h1>🌾 {ui.siteName}</h1>
-  <p class="muted">{ui.tagline}</p>
+  <h1 class="sr">{ui.siteName}</h1>
   <a class="card import-cta" href={L(lang, 'importar')}>💿 {ui.importCta}</a>
-  <Today lang={lang} />
+  <Diary lang={lang} />
   <h2>{ui.sections}</h2>
   <div class="grid">
     {tiles.map((x) => <a class="card tile" href={L(lang, x.href)}><span class="ico">{x.icon}</span><strong>{x.label}</strong></a>)}

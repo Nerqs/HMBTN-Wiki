@@ -7,7 +7,7 @@ const { lang, title, path = '' } = Astro.props;
 const ui = t(lang);
 const pageTitle = title ? `${title} · ${ui.siteName}` : ui.siteName;
 const nav = [
-  { href: '', label: ui.home, icon: '🏠' },
+  { href: '', label: ui.home, icon: '📔' },
   { href: 'calendario', label: ui.calendar, icon: '📅' },
   { href: 'pessoas', label: ui.people, icon: '🧑‍🌾' },
   { href: 'itens', label: ui.items, icon: '🎒' },
