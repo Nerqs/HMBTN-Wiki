@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Today from '../../components/Today.astro';
+import Art from '../../components/Art.astro';
 import { t, SEASONS } from '../../i18n/ui.js';
 import { people, festivals, loc, placeName, seasonName, L, langPaths } from '../../lib/site.js';
 export const getStaticPaths = langPaths;
@@ -32,7 +33,7 @@ const bySeason = Object.fromEntries(SEASONS.map((s) => {
                 <div class="muted">{loc(it.f.desc, lang)}</div>
               </div>
             ) : (
-              <div style="margin:6px 0">🎂 <a href={L(lang, `pessoas/${it.p.id}`)}>{ui.birthdayOf} {it.p.name}</a></div>
+              <div style="margin:6px 0"><Art k={`face:${it.p.id}`} fallback="🎂" size="s" /> <a href={L(lang, `pessoas/${it.p.id}`)}>{ui.birthdayOf} {it.p.name}</a></div>
             ))}
           </div>
         ))}

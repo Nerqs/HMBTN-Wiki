@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, SEASONS } from '../../i18n/ui.js';
+import { artWanted, seasonName, langPaths } from '../../lib/site.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const ui = t(lang);
+const wanted = artWanted();
+const msgs = { working: ui.importWorking, done: ui.importDone, wrong: ui.importWrong, error: ui.importError, removed: ui.importRemoved, has: ui.importHas };
+---
+<Base lang={lang} title={ui.importNav} path="importar">
+  <h1>💿 {ui.importTitle}</h1>
+  <p>{ui.importIntro}</p>
+  <div class="card">
+    <label class="btn">
+      {ui.importPick}
+      <input id="bin" type="file" accept=".bin,.iso,.img,application/octet-stream" hidden />
+    </label>
+    <progress id="bar" max="1" value="0" hidden style="width:100%;margin-top:12px"></progress>
+    <p id="status" class="muted" aria-live="polite"></p>
+    <button id="remove" class="btn btn-ghost" type="button" hidden>{ui.importRemove}</button>
+  </div>
+  <section id="preview" hidden>
+    <h2>🗺️ {ui.townMap}</h2>
+    <div class="maps">
+      {SEASONS.map((s, i) => <figure><span class="art art-map" data-art={`map:${i}`}></span><figcaption>{seasonName(s, lang)}</figcaption></figure>)}
+    </div>
+  </section>
+  <script type="application/json" id="import-data" set:html={JSON.stringify({ wanted, msgs })}></script>
+  <script>
+    import { extract } from '../../lib/disc.js';
+    import { artPutAll, artClear, hasArt } from '../../lib/store.js';
+    import { paintArt } from '../../lib/art-client.js';
+    const { wanted, msgs } = JSON.parse(document.getElementById('import-data').textContent);
+    const input = document.getElementById('bin');
+    const bar = document.getElementById('bar');
+    const status = document.getElementById('status');
+    const remove = document.getElementById('remove');
+    const preview = document.getElementById('preview');
+    function showState() {
+      const on = hasArt();
+      remove.hidden = !on;
+      preview.hidden = !on;
+      if (on && !status.textContent) status.textContent = msgs.has;
+      if (on) paintArt();
+    }
+    input.addEventListener('change', async () => {
+      const file = input.files[0];
+      if (!file) return;
+      bar.hidden = false; bar.value = 0;
+      status.textContent = msgs.working;
+      try {
+        const art = await extract(file, wanted.faces, wanted.items, (v) => (bar.value = v));
+        await artClear();
+        await artPutAll(art);
+        localStorage.setItem('art', '1');
+        status.textContent = `${msgs.done} (${Object.keys(art).length})`;
+        document.querySelectorAll('[data-painted]').forEach((e) => e.removeAttribute('data-painted'));
+        showState();
+      } catch (e) {
+        console.error(e);
+        status.textContent = e.message === 'wrong-game' || e.message === 'not-a-disc' ? msgs.wrong : msgs.error;
+      } finally {
+        bar.hidden = true;
+        input.value = '';
+      }
+    });
+    remove.addEventListener('click', async () => {
+      await artClear();
+      localStorage.removeItem('art');
+      status.textContent = msgs.removed;
+      setTimeout(() => location.reload(), 600);
+    });
+    showState();
+  </script>
+</Base>

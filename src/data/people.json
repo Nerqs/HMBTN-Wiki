@@ -1,119 +1,898 @@
 [
-  {
-    "id": "ann", "name": "Ann", "group": "bachelorette",
-    "birthday": { "season": "summer", "day": 17, "alt": 22 },
-    "places": ["inn", "hot_spring"],
-    "role": { "pt": "Garçonete e cozinheira da Pousada, filha do Doug", "en": "Waitress and cook at the Inn, Doug's daughter", "es": "Camarera y cocinera de la Posada, hija de Doug" },
-    "rival": "cliff",
-    "gifts": {
-      "loved": ["apple_pie", "bamboo_rice", "cake", "chocolate_cake", "curry", "fried_rice", "grilled_fish", "omelet_rice", "salad", "sushi", "spa_egg"],
-      "liked": ["apple", "boiled_egg", "cookie", "popcorn", "sashimi", "scrambled_eggs"],
-      "disliked": ["branch", "fish", "grass", "lumber", "trash"],
-      "hated": ["chicken_feed", "fish_food", "fodder", "ore"]
-    },
-    "events": [
-      { "heart": "purple", "place": "inn", "pt": "A pergunta da Ann: na frente da Pousada.", "en": "Ann's question: in front of the Inn.", "es": "La pregunta de Ann: frente a la Posada." },
-      { "heart": "blue", "place": "farm", "pt": "O pedido da Ann: ao sair de casa. Precisa de 3 galinhas adultas; entregue 3 ovos por dia até as 17h.", "en": "Ann's request: when leaving your house. Needs 3 adult hens; deliver 3 eggs a day by 5 PM.", "es": "El pedido de Ann: al salir de casa. Necesitas 3 gallinas adultas; entrega 3 huevos al día antes de las 17 h." }
-    ],
-    "notes": { "pt": "O Cliff só vira rival se conseguir o emprego na Vinícola Aja.", "en": "Cliff only becomes her rival if he gets the job at the Aja Winery.", "es": "Cliff solo será su rival si consigue el trabajo en la Bodega Aja." }
+ {
+  "id": "ann",
+  "name": "Ann",
+  "group": "bachelorette",
+  "birthday": {
+   "season": "summer",
+   "day": 17,
+   "alt": 22
   },
-  {
-    "id": "elli", "name": "Elli", "group": "bachelorette",
-    "birthday": { "season": "spring", "day": 16, "alt": 20 },
-    "places": ["clinic", "ellen_house"],
-    "role": { "pt": "Enfermeira da Clínica, neta da Ellen", "en": "Nurse at the Clinic, Ellen's granddaughter", "es": "Enfermera de la Clínica, nieta de Ellen" },
-    "rival": "tim",
-    "gifts": {
-      "loved": ["flowers", "orange_cup", "strawberry"],
-      "liked": ["apple_pie", "cookie", "grilled_fish", "ice_cream"],
-      "disliked": ["lumber", "ore", "trash"]
-    },
-    "events": [
-      { "heart": "purple", "place": "clinic", "pt": "A pergunta da Elli: em frente à Clínica, de manhã.", "en": "Elli's question: outside the Clinic, morning.", "es": "La pregunta de Elli: frente a la Clínica, por la mañana." },
-      { "heart": "blue", "place": "farm", "pt": "O pedido da Elli: ao sair de casa, à tarde. Dura três dias provando sanduíches.", "en": "Elli's request: when leaving your house, afternoon. Three days of sandwich tasting.", "es": "El pedido de Elli: al salir de casa, por la tarde. Tres días probando sándwiches." }
-    ],
-    "notes": { "pt": "Às quartas a Clínica fecha: ela fica em casa de manhã e vai ao Supermercado das 13h30 às 16h.", "en": "The Clinic is closed on Wednesdays: she is home in the morning and at the Supermarket 1:30–4 PM.", "es": "Los miércoles la Clínica cierra: está en casa por la mañana y en el Supermercado de 13:30 a 16 h." }
+  "places": [
+   "inn",
+   "hot_spring"
+  ],
+  "role": {
+   "pt": "Garçonete e cozinheira da Pousada, filha do Doug",
+   "en": "Waitress and cook at the Inn, Doug's daughter",
+   "es": "Camarera y cocinera de la Posada, hija de Doug"
   },
-  {
-    "id": "karen", "name": "Karen", "group": "bachelorette",
-    "birthday": { "season": "fall", "day": 15, "alt": 23 },
-    "places": ["supermarket", "inn"],
-    "role": { "pt": "Filha do Jeff e da Sasha, donos do Supermercado", "en": "Daughter of Jeff and Sasha, who run the Supermarket", "es": "Hija de Jeff y Sasha, dueños del Supermercado" },
-    "rival": "rick",
-    "gifts": {
-      "loved": ["wine", "pizza", "popcorn", "sashimi", "truffle", "moondrop", "cheese", "cheese_fondue", "corn", "cucumber", "egg", "flowers", "miso_soup", "orange_cup"],
-      "disliked": ["apple", "apple_jam", "cookie", "honey", "jam_bun", "sweets"],
-      "hated": ["ore", "fish", "fish_food", "fodder"]
-    },
-    "events": [
-      { "heart": "purple", "place": "waterfall", "pt": "A pergunta da Karen: na Cachoeira.", "en": "Karen's question: at the Waterfall.", "es": "La pregunta de Karen: en la Cascada." },
-      { "heart": "blue", "place": "farm", "pt": "O pedido da Karen: ao sair de casa. Ela te dá sementes da flor Moondrop.", "en": "Karen's request: when leaving your house. She gives you Moondrop flower seeds.", "es": "El pedido de Karen: al salir de casa. Te da semillas de flor Moondrop." },
-      { "heart": "", "place": "waterfall", "pt": "Evento da Deusa: ofereça 10 colheitas na Cachoeira, com a Karen sendo a garota com mais corações.", "en": "Goddess event: offer 10 crops at the Waterfall while Karen has the most hearts of all girls.", "es": "Evento de la Diosa: ofrece 10 cosechas en la Cascada siendo Karen la chica con más corazones." }
-    ],
-    "notes": { "pt": "Gosta de quase toda comida que você cozinha, menos doces. Fica na Pousada às terças e domingos à noite.", "en": "Likes almost any dish you cook, except sweets. At the Inn on Tuesday and Sunday nights.", "es": "Le gusta casi cualquier plato que cocines, salvo los dulces. Está en la Posada martes y domingos por la noche." }
+  "rival": "cliff",
+  "gifts": {
+   "loved": [
+    "apple_pie",
+    "bamboo_rice",
+    "cake",
+    "chocolate_cake",
+    "curry",
+    "fried_rice",
+    "grilled_fish",
+    "omelet_rice",
+    "salad",
+    "sushi",
+    "spa_egg"
+   ],
+   "liked": [
+    "apple",
+    "boiled_egg",
+    "cookie",
+    "popcorn",
+    "sashimi",
+    "scrambled_eggs"
+   ],
+   "disliked": [
+    "branch",
+    "fish",
+    "grass",
+    "lumber",
+    "trash"
+   ],
+   "hated": [
+    "chicken_feed",
+    "fish_food",
+    "fodder",
+    "ore"
+   ]
   },
-  {
-    "id": "mary", "name": "Mary", "group": "bachelorette",
-    "birthday": { "season": "winter", "day": 20, "alt": 25, "verify": true },
-    "places": ["library", "mothers_hill"],
-    "role": { "pt": "Cuida da Biblioteca e está escrevendo um livro", "en": "Runs the Library and is writing a book", "es": "Lleva la Biblioteca y está escribiendo un libro" },
-    "rival": "gray",
-    "gifts": {
-      "loved": ["bamboo_shoot", "bamboo_rice", "mushroom", "poison_mushroom", "mushroom_rice", "truffle", "truffle_rice", "blue_grass", "green_grass", "red_grass", "bodigizer", "turbojolt", "cheese_fondue", "grape_jam", "pumpkin_pudding", "raisin_bread", "relax_tea", "tomato_juice", "veggie_juice", "veggie_latte"],
-      "liked": ["apple", "apple_pie", "cake", "cheese", "cookie", "honey", "milk", "moondrop", "toy_flower", "pumpkin", "spinach", "sushi", "wool", "jewelry"],
-      "disliked": ["butter", "curry", "fried_rice", "fries", "pickles"],
-      "hated": ["branch", "lumber", "trash", "weeds", "chicken_feed", "fish_food", "fodder"]
-    },
-    "events": [
-      { "heart": "purple", "place": "library", "pt": "A pergunta da Mary: na Biblioteca, das 10h às 16h (menos segunda). Escolha ler um livro.", "en": "Mary's question: in the Library, 10 AM–4 PM (not Monday). Choose to read a book.", "es": "La pregunta de Mary: en la Biblioteca, de 10 a 16 h (no los lunes). Elige leer un libro." },
-      { "heart": "blue", "place": "farm", "pt": "O pedido da Mary: ao sair de casa. Ela pede para ler o roteiro dela.", "en": "Mary's request: when leaving your house. She asks you to read her script.", "es": "El pedido de Mary: al salir de casa. Te pide leer su guion." }
-    ],
-    "notes": { "pt": "Às segundas de manhã (sem chuva) ela colhe ervas no Monte da Mãe e à tarde vai ao Supermercado. Fontes divergem sobre o aniversário (inverno 20 ou 30).", "en": "On Monday mornings (no rain) she picks herbs on Mother's Hill and visits the Supermarket in the afternoon. Sources disagree on her birthday (Winter 20 or 30).", "es": "Los lunes por la mañana (sin lluvia) recoge hierbas en el Monte Madre y por la tarde va al Supermercado. Las fuentes difieren sobre su cumpleaños (invierno 20 o 30)." }
+  "events": [
+   {
+    "heart": "purple",
+    "place": "inn",
+    "pt": "A pergunta da Ann: na frente da Pousada.",
+    "en": "Ann's question: in front of the Inn.",
+    "es": "La pregunta de Ann: frente a la Posada."
+   },
+   {
+    "heart": "blue",
+    "place": "farm",
+    "pt": "O pedido da Ann: ao sair de casa. Precisa de 3 galinhas adultas; entregue 3 ovos por dia até as 17h.",
+    "en": "Ann's request: when leaving your house. Needs 3 adult hens; deliver 3 eggs a day by 5 PM.",
+    "es": "El pedido de Ann: al salir de casa. Necesitas 3 gallinas adultas; entrega 3 huevos al día antes de las 17 h."
+   }
+  ],
+  "notes": {
+   "pt": "O Cliff só vira rival se conseguir o emprego na Vinícola Aja.",
+   "en": "Cliff only becomes her rival if he gets the job at the Aja Winery.",
+   "es": "Cliff solo será su rival si consigue el trabajo en la Bodega Aja."
   },
-  {
-    "id": "popuri", "name": "Popuri", "group": "bachelorette",
-    "birthday": { "season": "summer", "day": 3, "alt": 10 },
-    "places": ["poultry_farm", "hot_spring", "church"],
-    "role": { "pt": "Filha da Lillia e irmã do Rick, na Granja de galinhas", "en": "Lillia's daughter and Rick's sister, at the Poultry Farm", "es": "Hija de Lillia y hermana de Rick, en la Granja avícola" },
-    "rival": "kai",
-    "gifts": {
-      "loved": ["spa_egg", "boiled_egg", "apple_jam", "apple_pie", "chocolate_cake", "honey", "hot_milk", "ice_cream", "relax_tea", "sandwich", "toy_flower"],
-      "liked": ["apple", "bamboo_rice", "corn", "grape_jam", "orange_cup", "pineapple", "popcorn", "tomato", "veggie_pancake", "weeds"],
-      "disliked": ["cheese", "green_pepper", "turnip"],
-      "hated": ["trash", "ore"]
-    },
-    "events": [
-      { "heart": "purple", "place": "poultry_farm", "pt": "A pergunta da Popuri: em frente à Granja de galinhas.", "en": "Popuri's question: outside the Poultry Farm.", "es": "La pregunta de Popuri: frente a la Granja avícola." },
-      { "heart": "blue", "place": "farm", "pt": "O pedido da Popuri: ao sair de casa. Dê um ovo a ela; dias depois ela volta para ver se chocou.", "en": "Popuri's request: when leaving your house. Give her an egg; days later she comes back to see if it hatched.", "es": "El pedido de Popuri: al salir de casa. Dale un huevo; días después vuelve a ver si nació." }
-    ],
-    "notes": { "pt": "Domingo: Igreja de manhã e Praça das Rosas à tarde.", "en": "Sunday: Church in the morning and Rose Square in the afternoon.", "es": "Domingo: Iglesia por la mañana y Plaza de las Rosas por la tarde." }
+  "face": 37
+ },
+ {
+  "id": "elli",
+  "name": "Elli",
+  "group": "bachelorette",
+  "birthday": {
+   "season": "spring",
+   "day": 16,
+   "alt": 20
   },
-
-  { "id": "anna", "name": "Anna", "group": "villager", "birthday": { "season": "fall", "day": 22 }, "places": ["basil_house"], "role": { "pt": "Mãe da Mary, esposa do Basil", "en": "Mary's mother, Basil's wife", "es": "Madre de Mary, esposa de Basil" } },
-  { "id": "barley", "name": "Barley", "group": "villager", "birthday": { "season": "spring", "day": 17 }, "places": ["yodel_ranch"], "role": { "pt": "Dono do Rancho Yodel, avô da May (vende vacas, ovelhas e cavalo)", "en": "Owner of Yodel Ranch, May's grandfather (sells cows, sheep, horse)", "es": "Dueño del Rancho Yodel, abuelo de May (vende vacas, ovejas y caballo)" } },
-  { "id": "basil", "name": "Basil", "group": "villager", "birthday": { "season": "summer", "day": 11 }, "places": ["basil_house"], "role": { "pt": "Botânico, pai da Mary", "en": "Botanist, Mary's father", "es": "Botánico, padre de Mary" } },
-  { "id": "carter", "name": "Carter", "group": "villager", "birthday": { "season": "fall", "day": 20 }, "places": ["church"], "role": { "pt": "Pastor da Igreja", "en": "Pastor at the Church", "es": "Pastor de la Iglesia" } },
-  { "id": "cliff", "name": "Cliff", "group": "villager", "birthday": { "season": "summer", "day": 6 }, "places": ["inn", "church"], "role": { "pt": "Viajante hospedado na Pousada; rival da Ann", "en": "Drifter staying at the Inn; Ann's rival", "es": "Viajero alojado en la Posada; rival de Ann" } },
-  { "id": "doug", "name": "Doug", "group": "villager", "birthday": { "season": "winter", "day": 11 }, "places": ["inn"], "role": { "pt": "Dono da Pousada, pai da Ann", "en": "Inn owner, Ann's father", "es": "Dueño de la Posada, padre de Ann" } },
-  { "id": "duke", "name": "Duke", "group": "villager", "birthday": { "season": "winter", "day": 15 }, "places": ["winery"], "role": { "pt": "Dono da Vinícola Aja, marido da Manna", "en": "Owner of the Aja Winery, Manna's husband", "es": "Dueño de la Bodega Aja, marido de Manna" } },
-  { "id": "ellen", "name": "Ellen", "group": "villager", "birthday": { "season": "winter", "day": 13 }, "places": ["ellen_house"], "role": { "pt": "Avó da Elli e do Stu", "en": "Elli and Stu's grandmother", "es": "Abuela de Elli y Stu" } },
-  { "id": "gotz", "name": "Gotz", "group": "villager", "birthday": { "season": "fall", "day": 2 }, "places": ["gotz_house"], "role": { "pt": "Carpinteiro: faz as ampliações da casa e da fazenda", "en": "Carpenter: builds house and farm extensions", "es": "Carpintero: hace las ampliaciones de la casa y la granja" } },
-  { "id": "gray", "name": "Gray", "group": "villager", "birthday": { "season": "winter", "day": 6 }, "places": ["blacksmith", "inn", "library"], "role": { "pt": "Aprendiz de ferreiro, neto do Saibara; rival da Mary", "en": "Apprentice blacksmith, Saibara's grandson; Mary's rival", "es": "Aprendiz de herrero, nieto de Saibara; rival de Mary" } },
-  { "id": "greg", "name": "Greg", "group": "villager", "birthday": { "season": "spring", "day": 29 }, "places": ["zack_house", "beach"], "role": { "pt": "Pescador; te dá a vara de pesca melhor depois de 50 peixes", "en": "Fisherman; gives you the better fishing pole after 50 fish", "es": "Pescador; te da la caña mejor tras 50 peces" } },
-  { "id": "harris", "name": "Harris", "group": "villager", "birthday": { "season": "summer", "day": 4 }, "places": ["mayor_house", "town"], "role": { "pt": "Policial da cidade, filho do prefeito", "en": "Town policeman, the mayor's son", "es": "Policía del pueblo, hijo del alcalde" } },
-  { "id": "jeff", "name": "Jeff", "group": "villager", "birthday": { "season": "winter", "day": 29 }, "places": ["supermarket", "clinic"], "role": { "pt": "Dono do Supermercado, pai da Karen", "en": "Supermarket owner, Karen's father", "es": "Dueño del Supermercado, padre de Karen" } },
-  { "id": "kai", "name": "Kai", "group": "villager", "birthday": { "season": "summer", "day": 22 }, "places": ["kai_house", "beach"], "role": { "pt": "Só aparece no verão, na lanchonete da praia; rival da Popuri", "en": "Only around in summer, at the beach snack shack; Popuri's rival", "es": "Solo aparece en verano, en el chiringuito de la playa; rival de Popuri" } },
-  { "id": "kano", "name": "Kano", "group": "villager", "birthday": { "season": "winter", "day": 2 }, "places": ["mayor_house", "mothers_hill"], "role": { "pt": "Fotógrafo que visita a cidade", "en": "Photographer visiting town", "es": "Fotógrafo que visita el pueblo" } },
-  { "id": "lillia", "name": "Lillia", "group": "villager", "birthday": { "season": "spring", "day": 19 }, "places": ["poultry_farm"], "role": { "pt": "Dona da Granja de galinhas, mãe da Popuri e do Rick", "en": "Owner of the Poultry Farm, Popuri and Rick's mother", "es": "Dueña de la Granja avícola, madre de Popuri y Rick" } },
-  { "id": "louis", "name": "Louis", "group": "villager", "birthday": { "season": "spring", "day": 2 }, "places": ["gotz_house"], "role": { "pt": "Inventor que fica na casa do Gotz", "en": "Inventor staying at Gotz's house", "es": "Inventor que vive en casa de Gotz" } },
-  { "id": "manna", "name": "Manna", "group": "villager", "birthday": { "season": "fall", "day": 11 }, "places": ["winery", "basil_house"], "role": { "pt": "Esposa do Duke, adora uma fofoca", "en": "Duke's wife, loves gossip", "es": "Esposa de Duke, le encanta cotillear" } },
-  { "id": "may", "name": "May", "group": "villager", "birthday": { "season": "winter", "day": 26 }, "places": ["yodel_ranch"], "role": { "pt": "Neta do Barley, no Rancho Yodel", "en": "Barley's granddaughter, at Yodel Ranch", "es": "Nieta de Barley, en el Rancho Yodel" } },
-  { "id": "rick", "name": "Rick", "group": "villager", "birthday": { "season": "fall", "day": 27 }, "places": ["poultry_farm", "blacksmith"], "role": { "pt": "Irmão da Popuri, cuida da Granja; rival da Karen", "en": "Popuri's brother, runs the Poultry Farm; Karen's rival", "es": "Hermano de Popuri, lleva la Granja; rival de Karen" } },
-  { "id": "saibara", "name": "Saibara", "group": "villager", "birthday": { "season": "spring", "day": 11 }, "places": ["blacksmith"], "role": { "pt": "Ferreiro: melhora suas ferramentas", "en": "Blacksmith: upgrades your tools", "es": "Herrero: mejora tus herramientas" } },
-  { "id": "sasha", "name": "Sasha", "group": "villager", "birthday": { "season": "spring", "day": 30 }, "places": ["supermarket"], "role": { "pt": "Esposa do Jeff, mãe da Karen", "en": "Jeff's wife, Karen's mother", "es": "Esposa de Jeff, madre de Karen" } },
-  { "id": "stu", "name": "Stu", "group": "villager", "birthday": { "season": "fall", "day": 5 }, "places": ["ellen_house"], "role": { "pt": "Irmão mais novo da Elli", "en": "Elli's little brother", "es": "Hermano pequeño de Elli" } },
-  { "id": "thomas", "name": "Thomas", "group": "villager", "birthday": { "season": "summer", "day": 25 }, "places": ["mayor_house", "ellen_house"], "role": { "pt": "Prefeito de Mineral Town", "en": "Mayor of Mineral Town", "es": "Alcalde de Mineral Town" } },
-  { "id": "tim", "name": "Tim (Doutor)", "group": "villager", "birthday": { "season": "fall", "day": 17 }, "places": ["clinic"], "role": { "pt": "Médico da Clínica; rival da Elli", "en": "Doctor at the Clinic; Elli's rival", "es": "Médico de la Clínica; rival de Elli" } },
-  { "id": "won", "name": "Won", "group": "villager", "birthday": { "season": "winter", "day": 19 }, "places": ["won_shop", "inn"], "role": { "pt": "Vendedor de coisas raras (sementes especiais, bola, etc.)", "en": "Peddler of rare goods (special seeds, ball, etc.)", "es": "Vendedor de cosas raras (semillas especiales, pelota, etc.)" } },
-  { "id": "zack", "name": "Zack", "group": "villager", "birthday": { "season": "summer", "day": 29 }, "places": ["zack_house", "farm"], "role": { "pt": "Recolhe o que você coloca na caixa de envio todo dia às 17h", "en": "Collects your shipping bin every day at 5 PM", "es": "Recoge tu caja de envíos cada día a las 17 h" } }
+  "places": [
+   "clinic",
+   "ellen_house"
+  ],
+  "role": {
+   "pt": "Enfermeira da Clínica, neta da Ellen",
+   "en": "Nurse at the Clinic, Ellen's granddaughter",
+   "es": "Enfermera de la Clínica, nieta de Ellen"
+  },
+  "rival": "tim",
+  "gifts": {
+   "loved": [
+    "flowers",
+    "orange_cup",
+    "strawberry"
+   ],
+   "liked": [
+    "apple_pie",
+    "cookie",
+    "grilled_fish",
+    "ice_cream"
+   ],
+   "disliked": [
+    "lumber",
+    "ore",
+    "trash"
+   ]
+  },
+  "events": [
+   {
+    "heart": "purple",
+    "place": "clinic",
+    "pt": "A pergunta da Elli: em frente à Clínica, de manhã.",
+    "en": "Elli's question: outside the Clinic, morning.",
+    "es": "La pregunta de Elli: frente a la Clínica, por la mañana."
+   },
+   {
+    "heart": "blue",
+    "place": "farm",
+    "pt": "O pedido da Elli: ao sair de casa, à tarde. Dura três dias provando sanduíches.",
+    "en": "Elli's request: when leaving your house, afternoon. Three days of sandwich tasting.",
+    "es": "El pedido de Elli: al salir de casa, por la tarde. Tres días probando sándwiches."
+   }
+  ],
+  "notes": {
+   "pt": "Às quartas a Clínica fecha: ela fica em casa de manhã e vai ao Supermercado das 13h30 às 16h.",
+   "en": "The Clinic is closed on Wednesdays: she is home in the morning and at the Supermarket 1:30–4 PM.",
+   "es": "Los miércoles la Clínica cierra: está en casa por la mañana y en el Supermercado de 13:30 a 16 h."
+  },
+  "face": 53
+ },
+ {
+  "id": "karen",
+  "name": "Karen",
+  "group": "bachelorette",
+  "birthday": {
+   "season": "fall",
+   "day": 15,
+   "alt": 23
+  },
+  "places": [
+   "supermarket",
+   "inn"
+  ],
+  "role": {
+   "pt": "Filha do Jeff e da Sasha, donos do Supermercado",
+   "en": "Daughter of Jeff and Sasha, who run the Supermarket",
+   "es": "Hija de Jeff y Sasha, dueños del Supermercado"
+  },
+  "rival": "rick",
+  "gifts": {
+   "loved": [
+    "wine",
+    "pizza",
+    "popcorn",
+    "sashimi",
+    "truffle",
+    "moondrop",
+    "cheese",
+    "cheese_fondue",
+    "corn",
+    "cucumber",
+    "egg",
+    "flowers",
+    "miso_soup",
+    "orange_cup"
+   ],
+   "disliked": [
+    "apple",
+    "apple_jam",
+    "cookie",
+    "honey",
+    "jam_bun",
+    "sweets"
+   ],
+   "hated": [
+    "ore",
+    "fish",
+    "fish_food",
+    "fodder"
+   ]
+  },
+  "events": [
+   {
+    "heart": "purple",
+    "place": "waterfall",
+    "pt": "A pergunta da Karen: na Cachoeira.",
+    "en": "Karen's question: at the Waterfall.",
+    "es": "La pregunta de Karen: en la Cascada."
+   },
+   {
+    "heart": "blue",
+    "place": "farm",
+    "pt": "O pedido da Karen: ao sair de casa. Ela te dá sementes da flor Moondrop.",
+    "en": "Karen's request: when leaving your house. She gives you Moondrop flower seeds.",
+    "es": "El pedido de Karen: al salir de casa. Te da semillas de flor Moondrop."
+   },
+   {
+    "heart": "",
+    "place": "waterfall",
+    "pt": "Evento da Deusa: ofereça 10 colheitas na Cachoeira, com a Karen sendo a garota com mais corações.",
+    "en": "Goddess event: offer 10 crops at the Waterfall while Karen has the most hearts of all girls.",
+    "es": "Evento de la Diosa: ofrece 10 cosechas en la Cascada siendo Karen la chica con más corazones."
+   }
+  ],
+  "notes": {
+   "pt": "Gosta de quase toda comida que você cozinha, menos doces. Fica na Pousada às terças e domingos à noite.",
+   "en": "Likes almost any dish you cook, except sweets. At the Inn on Tuesday and Sunday nights.",
+   "es": "Le gusta casi cualquier plato que cocines, salvo los dulces. Está en la Posada martes y domingos por la noche."
+  },
+  "face": 11
+ },
+ {
+  "id": "mary",
+  "name": "Mary",
+  "group": "bachelorette",
+  "birthday": {
+   "season": "winter",
+   "day": 20,
+   "alt": 25,
+   "verify": true
+  },
+  "places": [
+   "library",
+   "mothers_hill"
+  ],
+  "role": {
+   "pt": "Cuida da Biblioteca e está escrevendo um livro",
+   "en": "Runs the Library and is writing a book",
+   "es": "Lleva la Biblioteca y está escribiendo un libro"
+  },
+  "rival": "gray",
+  "gifts": {
+   "loved": [
+    "bamboo_shoot",
+    "bamboo_rice",
+    "mushroom",
+    "poison_mushroom",
+    "mushroom_rice",
+    "truffle",
+    "truffle_rice",
+    "blue_grass",
+    "green_grass",
+    "red_grass",
+    "bodigizer",
+    "turbojolt",
+    "cheese_fondue",
+    "grape_jam",
+    "pumpkin_pudding",
+    "raisin_bread",
+    "relax_tea",
+    "tomato_juice",
+    "veggie_juice",
+    "veggie_latte"
+   ],
+   "liked": [
+    "apple",
+    "apple_pie",
+    "cake",
+    "cheese",
+    "cookie",
+    "honey",
+    "milk",
+    "moondrop",
+    "toy_flower",
+    "pumpkin",
+    "spinach",
+    "sushi",
+    "wool",
+    "jewelry"
+   ],
+   "disliked": [
+    "butter",
+    "curry",
+    "fried_rice",
+    "fries",
+    "pickles"
+   ],
+   "hated": [
+    "branch",
+    "lumber",
+    "trash",
+    "weeds",
+    "chicken_feed",
+    "fish_food",
+    "fodder"
+   ]
+  },
+  "events": [
+   {
+    "heart": "purple",
+    "place": "library",
+    "pt": "A pergunta da Mary: na Biblioteca, das 10h às 16h (menos segunda). Escolha ler um livro.",
+    "en": "Mary's question: in the Library, 10 AM–4 PM (not Monday). Choose to read a book.",
+    "es": "La pregunta de Mary: en la Biblioteca, de 10 a 16 h (no los lunes). Elige leer un libro."
+   },
+   {
+    "heart": "blue",
+    "place": "farm",
+    "pt": "O pedido da Mary: ao sair de casa. Ela pede para ler o roteiro dela.",
+    "en": "Mary's request: when leaving your house. She asks you to read her script.",
+    "es": "El pedido de Mary: al salir de casa. Te pide leer su guion."
+   }
+  ],
+  "notes": {
+   "pt": "Às segundas de manhã (sem chuva) ela colhe ervas no Monte da Mãe e à tarde vai ao Supermercado. Fontes divergem sobre o aniversário (inverno 20 ou 30).",
+   "en": "On Monday mornings (no rain) she picks herbs on Mother's Hill and visits the Supermarket in the afternoon. Sources disagree on her birthday (Winter 20 or 30).",
+   "es": "Los lunes por la mañana (sin lluvia) recoge hierbas en el Monte Madre y por la tarde va al Supermercado. Las fuentes difieren sobre su cumpleaños (invierno 20 o 30)."
+  },
+  "face": 84
+ },
+ {
+  "id": "popuri",
+  "name": "Popuri",
+  "group": "bachelorette",
+  "birthday": {
+   "season": "summer",
+   "day": 3,
+   "alt": 10
+  },
+  "places": [
+   "poultry_farm",
+   "hot_spring",
+   "church"
+  ],
+  "role": {
+   "pt": "Filha da Lillia e irmã do Rick, na Granja de galinhas",
+   "en": "Lillia's daughter and Rick's sister, at the Poultry Farm",
+   "es": "Hija de Lillia y hermana de Rick, en la Granja avícola"
+  },
+  "rival": "kai",
+  "gifts": {
+   "loved": [
+    "spa_egg",
+    "boiled_egg",
+    "apple_jam",
+    "apple_pie",
+    "chocolate_cake",
+    "honey",
+    "hot_milk",
+    "ice_cream",
+    "relax_tea",
+    "sandwich",
+    "toy_flower"
+   ],
+   "liked": [
+    "apple",
+    "bamboo_rice",
+    "corn",
+    "grape_jam",
+    "orange_cup",
+    "pineapple",
+    "popcorn",
+    "tomato",
+    "veggie_pancake",
+    "weeds"
+   ],
+   "disliked": [
+    "cheese",
+    "green_pepper",
+    "turnip"
+   ],
+   "hated": [
+    "trash",
+    "ore"
+   ]
+  },
+  "events": [
+   {
+    "heart": "purple",
+    "place": "poultry_farm",
+    "pt": "A pergunta da Popuri: em frente à Granja de galinhas.",
+    "en": "Popuri's question: outside the Poultry Farm.",
+    "es": "La pregunta de Popuri: frente a la Granja avícola."
+   },
+   {
+    "heart": "blue",
+    "place": "farm",
+    "pt": "O pedido da Popuri: ao sair de casa. Dê um ovo a ela; dias depois ela volta para ver se chocou.",
+    "en": "Popuri's request: when leaving your house. Give her an egg; days later she comes back to see if it hatched.",
+    "es": "El pedido de Popuri: al salir de casa. Dale un huevo; días después vuelve a ver si nació."
+   }
+  ],
+  "notes": {
+   "pt": "Domingo: Igreja de manhã e Praça das Rosas à tarde.",
+   "en": "Sunday: Church in the morning and Rose Square in the afternoon.",
+   "es": "Domingo: Iglesia por la mañana y Plaza de las Rosas por la tarde."
+  },
+  "face": 121
+ },
+ {
+  "id": "anna",
+  "name": "Anna",
+  "group": "villager",
+  "birthday": {
+   "season": "fall",
+   "day": 22
+  },
+  "places": [
+   "basil_house"
+  ],
+  "role": {
+   "pt": "Mãe da Mary, esposa do Basil",
+   "en": "Mary's mother, Basil's wife",
+   "es": "Madre de Mary, esposa de Basil"
+  },
+  "face": 79
+ },
+ {
+  "id": "barley",
+  "name": "Barley",
+  "group": "villager",
+  "birthday": {
+   "season": "spring",
+   "day": 17
+  },
+  "places": [
+   "yodel_ranch"
+  ],
+  "role": {
+   "pt": "Dono do Rancho Yodel, avô da May (vende vacas, ovelhas e cavalo)",
+   "en": "Owner of Yodel Ranch, May's grandfather (sells cows, sheep, horse)",
+   "es": "Dueño del Rancho Yodel, abuelo de May (vende vacas, ovejas y caballo)"
+  },
+  "face": 94
+ },
+ {
+  "id": "basil",
+  "name": "Basil",
+  "group": "villager",
+  "birthday": {
+   "season": "summer",
+   "day": 11
+  },
+  "places": [
+   "basil_house"
+  ],
+  "role": {
+   "pt": "Botânico, pai da Mary",
+   "en": "Botanist, Mary's father",
+   "es": "Botánico, padre de Mary"
+  },
+  "face": 74
+ },
+ {
+  "id": "carter",
+  "name": "Carter",
+  "group": "villager",
+  "birthday": {
+   "season": "fall",
+   "day": 20
+  },
+  "places": [
+   "church"
+  ],
+  "role": {
+   "pt": "Pastor da Igreja",
+   "en": "Pastor at the Church",
+   "es": "Pastor de la Iglesia"
+  },
+  "face": 62
+ },
+ {
+  "id": "cliff",
+  "name": "Cliff",
+  "group": "villager",
+  "birthday": {
+   "season": "summer",
+   "day": 6
+  },
+  "places": [
+   "inn",
+   "church"
+  ],
+  "role": {
+   "pt": "Viajante hospedado na Pousada; rival da Ann",
+   "en": "Drifter staying at the Inn; Ann's rival",
+   "es": "Viajero alojado en la Posada; rival de Ann"
+  },
+  "face": 67
+ },
+ {
+  "id": "doug",
+  "name": "Doug",
+  "group": "villager",
+  "birthday": {
+   "season": "winter",
+   "day": 11
+  },
+  "places": [
+   "inn"
+  ],
+  "role": {
+   "pt": "Dono da Pousada, pai da Ann",
+   "en": "Inn owner, Ann's father",
+   "es": "Dueño de la Posada, padre de Ann"
+  },
+  "face": 32
+ },
+ {
+  "id": "duke",
+  "name": "Duke",
+  "group": "villager",
+  "birthday": {
+   "season": "winter",
+   "day": 15
+  },
+  "places": [
+   "winery"
+  ],
+  "role": {
+   "pt": "Dono da Vinícola Aja, marido da Manna",
+   "en": "Owner of the Aja Winery, Manna's husband",
+   "es": "Dueño de la Bodega Aja, marido de Manna"
+  },
+  "face": 130
+ },
+ {
+  "id": "ellen",
+  "name": "Ellen",
+  "group": "villager",
+  "birthday": {
+   "season": "winter",
+   "day": 13
+  },
+  "places": [
+   "ellen_house"
+  ],
+  "role": {
+   "pt": "Avó da Elli e do Stu",
+   "en": "Elli and Stu's grandmother",
+   "es": "Abuela de Elli y Stu"
+  },
+  "face": 141
+ },
+ {
+  "id": "gotz",
+  "name": "Gotz",
+  "group": "villager",
+  "birthday": {
+   "season": "fall",
+   "day": 2
+  },
+  "places": [
+   "gotz_house"
+  ],
+  "role": {
+   "pt": "Carpinteiro: faz as ampliações da casa e da fazenda",
+   "en": "Carpenter: builds house and farm extensions",
+   "es": "Carpintero: hace las ampliaciones de la casa y la granja"
+  },
+  "face": 146
+ },
+ {
+  "id": "gray",
+  "name": "Gray",
+  "group": "villager",
+  "birthday": {
+   "season": "winter",
+   "day": 6
+  },
+  "places": [
+   "blacksmith",
+   "inn",
+   "library"
+  ],
+  "role": {
+   "pt": "Aprendiz de ferreiro, neto do Saibara; rival da Mary",
+   "en": "Apprentice blacksmith, Saibara's grandson; Mary's rival",
+   "es": "Aprendiz de herrero, nieto de Saibara; rival de Mary"
+  },
+  "face": 24
+ },
+ {
+  "id": "greg",
+  "name": "Greg",
+  "group": "villager",
+  "birthday": {
+   "season": "spring",
+   "day": 29
+  },
+  "places": [
+   "zack_house",
+   "beach"
+  ],
+  "role": {
+   "pt": "Pescador; te dá a vara de pesca melhor depois de 50 peixes",
+   "en": "Fisherman; gives you the better fishing pole after 50 fish",
+   "es": "Pescador; te da la caña mejor tras 50 peces"
+  },
+  "face": 190
+ },
+ {
+  "id": "harris",
+  "name": "Harris",
+  "group": "villager",
+  "birthday": {
+   "season": "summer",
+   "day": 4
+  },
+  "places": [
+   "mayor_house",
+   "town"
+  ],
+  "role": {
+   "pt": "Policial da cidade, filho do prefeito",
+   "en": "Town policeman, the mayor's son",
+   "es": "Policía del pueblo, hijo del alcalde"
+  },
+  "face": 169
+ },
+ {
+  "id": "jeff",
+  "name": "Jeff",
+  "group": "villager",
+  "birthday": {
+   "season": "winter",
+   "day": 29
+  },
+  "places": [
+   "supermarket",
+   "clinic"
+  ],
+  "role": {
+   "pt": "Dono do Supermercado, pai da Karen",
+   "en": "Supermarket owner, Karen's father",
+   "es": "Dueño del Supermercado, padre de Karen"
+  },
+  "face": 0
+ },
+ {
+  "id": "kai",
+  "name": "Kai",
+  "group": "villager",
+  "birthday": {
+   "season": "summer",
+   "day": 22
+  },
+  "places": [
+   "kai_house",
+   "beach"
+  ],
+  "role": {
+   "pt": "Só aparece no verão, na lanchonete da praia; rival da Popuri",
+   "en": "Only around in summer, at the beach snack shack; Popuri's rival",
+   "es": "Solo aparece en verano, en el chiringuito de la playa; rival de Popuri"
+  },
+  "face": 152
+ },
+ {
+  "id": "kano",
+  "name": "Kano",
+  "group": "villager",
+  "birthday": {
+   "season": "winter",
+   "day": 2
+  },
+  "places": [
+   "mayor_house",
+   "mothers_hill"
+  ],
+  "role": {
+   "pt": "Fotógrafo que visita a cidade",
+   "en": "Photographer visiting town",
+   "es": "Fotógrafo que visita el pueblo"
+  },
+  "face": 174
+ },
+ {
+  "id": "lillia",
+  "name": "Lillia",
+  "group": "villager",
+  "birthday": {
+   "season": "spring",
+   "day": 19
+  },
+  "places": [
+   "poultry_farm"
+  ],
+  "role": {
+   "pt": "Dona da Granja de galinhas, mãe da Popuri e do Rick",
+   "en": "Owner of the Poultry Farm, Popuri and Rick's mother",
+   "es": "Dueña de la Granja avícola, madre de Popuri y Rick"
+  },
+  "face": 109
+ },
+ {
+  "id": "louis",
+  "name": "Louis",
+  "group": "villager",
+  "birthday": {
+   "season": "spring",
+   "day": 2
+  },
+  "places": [
+   "gotz_house"
+  ],
+  "role": {
+   "pt": "Inventor que fica na casa do Gotz",
+   "en": "Inventor staying at Gotz's house",
+   "es": "Inventor que vive en casa de Gotz"
+  },
+  "face": 185
+ },
+ {
+  "id": "manna",
+  "name": "Manna",
+  "group": "villager",
+  "birthday": {
+   "season": "fall",
+   "day": 11
+  },
+  "places": [
+   "winery",
+   "basil_house"
+  ],
+  "role": {
+   "pt": "Esposa do Duke, adora uma fofoca",
+   "en": "Duke's wife, loves gossip",
+   "es": "Esposa de Duke, le encanta cotillear"
+  },
+  "face": 136
+ },
+ {
+  "id": "may",
+  "name": "May",
+  "group": "villager",
+  "birthday": {
+   "season": "winter",
+   "day": 26
+  },
+  "places": [
+   "yodel_ranch"
+  ],
+  "role": {
+   "pt": "Neta do Barley, no Rancho Yodel",
+   "en": "Barley's granddaughter, at Yodel Ranch",
+   "es": "Nieta de Barley, en el Rancho Yodel"
+  },
+  "face": 99
+ },
+ {
+  "id": "rick",
+  "name": "Rick",
+  "group": "villager",
+  "birthday": {
+   "season": "fall",
+   "day": 27
+  },
+  "places": [
+   "poultry_farm",
+   "blacksmith"
+  ],
+  "role": {
+   "pt": "Irmão da Popuri, cuida da Granja; rival da Karen",
+   "en": "Popuri's brother, runs the Poultry Farm; Karen's rival",
+   "es": "Hermano de Popuri, lleva la Granja; rival de Karen"
+  },
+  "face": 114
+ },
+ {
+  "id": "saibara",
+  "name": "Saibara",
+  "group": "villager",
+  "birthday": {
+   "season": "spring",
+   "day": 11
+  },
+  "places": [
+   "blacksmith"
+  ],
+  "role": {
+   "pt": "Ferreiro: melhora suas ferramentas",
+   "en": "Blacksmith: upgrades your tools",
+   "es": "Herrero: mejora tus herramientas"
+  },
+  "face": 19
+ },
+ {
+  "id": "sasha",
+  "name": "Sasha",
+  "group": "villager",
+  "birthday": {
+   "season": "spring",
+   "day": 30
+  },
+  "places": [
+   "supermarket"
+  ],
+  "role": {
+   "pt": "Esposa do Jeff, mãe da Karen",
+   "en": "Jeff's wife, Karen's mother",
+   "es": "Esposa de Jeff, madre de Karen"
+  },
+  "face": 6
+ },
+ {
+  "id": "stu",
+  "name": "Stu",
+  "group": "villager",
+  "birthday": {
+   "season": "fall",
+   "day": 5
+  },
+  "places": [
+   "ellen_house"
+  ],
+  "role": {
+   "pt": "Irmão mais novo da Elli",
+   "en": "Elli's little brother",
+   "es": "Hermano pequeño de Elli"
+  },
+  "face": 200
+ },
+ {
+  "id": "thomas",
+  "name": "Thomas",
+  "group": "villager",
+  "birthday": {
+   "season": "summer",
+   "day": 25
+  },
+  "places": [
+   "mayor_house",
+   "ellen_house"
+  ],
+  "role": {
+   "pt": "Prefeito de Mineral Town",
+   "en": "Mayor of Mineral Town",
+   "es": "Alcalde de Mineral Town"
+  },
+  "face": 104
+ },
+ {
+  "id": "tim",
+  "name": "Tim (Doutor)",
+  "group": "villager",
+  "birthday": {
+   "season": "fall",
+   "day": 17
+  },
+  "places": [
+   "clinic"
+  ],
+  "role": {
+   "pt": "Médico da Clínica; rival da Elli",
+   "en": "Doctor at the Clinic; Elli's rival",
+   "es": "Médico de la Clínica; rival de Elli"
+  },
+  "face": 46
+ },
+ {
+  "id": "won",
+  "name": "Won",
+  "group": "villager",
+  "birthday": {
+   "season": "winter",
+   "day": 19
+  },
+  "places": [
+   "won_shop",
+   "inn"
+  ],
+  "role": {
+   "pt": "Vendedor de coisas raras (sementes especiais, bola, etc.)",
+   "en": "Peddler of rare goods (special seeds, ball, etc.)",
+   "es": "Vendedor de cosas raras (semillas especiales, pelota, etc.)"
+  },
+  "face": 247
+ },
+ {
+  "id": "zack",
+  "name": "Zack",
+  "group": "villager",
+  "birthday": {
+   "season": "summer",
+   "day": 29
+  },
+  "places": [
+   "zack_house",
+   "farm"
+  ],
+  "role": {
+   "pt": "Recolhe o que você coloca na caixa de envio todo dia às 17h",
+   "en": "Collects your shipping bin every day at 5 PM",
+   "es": "Recoge tu caja de envíos cada día a las 17 h"
+  },
+  "face": 159
+ }
 ]

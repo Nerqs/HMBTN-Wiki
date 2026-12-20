@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Art from '../../../components/Art.astro';
 import { t } from '../../../i18n/ui.js';
 import { people, loc, dateLabel, seasonName, L, langPaths } from '../../../lib/site.js';
 export const getStaticPaths = langPaths;
@@ -13,7 +14,8 @@ const others = people.filter((p) => p.group !== 'bachelorette').sort((a, b) => a
   <h2>💕 {ui.bachelorettes}</h2>
   <div class="grid">
     {girls.map((p) => (
-      <a class="card tile" href={L(lang, `pessoas/${p.id}`)}>
+      <a class="card tile person" href={L(lang, `pessoas/${p.id}`)}>
+        <Art k={`face:${p.id}`} fallback="💕" size="l" />
         <strong>{p.name}</strong>
         <small class="muted">🎂 {dateLabel(p.birthday.season, p.birthday.day, lang)}</small>
       </a>
@@ -22,9 +24,10 @@ const others = people.filter((p) => p.group !== 'bachelorette').sort((a, b) => a
   <h2>🏘️ {ui.villagers}</h2>
   <div class="list">
     {others.map((p) => (
-      <a class="card tile" href={L(lang, `pessoas/${p.id}`)}>
-        <strong>{p.name} <span class={`season s-${p.birthday.season}`} style="font-size:.7rem">🎂 {dateLabel(p.birthday.season, p.birthday.day, lang)}</span></strong>
-        <small class="muted">{loc(p.role, lang)}</small>
+      <a class="card tile row" href={L(lang, `pessoas/${p.id}`)}>
+        <Art k={`face:${p.id}`} fallback="🧑‍🌾" size="m" />
+        <span><strong>{p.name} <span class={`season s-${p.birthday.season}`} style="font-size:.7rem">🎂 {dateLabel(p.birthday.season, p.birthday.day, lang)}</span></strong>
+        <small class="muted" style="display:block">{loc(p.role, lang)}</small></span>
       </a>
     ))}
   </div>

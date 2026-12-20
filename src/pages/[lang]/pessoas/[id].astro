@@ -1,7 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Art from '../../../components/Art.astro';
 import { t, LANGS } from '../../../i18n/ui.js';
-import { people, loc, dateLabel, placeName, itemName, personById, seasonName, L } from '../../../lib/site.js';
+import { people, loc, dateLabel, placeName, itemName, itemArt, personById, seasonName, L } from '../../../lib/site.js';
 export function getStaticPaths() {
   return LANGS.flatMap((lang) => people.map((p) => ({ params: { lang, id: p.id } })));
 }
@@ -14,8 +15,10 @@ const giftGroups = ['loved', 'liked', 'disliked', 'hated'].filter((g) => p.gifts
 ---
 <Base lang={lang} title={p.name} path={`pessoas/${p.id}`}>
   <p><a href={L(lang, 'pessoas')}>← {ui.people}</a></p>
-  <h1>{p.name}</h1>
-  <p class="muted">{loc(p.role, lang)}</p>
+  <div class="person-head">
+    <Art k={`face:${p.id}`} fallback="🧑‍🌾" size="xl" />
+    <div><h1>{p.name}</h1><p class="muted" style="margin:0">{loc(p.role, lang)}</p></div>
+  </div>
   <div class="card">
     <dl class="facts">
       <dt>🎂 {ui.birthday}</dt>
@@ -33,7 +36,7 @@ const giftGroups = ['loved', 'liked', 'disliked', 'hated'].filter((g) => p.gifts
   {giftGroups.map((g) => (
     <div class={`g-${g}`} style="margin-bottom:10px">
       <h3>{ui[g]}</h3>
-      <div class="chips">{p.gifts[g].map((i) => <span class="chip">{itemName(i, lang)}</span>)}</div>
+      <div class="chips">{p.gifts[g].map((i) => <span class="chip"><Art k={itemArt(i)} size="s" />{itemName(i, lang)}</span>)}</div>
     </div>
   ))}
   {p.events?.length > 0 && (

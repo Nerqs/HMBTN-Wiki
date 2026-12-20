@@ -13,6 +13,7 @@ const nav = [
   { href: 'plantacoes', label: ui.crops, icon: '🌱' },
   { href: 'power-berries', label: ui.berries, icon: '🍓' },
   { href: 'pesca', label: ui.fishing, icon: '🎣' },
+  { href: 'importar', label: ui.importNav, icon: '💿' },
 ];
 const current = path.split('/')[0];
 ---
@@ -67,6 +68,7 @@ const current = path.split('/')[0];
     <script id="i18n-search" type="application/json" set:html={JSON.stringify({ none: ui.searchNoResults, hint: ui.searchHint, types: ui.types })}></script>
     <script>
       import './../lib/search-client.js';
+      import './../lib/art-client.js';
     </script>
   </body>
 </html>

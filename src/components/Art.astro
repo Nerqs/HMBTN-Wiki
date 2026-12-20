@@ -1,0 +1,5 @@
+---
+// Mostra a imagem do jogo (se importada) ou o emoji de reserva.
+const { k, fallback = '', size = 'm' } = Astro.props;
+---
+{k ? <span class={`art art-${size}`} data-art={k}>{fallback}</span> : <span class={`art art-${size}`}>{fallback}</span>}

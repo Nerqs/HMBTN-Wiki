@@ -4,8 +4,8 @@ import { people, festivals, loc, placeName, seasonName, L } from '../lib/site.js
 const { lang } = Astro.props;
 const ui = t(lang);
 const events = [
-  ...festivals.map((f) => ({ s: f.season, d: f.day, icon: '🎉', title: loc(f.name, lang), sub: placeName(f.place, lang), href: L(lang, 'calendario') + '#' + f.id })),
-  ...people.map((p) => ({ s: p.birthday.season, d: p.birthday.day, icon: '🎂', title: `${ui.birthdayOf} ${p.name}`, sub: loc(p.role, lang), href: L(lang, `pessoas/${p.id}`) })),
+  ...festivals.map((f) => ({ s: f.season, d: f.day, icon: '🎉', title: loc(f.name, lang), sub: placeName(f.place, lang), href: L(lang, 'calendario') + '#' + f.id, art: null })),
+  ...people.map((p) => ({ s: p.birthday.season, d: p.birthday.day, icon: '🎂', title: `${ui.birthdayOf} ${p.name}`, sub: loc(p.role, lang), href: L(lang, `pessoas/${p.id}`), art: `face:${p.id}` })),
 ];
 ---
 <section class="card today-card">
@@ -23,6 +23,7 @@ const events = [
   <script type="application/json" id="today-data" set:html={JSON.stringify({ events, none: ui.nothingToday })}></script>
 </section>
 <script>
+  import { paintArt } from '../lib/art-client.js';
   const data = JSON.parse(document.getElementById('today-data').textContent);
   const sSel = document.getElementById('today-season');
   const dSel = document.getElementById('today-day');
@@ -38,10 +39,11 @@ const events = [
     if (!hits.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = data.none; list.append(p); return; }
     for (const e of hits) {
       const a = document.createElement('a'); a.className = 'card tile'; a.href = e.href;
-      const strong = document.createElement('strong'); strong.textContent = `${e.icon} ${e.title}` + (e.d !== d ? ` (${e.d})` : '');
+      const icon = document.createElement('span'); icon.className = 'art art-s'; icon.textContent = e.icon; if (e.art) icon.dataset.art = e.art;
+      const strong = document.createElement('strong'); strong.append(icon, ` ${e.title}` + (e.d !== d ? ` (${e.d})` : ''));
       const small = document.createElement('small'); small.className = 'muted'; small.textContent = e.sub;
       a.append(strong, small); list.append(a);
     }
   }
-  sSel.addEventListener('change', draw); dSel.addEventListener('change', draw); draw();
+  sSel.addEventListener('change', () => { draw(); paintArt(list); }); dSel.addEventListener('change', () => { draw(); paintArt(list); }); draw(); paintArt(list);
 </script>

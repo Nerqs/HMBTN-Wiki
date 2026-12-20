@@ -136,3 +136,29 @@ th { font-size: .8rem; color: var(--muted); font-weight: 600; }
 .today { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
 .today select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
 .foot { margin-top: 32px; font-size: .85rem; color: var(--muted); }
+
+/* Imagens do jogo */
+.art { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; line-height: 1; }
+.art img { display: block; }
+.art-s { width: 22px; height: 22px; font-size: 1rem; }
+.art-m { width: 36px; height: 36px; font-size: 1.4rem; }
+.art-l { width: 64px; height: 64px; font-size: 2rem; }
+.art-xl { width: 96px; height: 96px; font-size: 3rem; }
+.art-item { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.art-face { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.has-art .art-m .art-face, .has-art .art-s .art-face { border-radius: 50%; background: var(--green-soft); }
+.art-map { width: 100%; height: auto; }
+.art-map img { width: 100%; height: auto; image-rendering: pixelated; border-radius: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; }
+.chip .art:empty { display: none; }
+.tile.row { flex-direction: row; align-items: center; gap: 10px; }
+.tile.person { align-items: center; text-align: center; }
+.person-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+.hit .art { grid-row: span 2; align-self: center; width: 40px; height: 40px; }
+.import-cta { display: block; text-decoration: none; margin-bottom: 12px; color: var(--ink); }
+.has-art .import-cta { display: none; }
+.btn { display: inline-block; font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 999px; border: 0; background: var(--green); color: #fff; cursor: pointer; }
+.btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); margin-top: 8px; }
+.maps { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.maps figure { margin: 0; }
+.maps figcaption { text-align: center; color: var(--muted); font-size: .9rem; }

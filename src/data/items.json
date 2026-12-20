@@ -1,90 +1,571 @@
 {
-  "turnip": { "pt": "Nabo", "en": "Turnip", "es": "Nabo" },
-  "potato": { "pt": "Batata", "en": "Potato", "es": "Patata" },
-  "cucumber": { "pt": "Pepino", "en": "Cucumber", "es": "Pepino" },
-  "cabbage": { "pt": "Repolho", "en": "Cabbage", "es": "Repollo" },
-  "strawberry": { "pt": "Morango", "en": "Strawberry", "es": "Fresa" },
-  "tomato": { "pt": "Tomate", "en": "Tomato", "es": "Tomate" },
-  "corn": { "pt": "Milho", "en": "Corn", "es": "Maíz" },
-  "onion": { "pt": "Cebola", "en": "Onion", "es": "Cebolla" },
-  "pineapple": { "pt": "Abacaxi", "en": "Pineapple", "es": "Piña" },
-  "pumpkin": { "pt": "Abóbora", "en": "Pumpkin", "es": "Calabaza" },
-  "eggplant": { "pt": "Berinjela", "en": "Eggplant", "es": "Berenjena" },
-  "carrot": { "pt": "Cenoura", "en": "Carrot", "es": "Zanahoria" },
-  "sweet_potato": { "pt": "Batata-doce", "en": "Sweet potato", "es": "Batata" },
-  "green_pepper": { "pt": "Pimentão", "en": "Green pepper", "es": "Pimiento" },
-  "spinach": { "pt": "Espinafre", "en": "Spinach", "es": "Espinaca" },
-  "grass": { "pt": "Capim", "en": "Grass", "es": "Pasto" },
-  "orange_cup": { "pt": "Orange Cup (fruta da estufa)", "en": "Orange Cup", "es": "Orange Cup (fruta de invernadero)" },
-  "moondrop": { "pt": "Flor Moondrop", "en": "Moondrop flower", "es": "Flor Moondrop" },
-  "toy_flower": { "pt": "Flor Toy", "en": "Toy flower", "es": "Flor Toy" },
-  "pink_cat": { "pt": "Flor Pink Cat", "en": "Pink Cat flower", "es": "Flor Pink Cat" },
-  "magic_red": { "pt": "Flor Magic Red", "en": "Magic Red flower", "es": "Flor Magic Red" },
-  "flowers": { "pt": "Flores (qualquer uma)", "en": "Flowers (any)", "es": "Flores (cualquiera)" },
-  "apple": { "pt": "Maçã", "en": "Apple", "es": "Manzana" },
-  "apple_pie": { "pt": "Torta de maçã", "en": "Apple pie", "es": "Tarta de manzana" },
-  "apple_jam": { "pt": "Geleia de maçã", "en": "Apple jam", "es": "Mermelada de manzana" },
-  "bamboo_rice": { "pt": "Arroz com broto de bambu", "en": "Bamboo rice", "es": "Arroz con bambú" },
-  "bamboo_shoot": { "pt": "Broto de bambu", "en": "Bamboo shoot", "es": "Brote de bambú" },
-  "cake": { "pt": "Bolo", "en": "Cake", "es": "Pastel" },
-  "chocolate_cake": { "pt": "Bolo de chocolate", "en": "Chocolate cake", "es": "Pastel de chocolate" },
-  "cheesecake": { "pt": "Cheesecake", "en": "Cheesecake", "es": "Tarta de queso" },
-  "curry": { "pt": "Curry", "en": "Curry", "es": "Curry" },
-  "fried_rice": { "pt": "Arroz frito", "en": "Fried rice", "es": "Arroz frito" },
-  "grilled_fish": { "pt": "Peixe grelhado", "en": "Grilled fish", "es": "Pescado a la parrilla" },
-  "omelet_rice": { "pt": "Omelete de arroz", "en": "Rice omelet", "es": "Tortilla de arroz" },
-  "salad": { "pt": "Salada", "en": "Salad", "es": "Ensalada" },
-  "sushi": { "pt": "Sushi", "en": "Sushi", "es": "Sushi" },
-  "sashimi": { "pt": "Sashimi", "en": "Sashimi", "es": "Sashimi" },
-  "spa_egg": { "pt": "Ovo cozido na fonte termal", "en": "Spa-boiled egg", "es": "Huevo de aguas termales" },
-  "boiled_egg": { "pt": "Ovo cozido", "en": "Boiled egg", "es": "Huevo cocido" },
-  "scrambled_eggs": { "pt": "Ovos mexidos", "en": "Scrambled eggs", "es": "Huevos revueltos" },
-  "cookie": { "pt": "Biscoito", "en": "Cookie", "es": "Galleta" },
-  "popcorn": { "pt": "Pipoca", "en": "Popcorn", "es": "Palomitas" },
-  "ice_cream": { "pt": "Sorvete", "en": "Ice cream", "es": "Helado" },
-  "pizza": { "pt": "Pizza", "en": "Pizza", "es": "Pizza" },
-  "truffle": { "pt": "Trufa", "en": "Truffle", "es": "Trufa" },
-  "wine": { "pt": "Vinho", "en": "Wine", "es": "Vino" },
-  "cheese": { "pt": "Queijo", "en": "Cheese", "es": "Queso" },
-  "cheese_fondue": { "pt": "Fondue de queijo", "en": "Cheese fondue", "es": "Fondue de queso" },
-  "egg": { "pt": "Ovo", "en": "Egg", "es": "Huevo" },
-  "miso_soup": { "pt": "Sopa de missô", "en": "Miso soup", "es": "Sopa de miso" },
-  "honey": { "pt": "Mel", "en": "Honey", "es": "Miel" },
-  "jam_bun": { "pt": "Pão com geleia", "en": "Jam bun", "es": "Bollo de mermelada" },
-  "sweets": { "pt": "Doces em geral", "en": "Sweet food in general", "es": "Dulces en general" },
-  "blue_grass": { "pt": "Erva azul", "en": "Blue grass", "es": "Hierba azul" },
-  "green_grass": { "pt": "Erva verde", "en": "Green grass", "es": "Hierba verde" },
-  "red_grass": { "pt": "Erva vermelha", "en": "Red grass", "es": "Hierba roja" },
-  "bodigizer": { "pt": "Bodigizer", "en": "Bodigizer", "es": "Bodigizer" },
-  "turbojolt": { "pt": "Turbojolt", "en": "Turbojolt", "es": "Turbojolt" },
-  "grape_jam": { "pt": "Geleia de uva", "en": "Grape jam", "es": "Mermelada de uva" },
-  "mushroom": { "pt": "Cogumelo", "en": "Mushroom", "es": "Champiñón" },
-  "poison_mushroom": { "pt": "Cogumelo venenoso", "en": "Poisonous mushroom", "es": "Seta venenosa" },
-  "mushroom_rice": { "pt": "Arroz com cogumelo", "en": "Mushroom rice", "es": "Arroz con setas" },
-  "truffle_rice": { "pt": "Arroz com trufa", "en": "Truffle rice", "es": "Arroz con trufa" },
-  "pumpkin_pudding": { "pt": "Pudim de abóbora", "en": "Pumpkin pudding", "es": "Flan de calabaza" },
-  "raisin_bread": { "pt": "Pão de passas", "en": "Raisin bread", "es": "Pan de pasas" },
-  "relax_tea": { "pt": "Chá relaxante", "en": "Relaxation tea", "es": "Té relajante" },
-  "tomato_juice": { "pt": "Suco de tomate", "en": "Tomato juice", "es": "Zumo de tomate" },
-  "veggie_juice": { "pt": "Suco de legumes", "en": "Vegetable juice", "es": "Zumo de verduras" },
-  "veggie_latte": { "pt": "Vitamina de legumes", "en": "Veggie latte", "es": "Batido de verduras" },
-  "milk": { "pt": "Leite", "en": "Milk", "es": "Leche" },
-  "hot_milk": { "pt": "Leite quente", "en": "Hot milk", "es": "Leche caliente" },
-  "wool": { "pt": "Lã", "en": "Wool", "es": "Lana" },
-  "jewelry": { "pt": "Joia", "en": "Jewelry", "es": "Joya" },
-  "butter": { "pt": "Manteiga", "en": "Butter", "es": "Mantequilla" },
-  "fries": { "pt": "Batata frita", "en": "Fries", "es": "Patatas fritas" },
-  "pickles": { "pt": "Conservas", "en": "Pickles", "es": "Encurtidos" },
-  "sandwich": { "pt": "Sanduíche", "en": "Sandwich", "es": "Sándwich" },
-  "veggie_pancake": { "pt": "Panqueca de legumes", "en": "Veggie pancake", "es": "Tortita de verduras" },
-  "weeds": { "pt": "Mato", "en": "Weeds", "es": "Maleza" },
-  "fish": { "pt": "Peixe (cru)", "en": "Fish (raw)", "es": "Pescado (crudo)" },
-  "branch": { "pt": "Galho", "en": "Branch", "es": "Rama" },
-  "lumber": { "pt": "Madeira", "en": "Lumber", "es": "Madera" },
-  "trash": { "pt": "Lixo", "en": "Trash", "es": "Basura" },
-  "ore": { "pt": "Minérios", "en": "Ores", "es": "Minerales" },
-  "chicken_feed": { "pt": "Ração de galinha", "en": "Chicken feed", "es": "Pienso de gallina" },
-  "fish_food": { "pt": "Ração de peixe", "en": "Fish food", "es": "Comida para peces" },
-  "fodder": { "pt": "Forragem", "en": "Fodder", "es": "Forraje" },
-  "blue_feather": { "pt": "Pena azul", "en": "Blue feather", "es": "Pluma azul" }
+ "turnip": {
+  "pt": "Nabo",
+  "en": "Turnip",
+  "es": "Nabo",
+  "game": 65
+ },
+ "potato": {
+  "pt": "Batata",
+  "en": "Potato",
+  "es": "Patata",
+  "game": 66
+ },
+ "cucumber": {
+  "pt": "Pepino",
+  "en": "Cucumber",
+  "es": "Pepino",
+  "game": 67
+ },
+ "cabbage": {
+  "pt": "Repolho",
+  "en": "Cabbage",
+  "es": "Repollo",
+  "game": 69
+ },
+ "strawberry": {
+  "pt": "Morango",
+  "en": "Strawberry",
+  "es": "Fresa",
+  "game": 68
+ },
+ "tomato": {
+  "pt": "Tomate",
+  "en": "Tomato",
+  "es": "Tomate",
+  "game": 70
+ },
+ "corn": {
+  "pt": "Milho",
+  "en": "Corn",
+  "es": "Maíz",
+  "game": 71
+ },
+ "onion": {
+  "pt": "Cebola",
+  "en": "Onion",
+  "es": "Cebolla",
+  "game": 72
+ },
+ "pineapple": {
+  "pt": "Abacaxi",
+  "en": "Pineapple",
+  "es": "Piña",
+  "game": 74
+ },
+ "pumpkin": {
+  "pt": "Abóbora",
+  "en": "Pumpkin",
+  "es": "Calabaza",
+  "game": 73
+ },
+ "eggplant": {
+  "pt": "Berinjela",
+  "en": "Eggplant",
+  "es": "Berenjena",
+  "game": 75
+ },
+ "carrot": {
+  "pt": "Cenoura",
+  "en": "Carrot",
+  "es": "Zanahoria",
+  "game": 76
+ },
+ "sweet_potato": {
+  "pt": "Batata-doce",
+  "en": "Sweet potato",
+  "es": "Batata",
+  "game": 77
+ },
+ "green_pepper": {
+  "pt": "Pimentão",
+  "en": "Green pepper",
+  "es": "Pimiento",
+  "game": 79
+ },
+ "spinach": {
+  "pt": "Espinafre",
+  "en": "Spinach",
+  "es": "Espinaca",
+  "game": 78
+ },
+ "grass": {
+  "pt": "Capim",
+  "en": "Grass",
+  "es": "Pasto",
+  "game": 80
+ },
+ "orange_cup": {
+  "pt": "Taça Laranja",
+  "en": "Orange Cup fruit",
+  "es": "Fruta Orange Cup",
+  "game": 86
+ },
+ "moondrop": {
+  "pt": "Flor Gota da Lua",
+  "en": "Moondrop flower",
+  "es": "Flor Moondrop",
+  "game": 81
+ },
+ "toy_flower": {
+  "pt": "Flor-Brinquedo",
+  "en": "Toy Flower",
+  "es": "Flor Toy",
+  "game": 85
+ },
+ "pink_cat": {
+  "pt": "Flor Gato Rosa",
+  "en": "Pink Cat flower",
+  "es": "Flor Pink Cat",
+  "game": 82
+ },
+ "magic_red": {
+  "pt": "Flor Rubra Mágica",
+  "en": "Magic Red flower",
+  "es": "Flor Magic Red",
+  "game": 83
+ },
+ "flowers": {
+  "pt": "Flores (qualquer uma)",
+  "en": "Flowers (any)",
+  "es": "Flores (cualquiera)",
+  "game": 81
+ },
+ "apple": {
+  "pt": "Maçã",
+  "en": "Apple",
+  "es": "Manzana",
+  "game": 87
+ },
+ "apple_pie": {
+  "pt": "Torta de maçã",
+  "en": "Apple pie",
+  "es": "Tarta de manzana",
+  "game": 204
+ },
+ "apple_jam": {
+  "pt": "Doce de maçã",
+  "en": "Apple jam",
+  "es": "Mermelada de manzana",
+  "game": 203
+ },
+ "bamboo_rice": {
+  "pt": "Arroz de bambu",
+  "en": "Bamboo rice",
+  "es": "Arroz con bambú",
+  "game": 205
+ },
+ "bamboo_shoot": {
+  "pt": "Broto de bambu",
+  "en": "Bamboo shoot",
+  "es": "Brote de bambú",
+  "game": 88
+ },
+ "cake": {
+  "pt": "Bolo",
+  "en": "Cake",
+  "es": "Pastel",
+  "game": 225
+ },
+ "chocolate_cake": {
+  "pt": "Bolo de cacau",
+  "en": "Chocolate cake",
+  "es": "Pastel de chocolate",
+  "game": 245
+ },
+ "cheesecake": {
+  "pt": "Cheesecake",
+  "en": "Cheesecake",
+  "es": "Tarta de queso",
+  "game": 201
+ },
+ "curry": {
+  "pt": "Curry",
+  "en": "Curry",
+  "es": "Curry",
+  "game": 178
+ },
+ "fried_rice": {
+  "pt": "Arroz frito",
+  "en": "Fried rice",
+  "es": "Arroz frito",
+  "game": 174
+ },
+ "grilled_fish": {
+  "pt": "Peixe assado",
+  "en": "Grilled fish",
+  "es": "Pescado a la parrilla",
+  "game": 215
+ },
+ "omelet_rice": {
+  "pt": "Omelete de arroz",
+  "en": "Rice omelet",
+  "es": "Tortilla de arroz",
+  "game": 303
+ },
+ "salad": {
+  "pt": "Salada",
+  "en": "Salad",
+  "es": "Ensalada",
+  "game": 179
+ },
+ "sushi": {
+  "pt": "Sushi",
+  "en": "Sushi",
+  "es": "Sushi",
+  "game": 209
+ },
+ "sashimi": {
+  "pt": "Sashimi",
+  "en": "Sashimi",
+  "es": "Sashimi",
+  "game": 214
+ },
+ "spa_egg": {
+  "pt": "Ovo cozido na fonte",
+  "en": "Spa-boiled egg",
+  "es": "Huevo de aguas termales",
+  "game": 135
+ },
+ "boiled_egg": {
+  "pt": "Ovo cozido",
+  "en": "Boiled egg",
+  "es": "Huevo cocido",
+  "game": 198
+ },
+ "scrambled_eggs": {
+  "pt": "Ovos mexidos",
+  "en": "Scrambled eggs",
+  "es": "Huevos revueltos",
+  "game": 196
+ },
+ "cookie": {
+  "pt": "Cookie",
+  "en": "Cookie",
+  "es": "Galleta",
+  "game": 223
+ },
+ "popcorn": {
+  "pt": "Pipoca",
+  "en": "Popcorn",
+  "es": "Palomitas",
+  "game": 190
+ },
+ "ice_cream": {
+  "pt": "Sorvete",
+  "en": "Ice cream",
+  "es": "Helado",
+  "game": 224
+ },
+ "pizza": {
+  "pt": "Pizza",
+  "en": "Pizza",
+  "es": "Pizza",
+  "game": 216
+ },
+ "truffle": {
+  "pt": "Trufa",
+  "en": "Truffle",
+  "es": "Trufa",
+  "game": 92
+ },
+ "wine": {
+  "pt": "Vinho",
+  "en": "Wine",
+  "es": "Vino",
+  "game": 159
+ },
+ "cheese": {
+  "pt": "Queijo",
+  "en": "Cheese",
+  "es": "Queso",
+  "game": 142
+ },
+ "cheese_fondue": {
+  "pt": "Fondue",
+  "en": "Cheese fondue",
+  "es": "Fondue de queso",
+  "game": 202
+ },
+ "egg": {
+  "pt": "Ovo",
+  "en": "Egg",
+  "es": "Huevo",
+  "game": 134
+ },
+ "miso_soup": {
+  "pt": "Missoshiru",
+  "en": "Miso soup",
+  "es": "Sopa de miso",
+  "game": 176
+ },
+ "honey": {
+  "pt": "Mel",
+  "en": "Honey",
+  "es": "Miel",
+  "game": 151
+ },
+ "jam_bun": {
+  "pt": "Sonho",
+  "en": "Jam bun",
+  "es": "Bollo de mermelada",
+  "game": 211
+ },
+ "sweets": {
+  "pt": "Doces em geral",
+  "en": "Sweet food in general",
+  "es": "Dulces en general"
+ },
+ "blue_grass": {
+  "pt": "Erva azul",
+  "en": "Blue grass",
+  "es": "Hierba azul",
+  "game": 93
+ },
+ "green_grass": {
+  "pt": "Erva verde",
+  "en": "Green grass",
+  "es": "Hierba verde",
+  "game": 95
+ },
+ "red_grass": {
+  "pt": "Erva vermelha",
+  "en": "Red grass",
+  "es": "Hierba roja",
+  "game": 94
+ },
+ "bodigizer": {
+  "pt": "Bodigizer",
+  "en": "Bodigizer",
+  "es": "Bodigizer",
+  "game": 155
+ },
+ "turbojolt": {
+  "pt": "Turbojolt",
+  "en": "Turbojolt",
+  "es": "Turbojolt",
+  "game": 157
+ },
+ "grape_jam": {
+  "pt": "Doce de uva",
+  "en": "Grape jam",
+  "es": "Mermelada de uva",
+  "game": 208
+ },
+ "mushroom": {
+  "pt": "Cogumelo",
+  "en": "Mushroom",
+  "es": "Champiñón",
+  "game": 90
+ },
+ "poison_mushroom": {
+  "pt": "Cogumelo venenoso",
+  "en": "Poisonous Mushroom",
+  "es": "Seta venenosa",
+  "game": 91
+ },
+ "mushroom_rice": {
+  "pt": "Arroz de shitake",
+  "en": "Mushroom rice",
+  "es": "Arroz con setas",
+  "game": 206
+ },
+ "truffle_rice": {
+  "pt": "Arroz trufado",
+  "en": "Truffle rice",
+  "es": "Arroz con trufa",
+  "game": 207
+ },
+ "pumpkin_pudding": {
+  "pt": "Pudim de abóbora",
+  "en": "Pumpkin pudding",
+  "es": "Flan de calabaza",
+  "game": 191
+ },
+ "raisin_bread": {
+  "pt": "Pão de passas",
+  "en": "Raisin bread",
+  "es": "Pan de pasas",
+  "game": 212
+ },
+ "relax_tea": {
+  "pt": "Chá relaxante",
+  "en": "Relaxation tea",
+  "es": "Té relajante",
+  "game": 252
+ },
+ "tomato_juice": {
+  "pt": "Suco de tomate",
+  "en": "Tomato juice",
+  "es": "Zumo de tomate",
+  "game": 189
+ },
+ "veggie_juice": {
+  "pt": "Suco verde",
+  "en": "Vegetable juice",
+  "es": "Zumo de verduras",
+  "game": 181
+ },
+ "veggie_latte": {
+  "pt": "Vitamina verde",
+  "en": "Veggie latte",
+  "es": "Batido de verduras",
+  "game": 254
+ },
+ "milk": {
+  "pt": "Leite",
+  "en": "Milk",
+  "es": "Leche",
+  "game": 139
+ },
+ "hot_milk": {
+  "pt": "Leite quente",
+  "en": "Hot milk",
+  "es": "Leche caliente",
+  "game": 199
+ },
+ "wool": {
+  "pt": "Lã",
+  "en": "Wool",
+  "es": "Lana",
+  "game": 145
+ },
+ "jewelry": {
+  "pt": "Joia",
+  "en": "Jewelry",
+  "es": "Joya",
+  "game": 247
+ },
+ "butter": {
+  "pt": "Manteiga",
+  "en": "Butter",
+  "es": "Mantequilla",
+  "game": 200
+ },
+ "fries": {
+  "pt": "Fritas",
+  "en": "Fries",
+  "es": "Patatas fritas",
+  "game": 185
+ },
+ "pickles": {
+  "pt": "Picles",
+  "en": "Pickles",
+  "es": "Encurtidos",
+  "game": 186
+ },
+ "sandwich": {
+  "pt": "Sanduíche",
+  "en": "Sandwich",
+  "es": "Sándwich",
+  "game": 183
+ },
+ "veggie_pancake": {
+  "pt": "Panqueca",
+  "en": "Veggie pancake",
+  "es": "Tortita de verduras",
+  "game": 173
+ },
+ "weeds": {
+  "pt": "Ervas daninhas",
+  "en": "Weeds",
+  "es": "Maleza",
+  "game": 64
+ },
+ "fish": {
+  "pt": "Peixe (cru)",
+  "en": "Fish (raw)",
+  "es": "Pescado (crudo)",
+  "game": 161
+ },
+ "branch": {
+  "pt": "Galho",
+  "en": "Branch",
+  "es": "Rama",
+  "game": 62
+ },
+ "lumber": {
+  "pt": "Madeira",
+  "en": "Lumber",
+  "es": "Madera",
+  "game": 63
+ },
+ "trash": {
+  "pt": "Lixo",
+  "en": "Trash",
+  "es": "Basura",
+  "game": 233
+ },
+ "ore": {
+  "pt": "Minérios",
+  "en": "Ores",
+  "es": "Minerales",
+  "game": 124
+ },
+ "chicken_feed": {
+  "pt": "Ração de galinha",
+  "en": "Chicken feed",
+  "es": "Pienso de gallina",
+  "game": 105
+ },
+ "fish_food": {
+  "pt": "Ração de peixe",
+  "en": "Fish Food",
+  "es": "Comida para peces",
+  "game": 132
+ },
+ "fodder": {
+  "pt": "Feno",
+  "en": "Fodder",
+  "es": "Forraje",
+  "game": 104
+ },
+ "blue_feather": {
+  "pt": "Pena Azul",
+  "en": "Blue Feather",
+  "es": "Pluma azul",
+  "game": 33
+ },
+ "power_berry": {
+  "pt": "Fruta do Poder",
+  "en": "Power Berry",
+  "es": "Power Berry",
+  "game": 103
+ },
+ "catfish": {
+  "pt": "Bagre",
+  "en": "Catfish",
+  "es": "Siluro",
+  "game": 239
+ },
+ "squid": {
+  "pt": "Lula",
+  "en": "Squid",
+  "es": "Calamar",
+  "game": 240
+ },
+ "sea_bream": {
+  "pt": "Pargo",
+  "en": "Sea bream",
+  "es": "Besugo",
+  "game": 242
+ },
+ "angler": {
+  "pt": "Tamboril",
+  "en": "Angler",
+  "es": "Rape",
+  "game": 241
+ },
+ "char": {
+  "pt": "Salvelino",
+  "en": "Char",
+  "es": "Salvelino",
+  "game": 238
+ },
+ "carp": {
+  "pt": "Carpa",
+  "en": "Carp",
+  "es": "Carpa",
+  "game": 237
+ }
 }

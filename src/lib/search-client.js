@@ -1,4 +1,5 @@
 import MiniSearch from 'minisearch';
+import { paintArt } from './art-client.js';
 
 const root = document.documentElement;
 const lang = root.dataset.lang;
@@ -22,7 +23,7 @@ async function load() {
   const docs = await fetch(`${base}${lang}/search.json`).then((r) => r.json());
   mini = new MiniSearch({
     fields: ['title', 'sub', 'text'],
-    storeFields: ['title', 'sub', 'href', 'type'],
+    storeFields: ['title', 'sub', 'href', 'type', 'art'],
     processTerm: (term) => term.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(),
     searchOptions: { boost: { title: 3, sub: 1.5 }, prefix: true, fuzzy: (term) => (term.length > 4 ? 0.2 : false), combineWith: 'AND' },
   });
@@ -46,10 +47,17 @@ function render(results, q) {
   for (const r of results.slice(0, 12)) {
     const a = el('a', 'hit');
     a.href = r.href;
-    a.append(el('span', `tag t-${r.type}`, strings.types[r.type] || r.type), el('strong', null, r.title), el('small', null, r.sub));
+    let tag = el('span', `tag t-${r.type}`, strings.types[r.type] || r.type);
+    if (r.art && document.documentElement.classList.contains('has-art')) {
+      tag = el('span', 'art art-m');
+      tag.dataset.art = r.art;
+      tag.title = strings.types[r.type] || r.type;
+    }
+    a.append(tag, el('strong', null, r.title), el('small', null, r.sub));
     box.append(a);
   }
   box.hidden = false;
+  paintArt(box);
 }
 
 let timer;

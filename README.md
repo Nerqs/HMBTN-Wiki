@@ -16,9 +16,18 @@ Abra http://localhost:4321 no navegador.
 
 Para gerar a versão final (pasta `dist/`): `npm run build`, e `npm run preview` para ver.
 
+## Imagens do jogo
+
+A wiki não traz nenhuma imagem do jogo. Na página **Importar jogo**, a pessoa escolhe o `.bin` do próprio disco
+(Harvest Moon: Back to Nature, USA, SLUS-01115) e a wiki extrai retratos, ícones de itens e mapas ali mesmo,
+no navegador, e guarda no aparelho (IndexedDB). Nada é enviado para a internet. O código está em `src/lib/disc.js`,
+baseado no `3ds/ui_art.c` do port do 3DS.
+
+`ferramentas/` tem as versões em Python usadas para estudar o disco (precisam do `A_FILE.BIN` já extraído).
+
 ## Onde fica cada coisa
 
-- `src/data/*.json`: todo o conteúdo (pessoas, festivais, plantações, power berries, pesca, nomes de itens e lugares nos 3 idiomas). Para corrigir ou adicionar algo, é só editar aqui.
+- `src/data/*.json`: todo o conteúdo (em `items.json`, `game` é o número do item no jogo) (pessoas, festivais, plantações, power berries, pesca, nomes de itens e lugares nos 3 idiomas). Para corrigir ou adicionar algo, é só editar aqui.
 - `src/i18n/ui.js`: textos da interface nos 3 idiomas.
 - `src/pages/[lang]/`: as páginas.
 - `src/lib/search-client.js`: a busca geral (MiniSearch, ignora acentos e aceita erro de digitação).

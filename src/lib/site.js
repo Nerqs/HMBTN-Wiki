@@ -27,6 +27,14 @@ export const placeName = (id, lang) => loc(places[id], lang) || id;
 export const itemName = (id, lang) => loc(items[id], lang) || id;
 export const seasonName = (s, lang) => SEASON_NAME[lang][s] || s;
 export const personById = (id) => people.find((p) => p.id === id);
+export const itemArt = (id) => (items[id]?.game ? `item:${items[id].game}` : null);
+export const faceArt = (id) => `face:${id}`;
+/** os retratos e itens que a tela de importar deve extrair */
+export function artWanted() {
+  const faces = Object.fromEntries(people.map((p) => [p.id, p.face]));
+  const ids = [...new Set(Object.values(items).map((i) => i.game).filter(Boolean))];
+  return { faces, items: ids };
+}
 
 export function dateLabel(season, day, lang) {
   if (lang === 'en') return `${seasonName(season, lang)} ${day}`;
@@ -51,6 +59,7 @@ export function searchDocs(lang) {
       sub: `${loc(p.role, lang)} · ${ui.birthday}: ${dateLabel(p.birthday.season, p.birthday.day, lang)}`,
       text: `${p.places.map((x) => placeName(x, lang)).join(' ')} ${gifts} ${seasonName(p.birthday.season, lang)}`,
       href: L(lang, `pessoas/${p.id}`),
+      art: faceArt(p.id),
     });
   }
   for (const f of festivals) {
@@ -70,6 +79,7 @@ export function searchDocs(lang) {
       sub: `${seasons} · ${ui.seed} ${c.seed}G${c.price ? ` · ${ui.sellPrice} ${c.price}G` : ''}`,
       text: `${loc(c.note, lang)} ${placeName(c.shop, lang)}`,
       href: L(lang, 'plantacoes') + `#${c.id}`,
+      art: itemArt(c.id),
     });
   }
   for (const b of berries) {
@@ -79,6 +89,7 @@ export function searchDocs(lang) {
       sub: placeName(b.place, lang),
       text: loc(b.how, lang),
       href: L(lang, 'power-berries') + `#${b.id}`,
+      art: itemArt('power_berry'),
     });
   }
   for (const f of fish.legendary) {
@@ -88,6 +99,7 @@ export function searchDocs(lang) {
       sub: placeName(f.place, lang),
       text: loc(f.how, lang),
       href: L(lang, 'pesca') + `#${f.id}`,
+      art: itemArt(f.item),
     });
   }
   return docs;

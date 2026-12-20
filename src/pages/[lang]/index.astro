@@ -12,11 +12,13 @@ const tiles = [
   { href: 'plantacoes', icon: '🌱', label: ui.crops },
   { href: 'power-berries', icon: '🍓', label: ui.berries },
   { href: 'pesca', icon: '🎣', label: ui.fishing },
+  { href: 'importar', icon: '💿', label: ui.importNav },
 ];
 ---
 <Base lang={lang}>
   <h1>🌾 {ui.siteName}</h1>
   <p class="muted">{ui.tagline}</p>
+  <a class="card import-cta" href={L(lang, 'importar')}>💿 {ui.importCta}</a>
   <Today lang={lang} />
   <h2>{ui.sections}</h2>
   <div class="grid">
