@@ -265,10 +265,11 @@ export function initDiary() {
     const box = $('dy-cal');
     box.replaceChildren();
     const p = parts(view), first = make(p.y, p.s, 1);
-    const head = el('div', 'cal-title'); head.textContent = `${D.seasons[p.s]} · ${T.year} ${p.y}`;
+    const head = el('div', 'cal-title');
+    head.append(el('span', null, `${T.year} ${p.y}`), el('span', 'cal-season', D.seasons[p.s]));
     box.append(head);
     const grid = el('div', 'cal-grid');
-    T.wd.forEach((w) => grid.append(el('span', 'cal-wd', w)));
+    T.wd.forEach((w, i) => grid.append(el('span', 'cal-wd' + (i === 0 ? ' sun' : i === 6 ? ' sat' : ''), w)));
     for (let i = 0; i < parts(first).wd; i++) grid.append(el('span', 'cal-empty'));
     const g = girl();
     const hearts = new Set(specialDays(g, first, 60).map((s) => s.n));
@@ -277,7 +278,9 @@ export function initDiary() {
       const b = el('button', 'cal-day'); b.type = 'button';
       b.append(el('span', 'cal-n', String(d)));
       const dots = el('span', 'cal-dots');
-      if (festOn(p.s, d).length) dots.append(el('span', 'dot dot-f'));
+      const wdn = parts(n).wd;
+      if (wdn === 0) b.classList.add('sun'); else if (wdn === 6) b.classList.add('sat');
+      if (festOn(p.s, d).length) b.classList.add('cal-fest');
       if (bdayOn(p.s, d).length) dots.append(el('span', 'dot dot-b'));
       if (hearts.has(n)) dots.append(el('span', 'dot dot-h'));
       if (st.jobs.some((j) => j.ready === n) || (st.todo[n] || []).length) dots.append(el('span', 'dot dot-r'));
