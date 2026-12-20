@@ -18,42 +18,6 @@
    "es": "Camarera y cocinera de la Posada, hija de Doug"
   },
   "rival": "cliff",
-  "gifts": {
-   "loved": [
-    "apple_pie",
-    "bamboo_rice",
-    "cake",
-    "chocolate_cake",
-    "curry",
-    "fried_rice",
-    "grilled_fish",
-    "omelet_rice",
-    "salad",
-    "sushi",
-    "spa_egg"
-   ],
-   "liked": [
-    "apple",
-    "boiled_egg",
-    "cookie",
-    "popcorn",
-    "sashimi",
-    "scrambled_eggs"
-   ],
-   "disliked": [
-    "branch",
-    "fish",
-    "grass",
-    "lumber",
-    "trash"
-   ],
-   "hated": [
-    "chicken_feed",
-    "fish_food",
-    "fodder",
-    "ore"
-   ]
-  },
   "events": [
    {
     "heart": "purple",
@@ -96,24 +60,6 @@
    "es": "Enfermera de la Clínica, nieta de Ellen"
   },
   "rival": "tim",
-  "gifts": {
-   "loved": [
-    "flowers",
-    "orange_cup",
-    "strawberry"
-   ],
-   "liked": [
-    "apple_pie",
-    "cookie",
-    "grilled_fish",
-    "ice_cream"
-   ],
-   "disliked": [
-    "lumber",
-    "ore",
-    "trash"
-   ]
-  },
   "events": [
    {
     "heart": "purple",
@@ -156,38 +102,6 @@
    "es": "Hija de Jeff y Sasha, dueños del Supermercado"
   },
   "rival": "rick",
-  "gifts": {
-   "loved": [
-    "wine",
-    "pizza",
-    "popcorn",
-    "sashimi",
-    "truffle",
-    "moondrop",
-    "cheese",
-    "cheese_fondue",
-    "corn",
-    "cucumber",
-    "egg",
-    "flowers",
-    "miso_soup",
-    "orange_cup"
-   ],
-   "disliked": [
-    "apple",
-    "apple_jam",
-    "cookie",
-    "honey",
-    "jam_bun",
-    "sweets"
-   ],
-   "hated": [
-    "ore",
-    "fish",
-    "fish_food",
-    "fodder"
-   ]
-  },
   "events": [
    {
     "heart": "purple",
@@ -212,9 +126,9 @@
    }
   ],
   "notes": {
-   "pt": "Gosta de quase toda comida que você cozinha, menos doces. Fica na Pousada às terças e domingos à noite.",
-   "en": "Likes almost any dish you cook, except sweets. At the Inn on Tuesday and Sunday nights.",
-   "es": "Le gusta casi cualquier plato que cocines, salvo los dulces. Está en la Posada martes y domingos por la noche."
+   "pt": "Fica na Pousada às terças e domingos à noite.",
+   "en": "At the Inn on Tuesday and Sunday nights.",
+   "es": "Está en la Posada martes y domingos por la noche."
   },
   "face": 11
  },
@@ -238,62 +152,6 @@
    "es": "Lleva la Biblioteca y está escribiendo un libro"
   },
   "rival": "gray",
-  "gifts": {
-   "loved": [
-    "bamboo_shoot",
-    "bamboo_rice",
-    "mushroom",
-    "poison_mushroom",
-    "mushroom_rice",
-    "truffle",
-    "truffle_rice",
-    "blue_grass",
-    "green_grass",
-    "red_grass",
-    "bodigizer",
-    "turbojolt",
-    "cheese_fondue",
-    "grape_jam",
-    "pumpkin_pudding",
-    "raisin_bread",
-    "relax_tea",
-    "tomato_juice",
-    "veggie_juice",
-    "veggie_latte"
-   ],
-   "liked": [
-    "apple",
-    "apple_pie",
-    "cake",
-    "cheese",
-    "cookie",
-    "honey",
-    "milk",
-    "moondrop",
-    "toy_flower",
-    "pumpkin",
-    "spinach",
-    "sushi",
-    "wool",
-    "jewelry"
-   ],
-   "disliked": [
-    "butter",
-    "curry",
-    "fried_rice",
-    "fries",
-    "pickles"
-   ],
-   "hated": [
-    "branch",
-    "lumber",
-    "trash",
-    "weeds",
-    "chicken_feed",
-    "fish_food",
-    "fodder"
-   ]
-  },
   "events": [
    {
     "heart": "purple",
@@ -337,42 +195,6 @@
    "es": "Hija de Lillia y hermana de Rick, en la Granja avícola"
   },
   "rival": "kai",
-  "gifts": {
-   "loved": [
-    "spa_egg",
-    "boiled_egg",
-    "apple_jam",
-    "apple_pie",
-    "chocolate_cake",
-    "honey",
-    "hot_milk",
-    "ice_cream",
-    "relax_tea",
-    "sandwich",
-    "toy_flower"
-   ],
-   "liked": [
-    "apple",
-    "bamboo_rice",
-    "corn",
-    "grape_jam",
-    "orange_cup",
-    "pineapple",
-    "popcorn",
-    "tomato",
-    "veggie_pancake",
-    "weeds"
-   ],
-   "disliked": [
-    "cheese",
-    "green_pepper",
-    "turnip"
-   ],
-   "hated": [
-    "trash",
-    "ore"
-   ]
-  },
   "events": [
    {
     "heart": "purple",

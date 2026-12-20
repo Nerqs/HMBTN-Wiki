@@ -1,0 +1,7 @@
+---
+import Art from './Art.astro';
+import { personById, L } from '../lib/site.js';
+const { id, lang } = Astro.props;
+const p = personById(id);
+---
+{p && <a class="chip" href={L(lang, `pessoas/${p.id}`)}><Art k={`face:${p.id}`} size="s" />{p.name}</a>}

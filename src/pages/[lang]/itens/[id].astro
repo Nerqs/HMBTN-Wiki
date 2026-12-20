@@ -1,0 +1,86 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Art from '../../../components/Art.astro';
+import ItemChip from '../../../components/ItemChip.astro';
+import PersonChip from '../../../components/PersonChip.astro';
+import { t, LANGS } from '../../../i18n/ui.js';
+import { catalog, cat, catName, catArt, whoLikes, recipeFor, usedIn, cropByGame, seasonName, placeName, L } from '../../../lib/site.js';
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => catalog.map((c) => ({ params: { lang, id: String(c.id) } })));
+}
+const { lang, id } = Astro.params;
+const ui = t(lang);
+const c = cat(id);
+const who = whoLikes(c.id);
+const recipe = recipeFor(c.id);
+const uses = usedIn(c.id);
+const crop = cropByGame(c.id);
+const other = lang === 'pt' ? c.en : c.pt;
+const ingLabel = (x) => (typeof x === 'string' ? ui.seasonings[x] || x : null);
+---
+<Base lang={lang} title={catName(c.id, lang)} path={`itens/${c.id}`}>
+  <p><a href={L(lang, 'itens')}>← {ui.items}</a></p>
+  <div class="person-head">
+    <span class="item-big"><Art k={catArt(c.id)} fallback="🎁" size="l" /></span>
+    <div>
+      <h1>{catName(c.id, lang)}</h1>
+      <p class="muted" style="margin:0">{ui.cats[c.cat]} · <span lang={lang === 'pt' ? 'en' : 'pt-BR'}>{other}</span></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <dl class="facts">
+      <dt>💰 {ui.sellPrice}</dt><dd>{c.sell > 0 ? `${c.sell}G` : ui.cantSell}</dd>
+      {c.buy > 0 && <><dt>🛒 {ui.buyPrice}</dt><dd>{c.buy}G</dd></>}
+      {(ui.where[c.cat] || crop) && <><dt>📍 {ui.whereGet}</dt><dd>
+        {crop
+          ? <>{crop.season.map((s) => <span class={`season s-${s}`}>{s === 'hothouse' ? ui.hothouse : seasonName(s, lang)}</span>)} {c.cat === 'seed' ? placeName(crop.shop, lang) : ui.where.crop} · <a href={L(lang, 'plantacoes') + '#' + crop.id}>{ui.crops}</a></>
+          : ui.where[c.cat]}
+      </dd></>}
+    </dl>
+    <div id="game-desc" data-id={c.id} hidden>
+      <h3 style="margin-top:12px">📜 {ui.gameDesc}</h3>
+      <p class="desc" lang="en"></p>
+    </div>
+  </div>
+
+  {recipe && (
+    <>
+      <h2>🍳 {ui.howToCook}</h2>
+      <div class="card">
+        <dl class="facts">
+          <dt>{ui.ingredients}</dt>
+          <dd class="chips">{recipe.ing.map((x) => ingLabel(x) ? <span class="chip">{ingLabel(x)}</span> : <ItemChip id={x} lang={lang} />)}</dd>
+          <dt>{ui.utensils}</dt>
+          <dd class="chips">{recipe.tools.length ? recipe.tools.map((x) => <ItemChip id={x} lang={lang} />) : ui.noUtensil}</dd>
+          {recipe.from && <><dt>{ui.recipeFrom}</dt><dd>{ui.sourceNames[recipe.from] ? ui.sourceNames[recipe.from] : <PersonChip id={recipe.from} lang={lang} />}</dd></>}
+        </dl>
+      </div>
+    </>
+  )}
+
+  {uses.length > 0 && (
+    <>
+      <h2>🥘 {ui.usedInRecipes}</h2>
+      <div class="chips">{uses.map((d) => <ItemChip id={d} lang={lang} />)}</div>
+    </>
+  )}
+
+  {Object.keys(c.tastes).length > 0 && (
+    <>
+      <h2>🎁 {ui.giftReactions}</h2>
+      {['loved', 'liked', 'disliked', 'hated'].map((g) => (
+        <div class={`g-${g}`} style="margin-bottom:10px">
+          <h3>{ui[g]}</h3>
+          <div class="chips">{who[g].length ? who[g].map((p) => <PersonChip id={p} lang={lang} />) : <span class="muted">{ui.nobody}</span>}</div>
+        </div>
+      ))}
+    </>
+  )}
+  <p class="foot">{ui.fromGame}</p>
+  <script>
+    import { artGet } from '../../../lib/store.js';
+    const box = document.getElementById('game-desc');
+    artGet(`desc:${box.dataset.id}`).then((d) => { if (d) { box.querySelector('.desc').textContent = d; box.hidden = false; } }).catch(() => {});
+  </script>
+</Base>

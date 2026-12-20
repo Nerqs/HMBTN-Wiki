@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import ItemChip from '../../components/ItemChip.astro';
+import PersonChip from '../../components/PersonChip.astro';
+import { t } from '../../i18n/ui.js';
+import { recipes, catName, catArt, L, langPaths } from '../../lib/site.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const ui = t(lang);
+const list = [...recipes].sort((a, b) => catName(a.dish, lang).localeCompare(catName(b.dish, lang)));
+const ingLabel = (x) => (typeof x === 'string' ? ui.seasonings[x] || x : null);
+---
+<Base lang={lang} title={ui.recipes} path="receitas">
+  <h1>🍳 {ui.recipes}</h1>
+  <div class="list">
+    {list.map((r) => (
+      <div class="card" id={`r${r.dish}`}>
+        <h3><Art k={catArt(r.dish)} fallback="🍽️" size="m" /> <a href={L(lang, `itens/${r.dish}`)}>{catName(r.dish, lang)}</a></h3>
+        <div class="chips">{r.ing.map((x) => ingLabel(x) ? <span class="chip">{ingLabel(x)}</span> : <ItemChip id={x} lang={lang} />)}</div>
+        <p class="muted" style="margin:.4em 0 0">
+          🔪 {r.tools.length ? r.tools.map((x) => catName(x, lang)).join(', ') : ui.noUtensil}
+          {r.from && <> · 📖 {ui.sourceNames[r.from] || ''}{!ui.sourceNames[r.from] && <PersonChip id={r.from} lang={lang} />}</>}
+        </p>
+      </div>
+    ))}
+  </div>
+</Base>

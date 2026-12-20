@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Art from '../../../components/Art.astro';
+import { t } from '../../../i18n/ui.js';
+import { catalog, catName, catArt, L, langPaths } from '../../../lib/site.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const ui = t(lang);
+const cats = Object.keys(ui.cats).filter((c) => catalog.some((x) => x.cat === c));
+---
+<Base lang={lang} title={ui.items} path="itens">
+  <h1>🎒 {ui.items}</h1>
+  <div class="tabs" role="toolbar">
+    <button aria-pressed="true" data-cat="all">{ui.allCats}</button>
+    {cats.map((c) => <button data-cat={c} aria-pressed="false">{ui.cats[c]}</button>)}
+  </div>
+  {cats.map((c) => (
+    <section class="cat-block" data-cat={c}>
+      <h2>{ui.cats[c]}</h2>
+      <div class="item-grid">
+        {catalog.filter((x) => x.cat === c).map((x) => (
+          <a class="card item-tile" href={L(lang, `itens/${x.id}`)}>
+            <Art k={catArt(x.id)} fallback="▫️" size="m" />
+            <span class="item-name">{catName(x.id, lang)}</span>
+            {x.sell > 0 && <small class="price">{x.sell}G</small>}
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+  <p class="foot">{ui.fromGame}</p>
+  <script>
+    const buttons = document.querySelectorAll('.tabs button');
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll('.cat-block').forEach((s) => (s.hidden = b.dataset.cat !== 'all' && s.dataset.cat !== b.dataset.cat));
+    }));
+  </script>
+</Base>

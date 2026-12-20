@@ -12,6 +12,7 @@ async function url(key) {
 export async function paintArt(root = document) {
   if (!hasArt()) return;
   document.documentElement.classList.add('has-art');
+  url('ground').then((u) => u && document.documentElement.style.setProperty('--ground', `url(${u})`));
   for (const el of root.querySelectorAll('[data-art]:not([data-painted])')) {
     el.dataset.painted = '1';
     url(el.dataset.art).then((u) => {

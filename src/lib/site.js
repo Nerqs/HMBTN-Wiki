@@ -5,9 +5,11 @@ import berries from '../data/berries.json';
 import fish from '../data/fish.json';
 import places from '../data/places.json';
 import items from '../data/items.json';
+import catalog from '../data/catalog.json';
+import recipes from '../data/recipes.json';
 import { t, SEASON_NAME, LANGS } from '../i18n/ui.js';
 
-export { people, festivals, crops, berries, fish, places, items };
+export { people, festivals, crops, berries, fish, places, items, catalog, recipes };
 
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
@@ -28,11 +30,47 @@ export const itemName = (id, lang) => loc(items[id], lang) || id;
 export const seasonName = (s, lang) => SEASON_NAME[lang][s] || s;
 export const personById = (id) => people.find((p) => p.id === id);
 export const itemArt = (id) => (items[id]?.game ? `item:${items[id].game}` : null);
+
+// ---- catálogo do jogo (número do item -> nomes, preços, gostos) ----
+const catMap = new Map(catalog.map((c) => [c.id, c]));
+const esByGame = Object.fromEntries(Object.values(items).filter((i) => i.game && i.es).map((i) => [i.game, i.es]));
+export const cat = (id) => catMap.get(Number(id));
+export function catName(id, lang) {
+  const c = cat(id);
+  if (!c) return `#${id}`;
+  if (lang === 'pt') return c.pt;
+  if (lang === 'es') return esByGame[c.id] || c.en;
+  return c.en;
+}
+export const catArt = (id) => `item:${id}`;
+export const TASTE_GROUP = { 0: 'loved', 1: 'liked', 3: 'disliked', 4: 'hated' };
+/** gostos de uma pessoa segundo a tabela do jogo: { loved: [ids], liked, disliked, hated } */
+export function tastesFor(personId) {
+  const g = { loved: [], liked: [], disliked: [], hated: [] };
+  for (const c of catalog) {
+    const t = c.tastes[personId];
+    if (t in TASTE_GROUP) g[TASTE_GROUP[t]].push(c.id);
+  }
+  return g;
+}
+/** quem adora, gosta... de um item */
+export function whoLikes(id) {
+  const c = cat(id), g = { loved: [], liked: [], disliked: [], hated: [] };
+  if (!c) return g;
+  for (const p of people) {
+    const t = c.tastes[p.id];
+    if (t in TASTE_GROUP) g[TASTE_GROUP[t]].push(p.id);
+  }
+  return g;
+}
+export const recipeFor = (id) => recipes.find((r) => r.dish === Number(id));
+export const usedIn = (id) => recipes.filter((r) => r.ing.includes(Number(id))).map((r) => r.dish);
+export const cropByGame = (id) => crops.find((c) => c.game === Number(id) || c.seedGame === Number(id));
 export const faceArt = (id) => `face:${id}`;
 /** os retratos e itens que a tela de importar deve extrair */
 export function artWanted() {
   const faces = Object.fromEntries(people.map((p) => [p.id, p.face]));
-  const ids = [...new Set(Object.values(items).map((i) => i.game).filter(Boolean))];
+  const ids = [...new Set([...Object.values(items).map((i) => i.game).filter(Boolean), ...catalog.map((c) => c.id)])];
   return { faces, items: ids };
 }
 
@@ -52,7 +90,7 @@ export function searchDocs(lang) {
   const add = (d) => docs.push({ ...d, id: docs.length });
 
   for (const p of people) {
-    const gifts = p.gifts ? Object.values(p.gifts).flat().map((g) => itemName(g, lang)).join(' ') : '';
+    const gifts = tastesFor(p.id).loved.map((g) => catName(g, lang)).join(' ');
     add({
       type: 'person',
       title: p.name,
@@ -80,6 +118,18 @@ export function searchDocs(lang) {
       text: `${loc(c.note, lang)} ${placeName(c.shop, lang)}`,
       href: L(lang, 'plantacoes') + `#${c.id}`,
       art: itemArt(c.id),
+    });
+  }
+  const ui2 = t(lang);
+  for (const c of catalog) {
+    if (c.cat === 'crop') continue; // as plantações já têm a própria entrada
+    add({
+      type: 'item',
+      title: catName(c.id, lang),
+      sub: [ui2.cats[c.cat], c.sell ? `${ui2.sellPrice} ${c.sell}G` : '', c.buy ? `${ui2.buyPrice} ${c.buy}G` : ''].filter(Boolean).join(' · '),
+      text: lang === 'pt' ? c.en : c.pt,
+      href: L(lang, `itens/${c.id}`),
+      art: catArt(c.id),
     });
   }
   for (const b of berries) {

@@ -1,0 +1,8 @@
+---
+import Art from './Art.astro';
+import { catName, catArt, L, cat } from '../lib/site.js';
+const { id, lang } = Astro.props;
+---
+{cat(id)
+  ? <a class="chip" href={L(lang, `itens/${id}`)}><Art k={catArt(id)} size="s" />{catName(id, lang)}</a>
+  : <span class="chip">{String(id)}</span>}

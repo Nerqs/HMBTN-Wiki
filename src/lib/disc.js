@@ -174,6 +174,47 @@ async function map(disc, season) {
   });
 }
 
+/** o fundo dos menus do jogo ("galinhas e chapéus"): 48 x 48, como em 3ds/ui_art.c art_ground */
+async function ground(disc) {
+  const b = await disc.read(0x263dc, 0x10000);
+  const vram = new Uint16Array(256 * 512); // colunas 768-1023 da VRAM
+  for (const e of entries(b)) {
+    if (e.x < 768 || e.x + e.w > 1024 || e.y + e.h > 512) continue;
+    const raw = decode(b, e);
+    for (let j = 0; j < e.h; j++)
+      for (let i = 0; i < e.w; i++) vram[(e.y + j) * 256 + (e.x - 768) + i] = raw[(j * e.w + i) * 2] | (raw[(j * e.w + i) * 2 + 1] << 8);
+  }
+  const tile = [{ u: 20, v: 61, cy: 152 }, { u: 68, v: 60, cy: 131 }, { u: 92, v: 59, cy: 131 }, { u: 44, v: 62, cy: 152 }];
+  return toPng(48, 48, (x, y) => {
+    const t = tile[((x / 24) & 1) | (((y / 24) & 1) << 1)];
+    const u = t.u + (x % 24), v = t.v + (y % 24);
+    const idx = (vram[v * 256 + 64 + (u >> 2)] >> ((u & 3) * 4)) & 15;
+    const c = vram[t.cy * 256 + 64 + idx];
+    return [((c & 31) * 255) / 31, (((c >> 5) & 31) * 255) / 31, (((c >> 10) & 31) * 255) / 31, 255];
+  });
+}
+
+/** texto de um item (banco de texto 3 = parte 5 do A_FILE): nome, nova linha, descrição */
+const MORE = { 0x69: '-', 0x6c: '.', 0x8c: ',', 0x8d: "'", 0x62: '?', 0x63: '!', 0x66: ':', 0x71: '/', 0x6a: '(', 0x6b: ')', 0x8f: '%', 0x8e: '"' };
+async function description(disc, id) {
+  const b = await disc.read(disc.starts[5] + id * 0x2000 + 0x1800, 512);
+  let s = '';
+  for (let i = 0; i < 512; i += 2) {
+    const h = u16(b, i);
+    if (h === 0xfffe) { s += '\n'; continue; }
+    if (h >= 0xff00) { if (h === 0xff3) continue; break; }
+    if (h === 0x0ff3) continue;
+    if (h < 26) s += String.fromCharCode(65 + h);
+    else if (h >= 0x20 && h < 0x3a) s += String.fromCharCode(97 + h - 0x20);
+    else if (h >= 0x40 && h < 0x4a) s += String.fromCharCode(48 + h - 0x40);
+    else if (h === 0x0ffd) s += ' ';
+    else if (h === 0x50 || h === 0x51) s += h === 0x50 ? "'t" : "'s";
+    else if (MORE[h]) s += MORE[h];
+  }
+  const lines = s.split('\n').map((l) => l.trim());
+  return lines.slice(1).join(' ').replace(/\s+/g, ' ').trim() || null;
+}
+
 /**
  * Extrai tudo. faces: { chave: número do retrato }, items: lista de números de itens do jogo.
  * Devolve { chave: Blob } com chaves "face:karen", "item:65", "map:0".
@@ -189,5 +230,7 @@ export async function extract(file, faces, items, progress = () => {}) {
   const all = await disc.read(ITEM_PICTURES, 352 * 2048);
   for (const id of items) { const b = await item(all, id); if (b) out[`item:${id}`] = b; tick(); }
   for (let s = 0; s < 4; s++) { const b = await map(disc, s); if (b) out[`map:${s}`] = b; tick(); }
+  try { const g = await ground(disc); if (g) out['ground'] = g; } catch {}
+  for (const id of items) { try { const d = await description(disc, id); if (d) out[`desc:${id}`] = d; } catch {} }
   return out;
 }
