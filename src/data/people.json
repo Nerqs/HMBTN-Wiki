@@ -20,18 +20,32 @@
   "rival": "cliff",
   "events": [
    {
+    "heart": "black",
+    "place": "inn",
+    "pt": "Apresentação: na primeira visita à Pousada. Diga que ela é fofa (+2.000).",
+    "en": "Introduction: on your first visit to the Inn. Say she is cute (+2,000).",
+    "es": "Presentación: en tu primera visita a la Posada. Di que es mona (+2.000)."
+   },
+   {
     "heart": "purple",
     "place": "inn",
-    "pt": "A pergunta da Ann: na frente da Pousada.",
-    "en": "Ann's question: in front of the Inn.",
-    "es": "La pregunta de Ann: frente a la Posada."
+    "pt": "A pergunta da Ann (5.000 pontos): perto da Pousada. Responda que sim, consegue imaginá-la casada (+2.000; \"não\" tira 2.000).",
+    "en": "Ann's question (5,000 points): near the Inn. Answer yes, you can picture her married (+2,000; \"no\" costs 2,000).",
+    "es": "La pregunta de Ann (5.000 puntos): cerca de la Posada. Responde que sí, puedes imaginarla casada (+2.000; \"no\" resta 2.000)."
    },
    {
     "heart": "blue",
     "place": "farm",
-    "pt": "O pedido da Ann: ao sair de casa. Precisa de 3 galinhas adultas; entregue 3 ovos por dia até as 17h.",
-    "en": "Ann's request: when leaving your house. Needs 3 adult hens; deliver 3 eggs a day by 5 PM.",
-    "es": "El pedido de Ann: al salir de casa. Necesitas 3 gallinas adultas; entrega 3 huevos al día antes de las 17 h."
+    "pt": "O pedido da Ann: ao sair de casa, com 3 galinhas adultas. Entregue 3 ovos na Pousada até as 17h todo dia por 7 dias (+1.000 no 1º dia e +1.000 no fim). Se falhar um dia, o pedido acaba.",
+    "en": "Ann's request: when leaving home, with 3 grown hens. Deliver 3 eggs to the Inn by 5 PM every day for 7 days (+1,000 on day 1 and +1,000 at the end). Miss a day and it ends.",
+    "es": "El pedido de Ann: al salir de casa, con 3 gallinas adultas. Entrega 3 huevos en la Posada antes de las 17 h cada día durante 7 días (+1.000 el 1.er día y +1.000 al final). Si fallas un día, se acaba."
+   },
+   {
+    "heart": "",
+    "place": "farm",
+    "pt": "O cata-vento: numa manhã, ela pede ajuda para achar o cata-vento dela. Ele está no seu galinheiro.",
+    "en": "The weather vane: one morning she asks for help finding her weather vane. It is in your chicken coop.",
+    "es": "La veleta: una mañana te pide ayuda para encontrar su veleta. Está en tu gallinero."
    }
   ],
   "notes": {
@@ -39,7 +53,12 @@
    "en": "Cliff only becomes her rival if he gets the job at the Aja Winery.",
    "es": "Cliff solo será su rival si consigue el trabajo en la Bodega Aja."
   },
-  "face": 37
+  "face": 37,
+  "rivalNote": {
+   "pt": "Cliff, se ele ganhar o emprego na Vinícola.",
+   "en": "Cliff, if he gets the Winery job.",
+   "es": "Cliff, si consigue el trabajo en la Bodega."
+  }
  },
  {
   "id": "elli",
@@ -62,18 +81,25 @@
   "rival": "tim",
   "events": [
    {
+    "heart": "black",
+    "place": "clinic",
+    "pt": "Apresentação: na primeira visita à Clínica. Diga que não dói (+2.000).",
+    "en": "Introduction: on your first visit to the Clinic. Say it doesn't hurt (+2,000).",
+    "es": "Presentación: en tu primera visita a la Clínica. Di que no duele (+2.000)."
+   },
+   {
     "heart": "purple",
     "place": "clinic",
-    "pt": "A pergunta da Elli: em frente à Clínica, de manhã.",
-    "en": "Elli's question: outside the Clinic, morning.",
-    "es": "La pregunta de Elli: frente a la Clínica, por la mañana."
+    "pt": "A pergunta da Elli (5.000 pontos): perto da Clínica, de manhã. Responda que o trabalho dela parece divertido (+2.000; \"difícil\" tira 2.000).",
+    "en": "Elli's question (5,000 points): near the Clinic, in the morning. Say her job sounds fun (+2,000; \"hard\" costs 2,000).",
+    "es": "La pregunta de Elli (5.000 puntos): cerca de la Clínica, por la mañana. Di que su trabajo parece divertido (+2.000; \"difícil\" resta 2.000)."
    },
    {
     "heart": "blue",
     "place": "farm",
-    "pt": "O pedido da Elli: ao sair de casa, à tarde. Dura três dias provando sanduíches.",
-    "en": "Elli's request: when leaving your house, afternoon. Three days of sandwich tasting.",
-    "es": "El pedido de Elli: al salir de casa, por la tarde. Tres días probando sándwiches."
+    "pt": "Os sanduíches da Elli (15.000 pontos): ela vem à fazenda ao meio-dia. Coma os sanduíches dela 3 dias seguidos (+2.000).",
+    "en": "Elli's sandwiches (15,000 points): she comes to the farm at noon. Eat her sandwiches 3 days in a row (+2,000).",
+    "es": "Los sándwiches de Elli (15.000 puntos): viene a la granja a mediodía. Come sus sándwiches 3 días seguidos (+2.000)."
    }
   ],
   "notes": {
@@ -81,7 +107,12 @@
    "en": "The Clinic is closed on Wednesdays: she is home in the morning and at the Supermarket 1:30–4 PM.",
    "es": "Los miércoles la Clínica cierra: está en casa por la mañana y en el Supermercado de 13:30 a 16 h."
   },
-  "face": 53
+  "face": 53,
+  "rivalNote": {
+   "pt": "o Doutor. O casamento deles acontece 7 dias depois do evento de 3 de primavera do ano 3, na Clínica.",
+   "en": "the Doctor. Their wedding is 7 days after the event on Spring 3 of year 3, at the Clinic.",
+   "es": "el Doctor. Su boda es 7 días después del evento del 3 de primavera del año 3, en la Clínica."
+  }
  },
  {
   "id": "karen",
@@ -104,18 +135,25 @@
   "rival": "rick",
   "events": [
    {
+    "heart": "black",
+    "place": "supermarket",
+    "pt": "Apresentação: na primeira ida ao Supermercado no ano 1, quando o Duke pede para pagar a conta. Diga que ele deve pagar (+2.000).",
+    "en": "Introduction: your first Supermarket visit in year 1, when Duke asks about his tab. Say he should pay (+2,000).",
+    "es": "Presentación: tu primera visita al Supermercado en el año 1, cuando Duke pide fiado. Di que debe pagar (+2.000)."
+   },
+   {
     "heart": "purple",
     "place": "waterfall",
-    "pt": "A pergunta da Karen: na Cachoeira.",
-    "en": "Karen's question: at the Waterfall.",
-    "es": "La pregunta de Karen: en la Cascada."
+    "pt": "A pergunta da Karen: na Cachoeira, antes das 13h. Responda \"fazenda\" (+2.000).",
+    "en": "Karen's question: at the Waterfall, before 1 PM. Answer \"farm\" (+2,000).",
+    "es": "La pregunta de Karen: en la Cascada, antes de las 13 h. Responde \"granja\" (+2.000)."
    },
    {
     "heart": "blue",
     "place": "farm",
-    "pt": "O pedido da Karen: ao sair de casa. Ela te dá sementes da flor Moondrop.",
-    "en": "Karen's request: when leaving your house. She gives you Moondrop flower seeds.",
-    "es": "El pedido de Karen: al salir de casa. Te da semillas de flor Moondrop."
+    "pt": "O pedido da Karen (15.000 pontos, primavera, antes do dia 23): ela traz sementes de Gota da Lua (deixe um espaço livre na mochila). Volte a falar com ela depois que as flores crescerem (+2.000).",
+    "en": "Karen's request (15,000 points, spring, before the 23rd): she brings Moondrop seeds (keep a free rucksack slot). She comes back once the flowers have grown (+2,000).",
+    "es": "El pedido de Karen (15.000 puntos, primavera, antes del 23): trae semillas de Gota de Luna (deja un hueco libre en la mochila). Vuelve cuando las flores han crecido (+2.000)."
    },
    {
     "heart": "",
@@ -130,7 +168,12 @@
    "en": "At the Inn on Tuesday and Sunday nights.",
    "es": "Está en la Posada martes y domingos por la noche."
   },
-  "face": 11
+  "face": 11,
+  "rivalNote": {
+   "pt": "Rick, depois que você casar com a Popuri ou ela for embora com o Kai.",
+   "en": "Rick, after you marry Popuri or she leaves with Kai.",
+   "es": "Rick, después de que te cases con Popuri o ella se vaya con Kai."
+  }
  },
  {
   "id": "mary",
@@ -154,18 +197,25 @@
   "rival": "gray",
   "events": [
    {
+    "heart": "black",
+    "place": "library",
+    "pt": "Apresentação: na Biblioteca, das 10h às 16h, primavera do ano 1 (menos segunda). Pergunte o que ela está escrevendo.",
+    "en": "Introduction: at the Library, 10 AM to 4 PM, spring of year 1 (not Monday). Ask what she is writing.",
+    "es": "Presentación: en la Biblioteca, de 10 a 16 h, primavera del año 1 (no los lunes). Pregunta qué está escribiendo."
+   },
+   {
     "heart": "purple",
     "place": "library",
-    "pt": "A pergunta da Mary: na Biblioteca, das 10h às 16h (menos segunda). Escolha ler um livro.",
-    "en": "Mary's question: in the Library, 10 AM–4 PM (not Monday). Choose to read a book.",
-    "es": "La pregunta de Mary: en la Biblioteca, de 10 a 16 h (no los lunes). Elige leer un libro."
+    "pt": "A pergunta da Mary: na Biblioteca, das 10h às 16h, menos segunda. Diga que veio ler.",
+    "en": "Mary's question: at the Library, 10 AM to 4 PM, not Monday. Say you came to read.",
+    "es": "La pregunta de Mary: en la Biblioteca, de 10 a 16 h, no los lunes. Di que viniste a leer."
    },
    {
     "heart": "blue",
     "place": "farm",
-    "pt": "O pedido da Mary: ao sair de casa. Ela pede para ler o roteiro dela.",
-    "en": "Mary's request: when leaving your house. She asks you to read her script.",
-    "es": "El pedido de Mary: al salir de casa. Te pide leer su guion."
+    "pt": "O pedido da Mary: ela vem à sua casa entre 14h e 18h num dia qualquer e pede para ler o livro dela. Diga que gostou do lenhador.",
+    "en": "Mary's request: she comes to your house between 2 and 6 PM on a random day and asks you to read her book. Say you liked the woodcutter.",
+    "es": "El pedido de Mary: viene a tu casa entre las 14 y las 18 h un día cualquiera y te pide que leas su libro. Di que te gustó el leñador."
    }
   ],
   "notes": {
@@ -173,7 +223,12 @@
    "en": "On Monday mornings (no rain) she picks herbs on Mother's Hill and visits the Supermarket in the afternoon. Sources disagree on her birthday (Winter 20 or 30).",
    "es": "Los lunes por la mañana (sin lluvia) recoge hierbas en el Monte Madre y por la tarde va al Supermercado. Las fuentes difieren sobre su cumpleaños (invierno 20 o 30)."
   },
-  "face": 84
+  "face": 84,
+  "rivalNote": {
+   "pt": "Gray. Ele pede a Mary em casamento em 3 de primavera do ano 3, na Biblioteca; o casamento é 7 dias depois.",
+   "en": "Gray. He proposes on Spring 3 of year 3, at the Library; the wedding is 7 days later.",
+   "es": "Gray. Le pide matrimonio el 3 de primavera del año 3, en la Biblioteca; la boda es 7 días después."
+  }
  },
  {
   "id": "popuri",
@@ -197,18 +252,25 @@
   "rival": "kai",
   "events": [
    {
+    "heart": "black",
+    "place": "hot_spring",
+    "pt": "Apresentação: depois da briga com o Rick na Granja, ache a Popuri na fonte termal. Responda \"meus sentimentos\" (+2.000).",
+    "en": "Introduction: after her argument with Rick at the Poultry Farm, find Popuri at the hot spring. Answer \"my sympathies\" (+2,000).",
+    "es": "Presentación: tras la pelea con Rick en la Granja, busca a Popuri en las aguas termales. Responde \"lo siento\" (+2.000)."
+   },
+   {
     "heart": "purple",
     "place": "poultry_farm",
-    "pt": "A pergunta da Popuri: em frente à Granja de galinhas.",
-    "en": "Popuri's question: outside the Poultry Farm.",
-    "es": "La pregunta de Popuri: frente a la Granja avícola."
+    "pt": "A pergunta da Popuri (5.000 pontos): na Granja de galinhas. Responda \"pode ser divertido\" (+2.000; \"você devia ficar\" tira 2.000).",
+    "en": "Popuri's question (5,000 points): at the Poultry Farm. Answer \"it might be fun\" (+2,000; \"you should stay\" costs 2,000).",
+    "es": "La pregunta de Popuri (5.000 puntos): en la Granja avícola. Responde \"puede ser divertido\" (+2.000; \"deberías quedarte\" resta 2.000)."
    },
    {
     "heart": "blue",
     "place": "farm",
-    "pt": "O pedido da Popuri: ao sair de casa. Dê um ovo a ela; dias depois ela volta para ver se chocou.",
-    "en": "Popuri's request: when leaving your house. Give her an egg; days later she comes back to see if it hatched.",
-    "es": "El pedido de Popuri: al salir de casa. Dale un huevo; días después vuelve a ver si nació."
+    "pt": "O ovo da Popuri (15.000 pontos, verão ou inverno): ao sair de casa, com vaga no galinheiro. Ela te dá um ovo (+2.000); deixe chocar (+2.000) e dê o nome \"Popuri\" ao pintinho (+1.000).",
+    "en": "Popuri's egg (15,000 points, summer or winter): when leaving home, with room in the coop. She gives you an egg (+2,000); let it hatch (+2,000) and name the chick \"Popuri\" (+1,000).",
+    "es": "El huevo de Popuri (15.000 puntos, verano o invierno): al salir de casa, con sitio en el gallinero. Te da un huevo (+2.000); deja que eclosione (+2.000) y llama \"Popuri\" al pollito (+1.000)."
    }
   ],
   "notes": {
@@ -216,7 +278,12 @@
    "en": "Sunday: Church in the morning and Rose Square in the afternoon.",
    "es": "Domingo: Iglesia por la mañana y Plaza de las Rosas por la tarde."
   },
-  "face": 121
+  "face": 121,
+  "rivalNote": {
+   "pt": "Kai. Em 1 de outono do ano 2, ele vai embora com ela; se você contar ao Rick para onde ela foi, ela fica.",
+   "en": "Kai. On Fall 1 of year 2 he leaves with her; if you tell Rick where she went, she stays.",
+   "es": "Kai. El 1 de otoño del año 2 se va con ella; si le dices a Rick adónde fue, se queda."
+  }
  },
  {
   "id": "anna",

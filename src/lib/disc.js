@@ -143,7 +143,7 @@ async function item(all, id) {
     const es = entries(k);
     const pal = es.find((e) => e.h === 1);
     const pic = es.find((e) => e.h !== 1 && e.x === wx && e.y === wy);
-    if (!pal || !pic || pic.w > 8 || pic.h > 32) return null;
+    if (!pal || !pic || pic.w > 16 || pic.h > 48) return null;
     const p = picture(decode(k, pic), pic, palette(decode(k, pal)), 4);
     return toPng(p.w, p.h, p.pixel);
   } catch { return null; }

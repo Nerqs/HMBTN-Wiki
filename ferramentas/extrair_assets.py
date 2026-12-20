@@ -101,7 +101,7 @@ for item in range(1, 352):
     es = entries(k)
     pal = next((e for e in es if e[3] == 1), None)
     pic = next((e for e in es if e[3] != 1 and (e[0], e[1]) == want), None)
-    if not pal or not pic or pic[2] > 8 or pic[3] > 32: continue
+    if not pal or not pic or pic[2] > 16 or pic[3] > 48: continue
     im = img(decode(k, pic), pic[2], pic[3], palette(decode(k, pal)), 4)
     save(im, 'itens', f'{item:03d}.png', scale=3)
     items += 1

@@ -11,7 +11,7 @@ const { lang, id } = Astro.params;
 const ui = t(lang);
 const p = personById(id);
 const rival = p.rival && personById(p.rival);
-const heartColor = { purple: '💜', blue: '💙', yellow: '💛', orange: '🧡', red: '❤️' };
+const heartColor = { black: '🖤', purple: '💜', blue: '💙', yellow: '💛', orange: '🧡', red: '❤️' };
 const gifts = tastesFor(p.id);
 const giftGroups = ['loved', 'liked', 'disliked', 'hated'].filter((g) => gifts[g].length);
 ---
@@ -31,7 +31,7 @@ const giftGroups = ['loved', 'liked', 'disliked', 'hated'].filter((g) => gifts[g
       </dd>
       <dt>📍 {ui.lives}</dt>
       <dd>{p.places.map((x) => <span class="pill">{placeName(x, lang)}</span>)}</dd>
-      {rival && <><dt>⚔️ {ui.rival}</dt><dd><a href={L(lang, `pessoas/${rival.id}`)}>{rival.name}</a></dd></>}
+      {rival && <><dt>⚔️ {ui.rival}</dt><dd><a href={L(lang, `pessoas/${rival.id}`)}>{rival.name}</a>{p.rivalNote && <div class="muted small">{loc(p.rivalNote, lang).replace(/^[^,.]+[,.]\s*/, '')}</div>}</dd></>}
     </dl>
   </div>
   {giftGroups.length > 0 && <h2>🎁 {ui.gifts}</h2>}
@@ -53,6 +53,17 @@ const giftGroups = ['loved', 'liked', 'disliked', 'hated'].filter((g) => gifts[g
           </div>
         ))}
       </div>
+      {p.group === 'bachelorette' && (
+        <div class="card" style="margin-top:12px">
+          <strong>{ui.heartScale}</strong>
+          <div class="heart-scale">
+            {[['black', 0], ['purple', 5000], ['blue', 20000], ['green', 30000], ['yellow', 40000], ['orange', 50000], ['red', 60000]].map(([c, n]) => (
+              <span><span class={`heart h-${c}`}>♥</span> {n.toLocaleString(lang === 'en' ? 'en-US' : 'pt-BR')}</span>
+            ))}
+          </div>
+          <p class="small" style="margin-bottom:0">{ui.marryHow}</p>
+        </div>
+      )}
     </>
   )}
   {p.notes && <><h2>📝 {ui.note}</h2><p>{loc(p.notes, lang)}</p></>}
