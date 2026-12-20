@@ -8,10 +8,16 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/gen-sw.mjs",
     "preview": "astro preview",
-    "icons": "node scripts/gen-icons.mjs"
+    "icons": "node scripts/gen-icons.mjs",
+    "apk": "npm run build && npx cap sync android"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
     "astro": "^7.5.2",
     "minisearch": "^7.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
   }
 }

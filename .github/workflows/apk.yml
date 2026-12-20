@@ -1,0 +1,42 @@
+name: APK Android
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm run build
+      - name: Projeto Android (Capacitor)
+        run: |
+          npx cap add android
+          npx cap sync android
+      - name: Ícone do app
+        run: |
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            n=${d%%:*}; s=${d##*:}
+            npx --yes sharp-cli -i public/icons/icon-512.png -o android/app/src/main/res/mipmap-$n/ic_launcher.png resize $s $s || true
+            cp android/app/src/main/res/mipmap-$n/ic_launcher.png android/app/src/main/res/mipmap-$n/ic_launcher_round.png || true
+          done
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+      - name: Gerar APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: btn-wiki-apk
+          path: android/app/build/outputs/apk/debug/*.apk
