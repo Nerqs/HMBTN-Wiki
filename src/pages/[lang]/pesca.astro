@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
 import { t } from '../../i18n/ui.js';
-import { fish, loc, placeName, itemArt, langPaths } from '../../lib/site.js';
+import { COMMON_FISH } from '../../data/guides.js';
+import { fish, loc, placeName, itemArt, langPaths, catName, catArt, cat, L } from '../../lib/site.js';
+const cf = COMMON_FISH.text[Astro.params.lang];
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params;
 const ui = t(lang);
@@ -10,7 +12,14 @@ const ui = t(lang);
 <Base lang={lang} title={ui.fishing} path="pesca">
   <h1>🎣 {ui.fishing}</h1>
   <div class="card"><strong>{ui.fishingPole}:</strong> {loc(fish.pole, lang)}</div>
-  <h2>🐟 {ui.legendaryFish}</h2>
+  <h2>🐟 {cf.title}</h2>
+  <p class="muted">{cf.intro}</p>
+  <div class="item-grid">
+    {COMMON_FISH.ids.map((id) => (
+      <a class="card item-tile" href={L(lang, `itens/${id}`)}><Art k={catArt(id)} size="l" fallback="🐟" /><span>{catName(id, lang)}</span><span class="price">{cat(id).sell}G</span></a>
+    ))}
+  </div>
+  <h2>🏆 {ui.legendaryFish}</h2>
   <div class="list">
     {fish.legendary.map((f) => (
       <div class="card" id={f.id}>

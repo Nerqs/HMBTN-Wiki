@@ -278,3 +278,5 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .legend { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin: 8px 0 0; }
 .legend .dot { margin-right: -6px; }
 .job-form[hidden], .pick[hidden] { display: none; }
+.tool-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.tool-step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 6px 2px; border-radius: 10px; background: #fffaf0; border: 2px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 600; font-size: .78rem; line-height: 1.15; }

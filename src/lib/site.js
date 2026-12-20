@@ -8,6 +8,7 @@ import items from '../data/items.json';
 import catalog from '../data/catalog.json';
 import recipes from '../data/recipes.json';
 import { t, SEASON_NAME, LANGS } from '../i18n/ui.js';
+import { TOOLS, MINES } from '../data/guides.js';
 
 export { people, festivals, crops, berries, fish, places, items, catalog, recipes };
 
@@ -152,5 +153,8 @@ export function searchDocs(lang) {
       art: itemArt(f.item),
     });
   }
+  const tt = TOOLS.text[lang], mt = MINES.text[lang];
+  add({ type: 'page', title: tt.title, sub: tt.intro, text: `${tt.how.join(' ')} ${tt.use} Saibara`, href: L(lang, 'ferramentas') });
+  for (const m of MINES.list) add({ type: 'page', title: mt[m.id].name, sub: mt[m.id].where, text: `${mt[m.id].note} ${mt.how.join(' ')}`, href: L(lang, 'mina') + `#${m.id}` });
   return docs;
 }
