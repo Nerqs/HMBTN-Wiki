@@ -43,7 +43,7 @@ export function catName(id, lang) {
   if (lang === 'es') return esByGame[c.id] || c.en;
   return c.en;
 }
-export const catArt = (id) => `item:${id}`;
+export const catArt = (id) => (id >= 319 && id <= 321 ? `shot:maker${id}` : `item:${id}`);
 export const TASTE_GROUP = { 0: 'loved', 1: 'liked', 3: 'disliked', 4: 'hated' };
 /** gostos de uma pessoa segundo a tabela do jogo: { loved: [ids], liked, disliked, hated } */
 export function tastesFor(personId) {

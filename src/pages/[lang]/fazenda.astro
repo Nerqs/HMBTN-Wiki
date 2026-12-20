@@ -18,9 +18,24 @@ const loves = tastesFor('sprites').loved;
       <div class="card">
         <strong>{x.builds[b.id][0]}</strong> <span class="pill">{b.cost.toLocaleString('pt-BR')}G + {b.wood} {x.wood}</span>
         <div class="small">{x.builds[b.id][1]}</div>
+        <figure class="shot"><span class="art" data-art={`shot:${b.id}`}></span></figure>
       </div>
     ))}
   </div>
+  <h2 id="maquinas">⚙️ {x.makersTitle}</h2>
+  <p class="muted">{x.makersIntro}</p>
+  <div class="list">
+    {FARM.makers.map((m) => (
+      <div class="card maker">
+        <figure class="shot shot-s"><span class="art" data-art={`shot:maker${m.id}`}></span></figure>
+        <div>
+          <a href={L(lang, `itens/${m.id}`)}><strong>{catName(m.id, lang)}</strong></a> <span class="pill">{m.cost.toLocaleString('pt-BR')}G + 1 {catName(m.ore, lang)}</span>
+          <div class="small">{x.makers[m.id]}</div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="small muted shot-hint"><a href={L(lang, 'importar')}>{x.shotHint}</a></p>
   <h2 id="animais">🐄 {x.animalsTitle}</h2>
   <div class="card"><ul style="margin:0;padding-left:1.2em">{x.animals.map((a) => <li>{a}</li>)}</ul></div>
   {(['chicken', 'cow', 'sheep']).map((k) => (

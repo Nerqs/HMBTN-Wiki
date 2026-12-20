@@ -140,6 +140,14 @@ export const FARM = {
     { id: 'barn', cost: 6800, wood: 500 },
     { id: 'greenhouse', cost: 30000, wood: 580 },
   ],
+  // máquinas do Saibara: 20.000G + 1 Adamantita, entregues em 5 dias
+  makers: [
+    { id: 319, cost: 20000, ore: 98, where: 'coop' },
+    { id: 320, cost: 20000, ore: 98, where: 'barn' },
+    { id: 321, cost: 20000, ore: 98, where: 'barn' },
+  ],
+  // capturas que a pessoa pode importar (só no aparelho dela)
+  shots: ['house1', 'house2', 'coop', 'barn', 'greenhouse', 'maker319', 'maker320', 'maker321'],
   products: {
     chicken: [134, 135, 232, 136, 137, 138, 229],
     cow: [139, 140, 141, 227, 142, 143, 144, 228],
@@ -178,6 +186,14 @@ export const FARM = {
       ],
       chicken: 'Galinhas', cow: 'Vacas', sheep: 'Ovelhas',
       animalTools: 'Rações, ferramentas e máquinas',
+      makersTitle: 'Máquinas do Saibara',
+      makersIntro: 'Encomende na ferraria do Saibara: 20.000G e 1 Adamantita (da mina de inverno) na mão. Ele entrega em 5 dias e a máquina já fica montada no lugar dela. Ponha o produto na gaveta e pegue o resultado no dia seguinte.',
+      makers: {
+        319: 'No galinheiro. Precisa do galinheiro maior. Ovo vira maionese do mesmo tamanho.',
+        320: 'No celeiro. Precisa do celeiro maior e da máquina de maionese. Leite vira queijo.',
+        321: 'No celeiro. Precisa da máquina de queijo. Lã vira novelo.',
+      },
+      shotHint: 'Sem imagem? Importe sua captura do jogo na página Importar.',
       spritesTitle: 'Harvest Sprites',
       spritesIntro: 'Os sete duendes moram na casinha atrás da Igreja. Com amizade suficiente, eles trabalham na sua fazenda.',
       sprites: [
@@ -212,6 +228,14 @@ export const FARM = {
       ],
       chicken: 'Chickens', cow: 'Cows', sheep: 'Sheep',
       animalTools: 'Feed, tools and makers',
+      makersTitle: "Saibara's makers",
+      makersIntro: "Order them at Saibara's blacksmith: 20,000G with 1 Adamantite (from the winter mine) in hand. He delivers in 5 days and the maker is already set up in its place. Put the product in the drawer and take the result the next day.",
+      makers: {
+        319: 'In the chicken coop. Needs the bigger coop. An egg becomes mayonnaise of the same size.',
+        320: 'In the barn. Needs the bigger barn and the mayonnaise maker. Milk becomes cheese.',
+        321: 'In the barn. Needs the cheese maker. Wool becomes yarn.',
+      },
+      shotHint: 'No picture? Import your game screenshot on the Import page.',
       spritesTitle: 'Harvest Sprites',
       spritesIntro: 'The seven sprites live in the little hut behind the Church. With enough friendship, they work on your farm.',
       sprites: [
@@ -246,6 +270,14 @@ export const FARM = {
       ],
       chicken: 'Gallinas', cow: 'Vacas', sheep: 'Ovejas',
       animalTools: 'Piensos, herramientas y máquinas',
+      makersTitle: 'Máquinas de Saibara',
+      makersIntro: 'Encárgalas en la herrería de Saibara: 20.000G y 1 Adamantita (de la mina de invierno) en la mano. Las entrega en 5 días y la máquina ya queda montada en su sitio. Pon el producto en el cajón y recoge el resultado al día siguiente.',
+      makers: {
+        319: 'En el gallinero. Necesita el gallinero grande. El huevo se vuelve mayonesa del mismo tamaño.',
+        320: 'En el establo. Necesita el establo grande y la máquina de mayonesa. La leche se vuelve queso.',
+        321: 'En el establo. Necesita la máquina de queso. La lana se vuelve ovillo.',
+      },
+      shotHint: '¿Sin imagen? Importa tu captura del juego en la página Importar.',
       spritesTitle: 'Duendes de la cosecha',
       spritesIntro: 'Los siete duendes viven en la casita detrás de la Iglesia. Con suficiente amistad, trabajan en tu granja.',
       sprites: [

@@ -1,11 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { t, SEASONS } from '../../i18n/ui.js';
-import { artWanted, seasonName, langPaths } from '../../lib/site.js';
+import { artWanted, seasonName, langPaths, catName } from '../../lib/site.js';
+import { FARM } from '../../data/guides.js';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params;
 const ui = t(lang);
 const wanted = artWanted();
+const fx = FARM.text[lang];
+const shotName = (k) => (k.startsWith('maker') ? catName(+k.slice(5), lang) : fx.builds[k][0]);
 const msgs = { working: ui.importWorking, done: ui.importDone, wrong: ui.importWrong, error: ui.importError, removed: ui.importRemoved, has: ui.importHas };
 ---
 <Base lang={lang} title={ui.importNav} path="importar">
@@ -19,6 +22,18 @@ const msgs = { working: ui.importWorking, done: ui.importDone, wrong: ui.importW
     <progress id="bar" max="1" value="0" hidden style="width:100%;margin-top:12px"></progress>
     <p id="status" class="muted" aria-live="polite"></p>
     <button id="remove" class="btn btn-ghost" type="button" hidden>{ui.importRemove}</button>
+  </div>
+  <h2>📷 {ui.shotsTitle}</h2>
+  <p class="muted">{ui.shotsIntro}</p>
+  <div class="card" id="shots">
+    {FARM.shots.map((k) => (
+      <div class="shot-row" data-k={k}>
+        <span class="thumb"><span class="art" data-art={`shot:${k}`}></span></span>
+        <span class="name">{shotName(k)}</span>
+        <label class="btn">{ui.shotPick}<input type="file" accept="image/*" hidden /></label>
+        <button class="btn btn-ghost del" type="button">{ui.shotDel}</button>
+      </div>
+    ))}
   </div>
   <section id="preview" hidden>
     <h2>🗺️ {ui.townMap}</h2>
@@ -72,5 +87,40 @@ const msgs = { working: ui.importWorking, done: ui.importDone, wrong: ui.importW
       setTimeout(() => location.reload(), 600);
     });
     showState();
+
+    // capturas: uma por lugar, guardadas como shot:<lugar>
+    import { artPutAll as put, artDel, artGet } from '../../lib/store.js';
+    import { forget } from '../../lib/art-client.js';
+    async function shotsState() {
+      let any = false;
+      for (const row of document.querySelectorAll('.shot-row')) {
+        const key = `shot:${row.dataset.k}`;
+        const has = !!(await artGet(key));
+        any ||= has;
+        row.querySelector('.del').hidden = !has;
+        const art = row.querySelector('[data-art]');
+        if (!has) { art.replaceChildren(); art.removeAttribute('data-painted'); }
+      }
+      if (any) localStorage.setItem('shots', '1'); else localStorage.removeItem('shots');
+      paintArt();
+    }
+    for (const row of document.querySelectorAll('.shot-row')) {
+      const key = `shot:${row.dataset.k}`;
+      const art = row.querySelector('[data-art]');
+      row.querySelector('input').addEventListener('change', async (ev) => {
+        const f = ev.target.files[0];
+        if (!f) return;
+        await put({ [key]: f });
+        forget(key); art.removeAttribute('data-painted');
+        ev.target.value = '';
+        shotsState();
+      });
+      row.querySelector('.del').addEventListener('click', async () => {
+        await artDel(key);
+        forget(key);
+        shotsState();
+      });
+    }
+    shotsState();
   </script>
 </Base>

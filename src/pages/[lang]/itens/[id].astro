@@ -4,6 +4,7 @@ import Art from '../../../components/Art.astro';
 import ItemChip from '../../../components/ItemChip.astro';
 import PersonChip from '../../../components/PersonChip.astro';
 import { t, LANGS } from '../../../i18n/ui.js';
+import { FARM } from '../../../data/guides.js';
 import { catalog, cat, catName, catArt, whoLikes, recipeFor, usedIn, cropByGame, seasonName, placeName, L } from '../../../lib/site.js';
 export function getStaticPaths() {
   return LANGS.flatMap((lang) => catalog.map((c) => ({ params: { lang, id: String(c.id) } })));
@@ -15,6 +16,7 @@ const who = whoLikes(c.id);
 const recipe = recipeFor(c.id);
 const uses = usedIn(c.id);
 const crop = cropByGame(c.id);
+const maker = FARM.makers.some((m) => m.id === c.id);
 const other = lang === 'pt' ? c.en : c.pt;
 const ingLabel = (x) => (typeof x === 'string' ? ui.seasonings[x] || x : null);
 ---
@@ -32,10 +34,10 @@ const ingLabel = (x) => (typeof x === 'string' ? ui.seasonings[x] || x : null);
     <dl class="facts">
       <dt>💰 {ui.sellPrice}</dt><dd>{c.sell > 0 ? `${c.sell}G` : ui.cantSell}</dd>
       {c.buy > 0 && <><dt>🛒 {ui.buyPrice}</dt><dd>{c.buy}G</dd></>}
-      {(ui.where[c.cat] || crop) && <><dt>📍 {ui.whereGet}</dt><dd>
+      {(ui.where[c.cat] || crop || maker) && <><dt>📍 {ui.whereGet}</dt><dd>
         {crop
           ? <>{crop.season.map((s) => <span class={`season s-${s}`}>{s === 'hothouse' ? ui.hothouse : seasonName(s, lang)}</span>)} {c.cat === 'seed' ? placeName(crop.shop, lang) : ui.where.crop} · <a href={L(lang, 'plantacoes') + '#' + crop.id}>{ui.crops}</a></>
-          : ui.where[c.cat]}
+          : maker ? <>{FARM.text[lang].makers[c.id]} <a href={L(lang, 'fazenda') + '#maquinas'}>{FARM.text[lang].makersTitle}</a></> : ui.where[c.cat]}
       </dd></>}
     </dl>
     <div id="game-desc" data-id={c.id} hidden>

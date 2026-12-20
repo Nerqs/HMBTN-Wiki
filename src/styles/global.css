@@ -281,3 +281,19 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .tool-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
 .tool-step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 6px 2px; border-radius: 10px; background: #fffaf0; border: 2px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 600; font-size: .78rem; line-height: 1.15; }
 .heart-scale { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: .9rem; } .h-green { color: #3f9a3a; }
+
+/* capturas do jogo importadas pela pessoa (ficam só no aparelho) */
+.shot { display: none; margin: 10px 0 0; }
+.shot.shot-on { display: block; }
+.shot .art { display: block; width: 100%; }
+.art-shot { display: block; width: 100%; height: auto; border-radius: 10px; border: 3px solid var(--wood); background: #000; }
+.maker { display: flex; gap: 12px; align-items: flex-start; }
+.maker .shot { margin: 0; flex: none; width: 96px; }
+.maker .art-shot { border-width: 2px; }
+.has-shots .shot-hint { display: none; }
+.shot-row { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px dashed var(--wood); }
+.shot-row:first-of-type { border-top: 0; }
+.shot-row .name { flex: 1; min-width: 0; }
+.shot-row .thumb { width: 64px; height: 40px; flex: none; }
+.shot-row .thumb .art-shot { width: 64px; height: 40px; object-fit: cover; border-width: 1px; border-radius: 4px; }
+.shot-row .btn { padding: 4px 10px; }

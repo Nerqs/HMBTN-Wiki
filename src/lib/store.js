@@ -19,5 +19,11 @@ async function tx(mode, fn) {
 }
 export const artPutAll = (obj) => tx('readwrite', (s) => { for (const [k, v] of Object.entries(obj)) s.put(v, k); });
 export const artGet = (key) => tx('readonly', (s) => s.get(key));
-export const artClear = () => tx('readwrite', (s) => s.clear());
+export const artDel = (key) => tx('readwrite', (s) => s.delete(key));
+/** apaga as imagens do disco; as capturas da pessoa (shot:) ficam, a não ser que all */
+export async function artClear(all = false) {
+  const keys = await tx('readonly', (s) => s.getAllKeys());
+  await tx('readwrite', (s) => { for (const k of keys) if (all || !String(k).startsWith('shot:')) s.delete(k); });
+}
 export const hasArt = () => localStorage.getItem('art') === '1';
+export const hasShots = () => localStorage.getItem('shots') === '1';
