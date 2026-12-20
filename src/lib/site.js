@@ -8,7 +8,7 @@ import items from '../data/items.json';
 import catalog from '../data/catalog.json';
 import recipes from '../data/recipes.json';
 import { t, SEASON_NAME, LANGS } from '../i18n/ui.js';
-import { TOOLS, MINES } from '../data/guides.js';
+import { TOOLS, MINES, FARM } from '../data/guides.js';
 
 export { people, festivals, crops, berries, fish, places, items, catalog, recipes };
 
@@ -70,7 +70,7 @@ export const cropByGame = (id) => crops.find((c) => c.game === Number(id) || c.s
 export const faceArt = (id) => `face:${id}`;
 /** os retratos e itens que a tela de importar deve extrair */
 export function artWanted() {
-  const faces = Object.fromEntries(people.map((p) => [p.id, p.face]));
+  const faces = Object.fromEntries([...people.map((p) => [p.id, p.face]), ...FARM.sprites.map((s) => [s.id, s.face])]);
   const ids = [...new Set([...Object.values(items).map((i) => i.game).filter(Boolean), ...catalog.map((c) => c.id)])];
   return { faces, items: ids };
 }
@@ -156,5 +156,9 @@ export function searchDocs(lang) {
   const tt = TOOLS.text[lang], mt = MINES.text[lang];
   add({ type: 'page', title: tt.title, sub: tt.intro, text: `${tt.how.join(' ')} ${tt.use} Saibara`, href: L(lang, 'ferramentas') });
   for (const m of MINES.list) add({ type: 'page', title: mt[m.id].name, sub: mt[m.id].where, text: `${mt[m.id].note} ${mt.how.join(' ')}`, href: L(lang, 'mina') + `#${m.id}` });
+  const ft = FARM.text[lang];
+  for (const b of FARM.builds) add({ type: 'page', title: ft.builds[b.id][0], sub: `Gotz · ${b.cost}G + ${b.wood} ${ft.wood}`, text: ft.builds[b.id][1], href: L(lang, 'fazenda') + '#ampliacoes' });
+  add({ type: 'page', title: ft.animalsTitle, sub: ft.animals[0], text: ft.animals.join(' '), href: L(lang, 'fazenda') + '#animais' });
+  for (const x of FARM.sprites) add({ type: 'person', title: `${x.name} (Harvest Sprite)`, sub: `${ui.birthday}: ${dateLabel(x.s, x.d, lang)}`, text: ft.sprites.join(' '), href: L(lang, 'fazenda') + '#sprites', art: `face:${x.id}` });
   return docs;
 }

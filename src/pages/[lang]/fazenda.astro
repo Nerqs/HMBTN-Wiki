@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import ItemChip from '../../components/ItemChip.astro';
+import { FARM } from '../../data/guides.js';
+import { catName, catArt, cat, L, langPaths, tastesFor, dateLabel } from '../../lib/site.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const x = FARM.text[lang];
+const loves = tastesFor('sprites').loved;
+---
+<Base lang={lang} title={x.title} path="fazenda">
+  <h1>🏡 {x.title}</h1>
+  <h2 id="ampliacoes">🔨 {x.buildsTitle}</h2>
+  <p class="muted">{x.buildsIntro}</p>
+  <div class="list">
+    {FARM.builds.map((b) => (
+      <div class="card">
+        <strong>{x.builds[b.id][0]}</strong> <span class="pill">{b.cost.toLocaleString('pt-BR')}G + {b.wood} {x.wood}</span>
+        <div class="small">{x.builds[b.id][1]}</div>
+      </div>
+    ))}
+  </div>
+  <h2 id="animais">🐄 {x.animalsTitle}</h2>
+  <div class="card"><ul style="margin:0;padding-left:1.2em">{x.animals.map((a) => <li>{a}</li>)}</ul></div>
+  {(['chicken', 'cow', 'sheep']).map((k) => (
+    <>
+      <h3 style="margin-top:14px">{x[k]}</h3>
+      <div class="chips">
+        {FARM.products[k].filter((id) => cat(id)).map((id) => (
+          <a class="chip" href={L(lang, `itens/${id}`)}><Art k={catArt(id)} size="s" />{catName(id, lang)} · {cat(id).sell}G</a>
+        ))}
+      </div>
+    </>
+  ))}
+  <h3 style="margin-top:14px">{x.animalTools}</h3>
+  <div class="chips">
+    {FARM.animalTools.filter((id) => cat(id)).map((id) => (
+      <a class="chip" href={L(lang, `itens/${id}`)}><Art k={catArt(id)} size="s" />{catName(id, lang)}{cat(id).buy ? ` · ${cat(id).buy}G` : ''}</a>
+    ))}
+  </div>
+  <h2 id="sprites">🧚 {x.spritesTitle}</h2>
+  <p class="muted">{x.spritesIntro}</p>
+  <div class="grid">
+    {FARM.sprites.map((s) => (
+      <div class="card tile person">
+        <Art k={`face:${s.id}`} size="l" fallback="🧚" />
+        <strong style={`color:${s.color}`}>{s.name}</strong>
+        <small class="muted">🎂 {dateLabel(s.s, s.d, lang)}</small>
+      </div>
+    ))}
+  </div>
+  <div class="card" style="margin-top:12px"><ul style="margin:0;padding-left:1.2em">{x.sprites.map((a) => <li>{a}</li>)}</ul></div>
+  <h3 style="margin-top:14px">{x.giftsTitle}</h3>
+  <div class="chips g-loved">{loves.map((id) => <ItemChip id={id} lang={lang} />)}</div>
+  <p class="foot">{x.fromGame}</p>
+</Base>

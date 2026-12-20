@@ -2,6 +2,7 @@
 // Diário: a tela inicial mostra o seu dia no jogo, planos, anotações, o seu par e lembretes.
 import { SEASONS } from '../i18n/ui.js';
 import { DIARY } from '../i18n/diary.js';
+import { FARM } from '../data/guides.js';
 import { people, festivals, crops, loc, placeName, seasonName, L, tastesFor, catName, itemName } from '../lib/site.js';
 const { lang } = Astro.props;
 const d = DIARY[lang];
@@ -11,7 +12,8 @@ const data = {
   lang,
   seasons: SEASONS.map((s) => seasonName(s, lang)),
   fest: festivals.map((f) => ({ id: f.id, s: SEASONS.indexOf(f.season), d: f.day, name: loc(f.name, lang), place: placeName(f.place, lang), desc: loc(f.desc, lang), romance: ROMANCE.includes(f.id), eve: EVE.includes(f.id), href: L(lang, 'calendario') + '#' + f.id })),
-  bday: people.map((p) => ({ id: p.id, name: p.name, s: SEASONS.indexOf(p.birthday.season), d: p.birthday.day, href: L(lang, `pessoas/${p.id}`) })),
+  bday: [...people.map((p) => ({ id: p.id, name: p.name, s: SEASONS.indexOf(p.birthday.season), d: p.birthday.day, href: L(lang, `pessoas/${p.id}`) })),
+    ...FARM.sprites.map((x) => ({ id: x.id, name: x.name, s: SEASONS.indexOf(x.s), d: x.d, href: L(lang, 'fazenda') + '#sprites' }))],
   girls: people.filter((p) => p.group === 'bachelorette').map((p) => ({
     id: p.id, name: p.name, href: L(lang, `pessoas/${p.id}`),
     loves: tastesFor(p.id).loved.map((i) => ({ id: i, name: catName(i, lang), href: L(lang, `itens/${i}`) })),
