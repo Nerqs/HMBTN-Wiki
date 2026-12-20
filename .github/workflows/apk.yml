@@ -20,6 +20,8 @@ jobs:
           java-version: 21
       - run: npm ci
       - run: npm run build
+        env:
+          PUBLIC_APP: '1'
       - name: Projeto Android (Capacitor)
         run: |
           npx cap add android

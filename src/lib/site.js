@@ -19,10 +19,14 @@ export function url(path = '') {
   return BASE + String(path).replace(/^\//, '');
 }
 
+/** No app Android (Capacitor) toda pasta sem arquivo vira o index.html da raiz: lá os links apontam para o arquivo. */
+export const APP = import.meta.env.PUBLIC_APP === '1';
+const PAGE = APP ? 'index.html' : '';
+
 /** Link para uma página num idioma. */
 export function L(lang, path = '') {
   const p = String(path).replace(/^\//, '');
-  return url(`${lang}/${p}${p && !p.endsWith('/') ? '/' : ''}`);
+  return url(`${lang}/${p}${p && !p.endsWith('/') ? '/' : ''}${PAGE}`);
 }
 
 export const loc = (obj, lang) => (obj ? obj[lang] ?? obj.pt ?? '' : '');

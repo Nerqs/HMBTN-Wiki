@@ -85,6 +85,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Modo offline (PWA).
-if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') {
+// (no app Android não: lá os arquivos já estão no aparelho)
+if (import.meta.env.PUBLIC_APP !== '1' && ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker?.register(`${base}sw.js`, { scope: base }).catch(() => {});
 }

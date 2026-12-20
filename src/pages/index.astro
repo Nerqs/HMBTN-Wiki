@@ -1,5 +1,5 @@
 ---
-import { url } from '../lib/site.js';
+import { url, L } from '../lib/site.js';
 ---
 <!doctype html>
 <html>
@@ -8,12 +8,12 @@ import { url } from '../lib/site.js';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Wiki Back to Nature</title>
     <link rel="manifest" href={url('manifest.webmanifest')} />
-    <script is:inline define:vars={{ base: url('') }}>
+    <script is:inline define:vars={{ base: url(''), page: L('pt').endsWith('index.html') ? 'index.html' : '' }}>
       const saved = localStorage.getItem('lang');
       const nav = (navigator.language || 'pt').slice(0, 2);
       const lang = saved || (['pt', 'en', 'es'].includes(nav) ? nav : 'pt');
-      location.replace(base + lang + '/');
+      location.replace(base + lang + '/' + page);
     </script>
   </head>
-  <body><a href={url('pt/')}>Português</a> · <a href={url('en/')}>English</a> · <a href={url('es/')}>Español</a></body>
+  <body><a href={L('pt')}>Português</a> · <a href={L('en')}>English</a> · <a href={L('es')}>Español</a></body>
 </html>
