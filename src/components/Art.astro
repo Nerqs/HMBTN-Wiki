@@ -1,5 +1,7 @@
 ---
-// Mostra a imagem do jogo (se importada) ou o emoji de reserva.
+// Mostra a imagem do jogo (se importada) ou a reserva: emoji, ou a ilustração própria da wiki (shot:*).
+import { url } from '../lib/site.js';
 const { k, fallback = '', size = 'm' } = Astro.props;
+const ill = k && k.startsWith('shot:') ? url(`ilustracoes/${k.slice(5)}.webp`) : null;
 ---
-{k ? <span class={`art art-${size}`} data-art={k}>{fallback}</span> : <span class={`art art-${size}`}>{fallback}</span>}
+{k ? <span class={`art art-${size}`} data-art={k}>{ill ? <img class="art-shot ill" src={ill} alt="" loading="lazy" /> : fallback}</span> : <span class={`art art-${size}`}>{fallback}</span>}

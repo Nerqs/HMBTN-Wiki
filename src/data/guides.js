@@ -193,7 +193,7 @@ export const FARM = {
         320: 'No celeiro. Precisa do celeiro maior e da máquina de maionese. Leite vira queijo.',
         321: 'No celeiro. Precisa da máquina de queijo. Lã vira novelo.',
       },
-      shotHint: 'Sem imagem? Importe sua captura do jogo na página Importar.',
+      illHint: 'Ilustrações da wiki. Quer ver as telas reais? Importe suas capturas do jogo.',
       spritesTitle: 'Harvest Sprites',
       spritesIntro: 'Os sete duendes moram na casinha atrás da Igreja. Com amizade suficiente, eles trabalham na sua fazenda.',
       sprites: [
@@ -235,7 +235,7 @@ export const FARM = {
         320: 'In the barn. Needs the bigger barn and the mayonnaise maker. Milk becomes cheese.',
         321: 'In the barn. Needs the cheese maker. Wool becomes yarn.',
       },
-      shotHint: 'No picture? Import your game screenshot on the Import page.',
+      illHint: 'Wiki illustrations. Want the real screens? Import your game screenshots.',
       spritesTitle: 'Harvest Sprites',
       spritesIntro: 'The seven sprites live in the little hut behind the Church. With enough friendship, they work on your farm.',
       sprites: [
@@ -277,7 +277,7 @@ export const FARM = {
         320: 'En el establo. Necesita el establo grande y la máquina de mayonesa. La leche se vuelve queso.',
         321: 'En el establo. Necesita la máquina de queso. La lana se vuelve ovillo.',
       },
-      shotHint: '¿Sin imagen? Importa tu captura del juego en la página Importar.',
+      illHint: 'Ilustraciones de la wiki. ¿Quieres ver las pantallas reales? Importa tus capturas del juego.',
       spritesTitle: 'Duendes de la cosecha',
       spritesIntro: 'Los siete duendes viven en la casita detrás de la Iglesia. Con suficiente amistad, trabajan en tu granja.',
       sprites: [

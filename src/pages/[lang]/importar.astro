@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
 import { t, SEASONS } from '../../i18n/ui.js';
 import { artWanted, seasonName, langPaths, catName } from '../../lib/site.js';
 import { FARM } from '../../data/guides.js';
@@ -28,7 +29,7 @@ const msgs = { working: ui.importWorking, done: ui.importDone, wrong: ui.importW
   <div class="card" id="shots">
     {FARM.shots.map((k) => (
       <div class="shot-row" data-k={k}>
-        <span class="thumb"><span class="art" data-art={`shot:${k}`}></span></span>
+        <span class="thumb"><Art k={`shot:${k}`} size="wide" /></span>
         <span class="name">{shotName(k)}</span>
         <label class="btn">{ui.shotPick}<input type="file" accept="image/*" hidden /></label>
         <button class="btn btn-ghost del" type="button">{ui.shotDel}</button>
@@ -99,7 +100,7 @@ const msgs = { working: ui.importWorking, done: ui.importDone, wrong: ui.importW
         any ||= has;
         row.querySelector('.del').hidden = !has;
         const art = row.querySelector('[data-art]');
-        if (!has) { art.replaceChildren(); art.removeAttribute('data-painted'); }
+        if (!has) { art.innerHTML = art.dataset.ill; art.removeAttribute('data-painted'); }
       }
       if (any) localStorage.setItem('shots', '1'); else localStorage.removeItem('shots');
       paintArt();
@@ -107,6 +108,7 @@ const msgs = { working: ui.importWorking, done: ui.importDone, wrong: ui.importW
     for (const row of document.querySelectorAll('.shot-row')) {
       const key = `shot:${row.dataset.k}`;
       const art = row.querySelector('[data-art]');
+      art.dataset.ill = art.innerHTML;
       row.querySelector('input').addEventListener('change', async (ev) => {
         const f = ev.target.files[0];
         if (!f) return;

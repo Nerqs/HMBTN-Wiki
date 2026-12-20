@@ -283,10 +283,11 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .heart-scale { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: .9rem; } .h-green { color: #3f9a3a; }
 
 /* capturas do jogo importadas pela pessoa (ficam só no aparelho) */
-.shot { display: none; margin: 10px 0 0; }
-.shot.shot-on { display: block; }
-.shot .art { display: block; width: 100%; }
-.art-shot { display: block; width: 100%; height: auto; border-radius: 10px; border: 3px solid var(--wood); background: #000; }
+.shot { margin: 10px 0 0; }
+.shot .art { display: block; width: 100%; height: auto; }
+.art-shot { display: block; width: 100%; height: 100%; object-fit: contain; }
+.shot .art-shot { height: auto; border-radius: 10px; border: 3px solid var(--wood); background: #fbf5e6; }
+.shot .art-shot:not(.ill) { background: #000; }
 .maker { display: flex; gap: 12px; align-items: flex-start; }
 .maker .shot { margin: 0; flex: none; width: 96px; }
 .maker .art-shot { border-width: 2px; }
@@ -297,3 +298,4 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .shot-row .thumb { width: 64px; height: 40px; flex: none; }
 .shot-row .thumb .art-shot { width: 64px; height: 40px; object-fit: cover; border-width: 1px; border-radius: 4px; }
 .shot-row .btn { padding: 4px 10px; }
+.shot-row .del[hidden] { display: none; }
