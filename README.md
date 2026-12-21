@@ -84,7 +84,7 @@ Then open http://localhost:4321.
 | `src/lib/search-client.js` | The search (MiniSearch). |
 | `public/icones/`, `public/ilustracoes/` | The wiki's own icons and illustrations. |
 | `ferramentas/` | Python tools used to study the disc. |
-| `scripts/` | Build helpers (offline mode, icons, catalogue). |
+| `scripts/` | Build helpers (offline mode, catalogue). |
 
 ## Legal
 

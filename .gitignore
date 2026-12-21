@@ -5,3 +5,5 @@ assets-do-jogo/
 folha-*.png
 android/
 prints-readme/
+chave-do-app/
+*.jks

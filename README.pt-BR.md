@@ -86,7 +86,7 @@ Depois abra http://localhost:4321.
 | `src/lib/search-client.js` | A busca (MiniSearch). |
 | `public/icones/`, `public/ilustracoes/` | Os ícones e ilustrações da própria wiki. |
 | `ferramentas/` | Ferramentas em Python usadas para estudar o disco. |
-| `scripts/` | Ajudantes do build (modo offline, ícones, catálogo). |
+| `scripts/` | Ajudantes do build (modo offline, catálogo). |
 
 ## Legal
 

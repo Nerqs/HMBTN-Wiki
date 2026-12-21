@@ -36,7 +36,7 @@ import Ico from '../components/Ico.astro';
     <meta name="description" content={ui.tagline} />
     <meta name="theme-color" content="#3f7d3a" />
     <link rel="manifest" href={url('manifest.webmanifest')} />
-    <link rel="icon" href={url('icons/icon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('icons/icon-192.png')} type="image/png" />
     <link rel="apple-touch-icon" href={url('icons/icon-192.png')} />
     {LANGS.filter((l) => l !== lang).map((l) => <link rel="alternate" hreflang={LANG_HTML[l]} href={L(l, path)} />)}
   </head>
