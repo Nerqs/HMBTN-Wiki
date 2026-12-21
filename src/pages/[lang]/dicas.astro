@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { MYTHS, TIPS, TIPS_TEXT } from '../../data/tips.js';
+import { langPaths } from '../../lib/site.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const x = TIPS_TEXT[lang];
+const groups = [['mitos', x.myths, MYTHS], ['dicas', x.tips, TIPS]];
+---
+<Base lang={lang} title={x.title} path="dicas">
+  <h1>📜 {x.title}</h1>
+  <p class="muted">{x.intro}</p>
+  {groups.map(([id, title, list]) => (
+    <section id={id}>
+      <h2>{title}</h2>
+      {list.map((m) => (
+        <div class="card tip-card" id={m.id}>
+          <h3>{m[lang][0]} <span class={`verdict v-${m.verdict}`}>{x.v[m.verdict]}</span></h3>
+          <p>{m[lang][1]}</p>
+          <p class="muted tip-src">{m.checked && <>✔ {x.checked} · </>}<a href={m.src} target="_blank" rel="noopener">{x.source}</a></p>
+        </div>
+      ))}
+    </section>
+  ))}
+</Base>

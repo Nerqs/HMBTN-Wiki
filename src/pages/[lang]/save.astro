@@ -1,0 +1,187 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SAVE } from '../../i18n/save.js';
+import { SEASONS, t } from '../../i18n/ui.js';
+import { people, seasonName, langPaths, L } from '../../lib/site.js';
+import { FARM } from '../../data/guides.js';
+import { GAME_ID } from '../../lib/save.js';
+import { DIARY } from '../../i18n/diary.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const s = SAVE[lang];
+const ui = t(lang);
+// funções de texto não passam para o navegador: só o que é dado
+const strings = { ...s, hearts: undefined, changed: undefined };
+const data = {
+  strings,
+  heartsWord: lang === 'en' ? ['heart', 'hearts'] : lang === 'es' ? ['corazón', 'corazones'] : ['coração', 'corações'],
+  changedWord: lang === 'en' ? ['change not downloaded yet', 'changes not downloaded yet'] : lang === 'es' ? ['cambio sin descargar', 'cambios sin descargar'] : ['mudança ainda não baixada', 'mudanças ainda não baixadas'],
+  seasons: SEASONS.map((x) => seasonName(x, lang)),
+  weekdays: DIARY[lang].weekdays,
+  yearWord: DIARY[lang].year,
+  people: people.map((p) => ({ id: p.id, name: p.name, game: GAME_ID[p.id], girl: p.group === 'bachelorette', href: L(lang, `pessoas/${p.id}`) })).filter((p) => p.game),
+  sprites: FARM.sprites.map((x) => ({ id: x.id, name: x.name, color: x.color })),
+  diary: L(lang, ''),
+};
+---
+<Base lang={lang} title={s.title} path="save">
+  <h1>💾 {s.title}</h1>
+  <p>{s.intro}</p>
+  <div class="card">
+    <label class="btn">{s.pick}<input id="card" type="file" hidden /></label>
+    <p id="sv-status" class="muted" aria-live="polite"></p>
+    <label id="sv-which-l" hidden>{s.which} <select id="sv-which"></select></label>
+  </div>
+  <div id="sv" hidden>
+    <section class="card">
+      <h2>📋 {s.summary}</h2>
+      <dl class="facts" id="sv-sum"></dl>
+    </section>
+    <section class="card">
+      <h2>💗 {s.girls}</h2>
+      <div class="list" id="sv-girls"></div>
+    </section>
+    <section class="card">
+      <h2>🤝 {s.people}</h2>
+      <div class="list" id="sv-people"></div>
+    </section>
+    <section class="card">
+      <h2>🐄 {s.animals}</h2>
+      <div class="list" id="sv-animals"></div>
+    </section>
+    <section class="card">
+      <h2>🧚 {s.sprites}</h2>
+      <div class="list" id="sv-sprites"></div>
+    </section>
+    <section class="card sv-actions">
+      <p class="tip">⚠️ {s.editWarn}</p>
+      <p id="sv-changed" class="muted"></p>
+      <div class="row">
+        <button class="btn" id="sv-download" type="button">⬇️ {s.download}</button>
+        <button class="btn btn-ghost" id="sv-diary" type="button">📔 {s.toDiary}</button>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="save-data" set:html={JSON.stringify(data)}></script>
+  <script>
+    import { openCard, listSaves, Save, ADDR, KIND, loveColour, MONEY_MOST } from '../../lib/save.js';
+    const D = JSON.parse(document.getElementById('save-data').textContent);
+    const S = D.strings;
+    const $ = (id) => document.getElementById(id);
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    let card = null, save = null, fileName = 'card1.mcd', changes = new Set();
+
+    $('card').addEventListener('change', async (ev) => {
+      const f = ev.target.files[0];
+      if (!f) return;
+      fileName = f.name;
+      try {
+        card = openCard(await f.arrayBuffer());
+      } catch { $('sv-status').textContent = S.bad; $('sv').hidden = true; return; }
+      const list = listSaves(card);
+      if (!list.length) { $('sv-status').textContent = S.none; $('sv').hidden = true; return; }
+      $('sv-status').textContent = '';
+      const sel = $('sv-which');
+      sel.replaceChildren(...list.map((x, i) => new Option(x.file.replace('BASLUS-01115-', ''), String(i))));
+      $('sv-which-l').hidden = list.length < 2;
+      sel.onchange = () => show(list[Number(sel.value)]);
+      show(list[0]);
+      ev.target.value = '';
+    });
+
+    function changed(key) { if (key) changes.add(key); const n = changes.size; $('sv-changed').textContent = n ? `${n} ${D.changedWord[n === 1 ? 0 : 1]}.` : ''; }
+
+    // um número editável
+    function num(value, max, onSet, key) {
+      const i = el('input', 'sv-num'); i.type = 'number'; i.min = '0'; i.max = String(max); i.value = String(value); i.inputMode = 'numeric';
+      i.addEventListener('change', () => { const v = Math.max(0, Math.min(max, Math.round(Number(i.value) || 0))); i.value = String(v); onSet(v); changed(key); });
+      return i;
+    }
+    function fact(dl, label, value) { dl.append(el('dt', null, label)); const dd = el('dd'); if (value instanceof Node) dd.append(value); else dd.textContent = value; dl.append(dd); }
+    const heartsOf = (v, step) => Math.min(10, Math.floor(v / step));
+
+    function show(which) {
+      save = new Save(card, which); changes = new Set(); changed();
+      const r = save.read();
+      const dl = $('sv-sum'); dl.replaceChildren();
+      fact(dl, S.player, r.player); fact(dl, S.farm, r.farm);
+      fact(dl, S.date, `${D.weekdays[r.weekday] ?? ''}, ${r.day} · ${D.seasons[r.season] ?? '?'} · ${D.yearWord} ${r.year}`);
+      fact(dl, S.money, num(r.money, MONEY_MOST, (v) => save.setU32(ADDR.money, v), 'money'));
+      const mats = el('div', 'sv-mats');
+      [['lumber', 0], ['fodder', 2], ['fishFood', 6], ['chickenFeed', 8]].forEach(([k, off]) => {
+        const lab = el('label', null, S[k] + ' ');
+        lab.append(num(r[k], 999, (v) => save.setU16(ADDR.materials + off, v), k));
+        mats.append(lab);
+      });
+      fact(dl, S.materials, mats);
+      const b = [S.house[Math.min(2, r.house)]];
+      if (r.coop) b.push(S.coop); if (r.barn) b.push(S.barn); if (r.greenhouse) b.push(S.greenhouse);
+      for (const [id, on] of Object.entries(r.makers)) if (on) b.push(S.makers[id]);
+      fact(dl, S.builds, b.join(' · '));
+
+      // garotas: amor e a cor do coração
+      const g = $('sv-girls'); g.replaceChildren();
+      for (const p of D.people.filter((x) => x.girl)) {
+        const row = el('div', 'sv-row');
+        const col = el('span', 'heart h-' + ['black', 'purple', 'blue', 'green', 'yellow', 'orange', 'red'][loveColour(save.love(p.game))], '♥');
+        const name = el('a', null, p.name); name.href = p.href;
+        const tag = el('small', 'muted', S.heartColors[loveColour(save.love(p.game))]);
+        const input = num(save.love(p.game), 65535, (v) => { save.setLove(p.game, v); const c = loveColour(v); col.className = 'heart h-' + ['black', 'purple', 'blue', 'green', 'yellow', 'orange', 'red'][c]; tag.textContent = S.heartColors[c]; }, 'love:' + p.id);
+        row.append(col, name, tag, input);
+        g.append(row);
+      }
+      // amizade de todos (0-255)
+      const pp = $('sv-people'); pp.replaceChildren();
+      for (const p of D.people) {
+        const row = el('div', 'sv-row');
+        const name = el('a', null, p.name); name.href = p.href;
+        const bar = el('span', 'sv-bar'); const fill = el('i'); bar.append(fill);
+        const setBar = (v) => { fill.style.width = `${(v / 255) * 100}%`; };
+        setBar(save.friendship(p.game));
+        row.append(name, bar, num(save.friendship(p.game), 255, (v) => { save.setFriendship(p.game, v); setBar(v); }, 'friend:' + p.id));
+        pp.append(row);
+      }
+      // animais: carinho 0-255, um coração a cada 25
+      const an = $('sv-animals'); an.replaceChildren();
+      for (const a of r.animals) {
+        const row = el('div', 'sv-row');
+        const kind = S.kinds[KIND[a.kind]] || '?';
+        const h = el('small', 'muted');
+        const setH = (v) => { const n = heartsOf(v, 25); h.textContent = `${n} ${D.heartsWord[n === 1 ? 0 : 1]}`; };
+        setH(a.love);
+        row.append(el('strong', null, a.name || kind), el('small', 'muted', kind), h, num(a.love, 255, (v) => { save.setU16(a.rec + 22, v); setH(v); }, 'animal:' + a.rec));
+        an.append(row);
+      }
+      // Harvest Sprites
+      const sp = $('sv-sprites'); sp.replaceChildren();
+      // a ordem dos registros no jogo: Chef, Nappy, Timid, Hoggy, Staid, Bold, Aqua
+      const order = ['chef', 'nappy', 'timid', 'hoggy', 'staid', 'bold', 'aqua'];
+      order.forEach((id, i) => {
+        const x = D.sprites.find((y) => y.id === id);
+        const row = el('div', 'sv-row');
+        const n = el('strong', null, x?.name || id); if (x) n.style.color = x.color;
+        row.append(n, num(r.sprites[i], 255, (v) => save.setU16(ADDR.sprites + i * 0xf8 + 22, v), 'sprite:' + id));
+        sp.append(row);
+      });
+      $('sv').hidden = false;
+      $('sv-diary').onclick = () => {
+        let st = {}; try { st = JSON.parse(localStorage.getItem('diary')) || {}; } catch {}
+        st.now = (r.year - 1) * 120 + r.season * 30 + (r.day - 1);
+        localStorage.setItem('diary', JSON.stringify(st));
+        $('sv-changed').textContent = S.toDiaryDone;
+      };
+    }
+
+    $('sv-download').addEventListener('click', async () => {
+      if (!save) return;
+      const bytes = save.file();
+      const name = fileName.replace(/(\.[^.]+)?$/, (ext) => `-editado${ext || '.mcd'}`);
+      const blob = new Blob([bytes], { type: 'application/octet-stream' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      changes = new Set(); $('sv-changed').textContent = '';
+    });
+  </script>
+</Base>

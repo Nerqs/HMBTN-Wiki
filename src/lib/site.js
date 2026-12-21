@@ -9,6 +9,8 @@ import catalog from '../data/catalog.json';
 import recipes from '../data/recipes.json';
 import { t, SEASON_NAME, LANGS } from '../i18n/ui.js';
 import { TOOLS, MINES, FARM } from '../data/guides.js';
+import { MYTHS, TIPS, TIPS_TEXT } from '../data/tips.js';
+import { SAVE } from '../i18n/save.js';
 
 export { people, festivals, crops, berries, fish, places, items, catalog, recipes };
 
@@ -164,5 +166,10 @@ export function searchDocs(lang) {
   for (const b of FARM.builds) add({ type: 'page', title: ft.builds[b.id][0], sub: `Gotz · ${b.cost}G + ${b.wood} ${ft.wood}`, text: ft.builds[b.id][1], href: L(lang, 'fazenda') + '#ampliacoes' });
   add({ type: 'page', title: ft.animalsTitle, sub: ft.animals[0], text: ft.animals.join(' '), href: L(lang, 'fazenda') + '#animais' });
   for (const x of FARM.sprites) add({ type: 'person', title: `${x.name} (Harvest Sprite)`, sub: `${ui.birthday}: ${dateLabel(x.s, x.d, lang)}`, text: ft.sprites.join(' '), href: L(lang, 'fazenda') + '#sprites', art: `face:${x.id}` });
+  const tx = TIPS_TEXT[lang];
+  for (const m of [...MYTHS, ...TIPS]) {
+    add({ type: 'page', title: m[lang][0], sub: `${tx.title} · ${tx.v[m.verdict]}`, text: m[lang][1], href: L(lang, 'dicas') + `#${m.id}` });
+  }
+  add({ type: 'page', title: SAVE[lang].title, sub: SAVE[lang].nav, text: SAVE[lang].intro, href: L(lang, 'save') });
   return docs;
 }

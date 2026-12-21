@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import { t, LANGS, LANG_LABEL, LANG_HTML } from '../i18n/ui.js';
 import { L, url } from '../lib/site.js';
+import { SAVE } from '../i18n/save.js';
+import { TIPS_TEXT } from '../data/tips.js';
 
 const { lang, title, path = '' } = Astro.props;
 const ui = t(lang);
@@ -19,6 +21,8 @@ const nav = [
   { href: 'mina', label: ui.mines, icon: '⛏️' },
   { href: 'fazenda', label: ui.farm, icon: '🏡' },
   { href: 'importar', label: ui.importNav, icon: '💿' },
+  { href: 'save', label: SAVE[lang].nav, icon: '💾' },
+  { href: 'dicas', label: TIPS_TEXT[lang].nav, icon: '📜' },
 ];
 const current = path.split('/')[0];
 ---
