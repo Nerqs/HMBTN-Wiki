@@ -73,7 +73,8 @@ const tabs = [['farm', 'fazenda'], ['girls', 'coracao'], ['town', 'pessoas'], ['
       </section>
       <section class="card">
         <h2><Ico n="fazenda" /> {s.builds}</h2>
-        <ul id="sv-builds" class="sv-builds"></ul>
+        <div class="sv-grid" id="sv-builds"></div>
+        <p class="muted small" style="margin:6px 0 0">{s.buildHelp}</p>
       </section>
     </div>
     <div class="sv-pane" data-pane="girls" hidden><div id="sv-girls" class="sv-cards"></div></div>
@@ -197,10 +198,36 @@ const tabs = [['farm', 'fazenda'], ['girls', 'coracao'], ['town', 'pessoas'], ['
         row(S[k], stepper(r[k], 999, 10, (v) => save.setU16(ADDR.materials + off, v), k)));
       const bag = $('sv-bag'); bag.replaceChildren(...S.bagSizes.map((t, i) => new Option(t, String(i))));
       bag.value = String(Math.max(0, Math.min(2, r.bag))); bag.onchange = () => { save.setU16(ADDR.bag, Number(bag.value)); changed('bag'); };
-      const b = [S.house[Math.min(2, r.house)]];
-      if (r.coop) b.push(S.coop); if (r.barn) b.push(S.barn); if (r.greenhouse) b.push(S.greenhouse);
-      for (const [id, on] of Object.entries(r.makers)) if (on) b.push(S.makers[id]);
-      $('sv-builds').replaceChildren(...b.map((x) => el('li', null, x)));
+      const builds = $('sv-builds'); builds.replaceChildren();
+      const sel = {};
+      const pick = (key, label, opts, value) => {
+        const x = el('select', 'sv-select'); x.replaceChildren(...opts.map((t, i) => new Option(t, String(i))));
+        x.value = String(Math.max(0, Math.min(opts.length - 1, value)));
+        x.onchange = () => order(key);
+        const l = el('div', 'sv-field'); l.append(el('span', 'sv-label', label), x); builds.append(l);
+        sel[key] = x;
+      };
+      pick('house', S.houseWord, S.house, r.house);
+      pick('coop', S.coopWord, S.coopOpts, r.coop);
+      pick('barn', S.barnWord, S.barnOpts, r.barn);
+      pick('greenhouse', S.greenhouse, S.ghOpts, r.greenhouse ? 1 : 0);
+      // mesma ordem do Gotz: casa maior só com galinheiro e celeiro maiores; estufa só com tudo isso
+      function order(key) {
+        const v = Object.fromEntries(Object.entries(sel).map(([k, x]) => [k, Number(x.value)]));
+        // degraus: casa com cozinha -> galinheiro/celeiro maiores -> casa maior -> estufa
+        const up = (k, n) => (v[k] = Math.max(v[k], n)), down = (k, n) => (v[k] = Math.min(v[k], n));
+        if (key === 'greenhouse' && v.greenhouse) { up('house', 2); up('coop', 1); up('barn', 1); }
+        if (key === 'house') {
+          if (v.house === 2) { up('coop', 1); up('barn', 1); }
+          if (v.house === 0) { down('coop', 0); down('barn', 0); }
+        }
+        if ((key === 'coop' || key === 'barn') && v[key] > 0) up('house', 1);
+        if (!v.coop || !v.barn) down('house', 1);
+        if (v.house < 2) down('greenhouse', 0);
+        save.setHouse(v.house); save.setCoop(v.coop); save.setBarn(v.barn); save.setGreenhouse(v.greenhouse); save.clearBuildOrders();
+        for (const k in sel) sel[k].value = String(v[k]);
+        changed('builds');
+      }
 
       // garotas: amor (cor do coração) e amizade
       const g = $('sv-girls'); g.replaceChildren();

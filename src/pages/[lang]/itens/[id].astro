@@ -65,14 +65,14 @@ import Ico from '../../../components/Ico.astro';
   )}
 
   {uses.length > 0 && (
-    <>
+    <section class="card item-sec">
       <h2>🥘 {ui.usedInRecipes}</h2>
       <div class="chips">{uses.map((d) => <ItemChip id={d} lang={lang} />)}</div>
-    </>
+    </section>
   )}
 
   {Object.keys(c.tastes).length > 0 && (
-    <>
+    <section class="card item-sec">
       <h2><Ico n="presente" /> {ui.giftReactions}</h2>
       {['loved', 'liked', 'disliked', 'hated'].map((g) => (
         <div class={`g-${g}`} style="margin-bottom:10px">
@@ -80,7 +80,7 @@ import Ico from '../../../components/Ico.astro';
           <div class="chips">{who[g].length ? who[g].map((p) => <PersonChip id={p} lang={lang} />) : <span class="muted">{ui.nobody}</span>}</div>
         </div>
       ))}
-    </>
+    </section>
   )}
   <p class="foot">{ui.fromGame}</p>
   <script>

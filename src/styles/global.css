@@ -384,7 +384,11 @@ h1 .ico-img { width: 1.4em; height: 1.4em; }
 .ico-heart { width: 1.1em; height: 1.1em; }
 .hb .ico-heart { width: 22px; height: 22px; vertical-align: middle; }
 .sv-tabs { position: static; background: none; padding: 0 0 12px; margin: 0; }
-.sv-colors { justify-content: center; }
 .hb { display: inline-grid; place-items: center; padding: 0; }
 .hb .ico-heart { margin: 0; vertical-align: 0; display: block; }
 .sv-tabs { margin-top: 16px; }
+#sv-builds .sv-field { display: grid; grid-template-columns: 7em 1fr; align-items: center; gap: 8px; }
+#sv-builds .sv-select { width: 100%; }
+.item-sec { margin: 14px 0; }
+.item-sec h3 { margin-top: 4px; }
+.item-sec > h2:first-child { margin-top: 0; }

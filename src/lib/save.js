@@ -31,6 +31,10 @@ export const ADDR = {
 };
 
 // número de cada pessoa no jogo (registro), pelo id da wiki
+// bits da palavra ADDR.makers (o mesmo que o jogo faz ao entregar cada obra)
+export const MAKER = { mayo: 0x100000, cheese: 0x100, yarn: 0x200, greenhouse: 0x2000 };
+// marcas de evento: RAM 0x8006C870 fica no fluxo a partir daqui
+const FLAGS = 0x230b;
 export const GAME_ID = { jeff: 1, sasha: 2, karen: 3, saibara: 4, gray: 5, doug: 6, ann: 7, tim: 8, elli: 9, carter: 10, cliff: 11, basil: 12, anna: 13, mary: 14, barley: 15, may: 16, thomas: 17, lillia: 18, rick: 19, popuri: 20, duke: 21, manna: 22, ellen: 23, gotz: 24, kai: 25, zack: 26, harris: 28, kano: 29, louis: 31, greg: 32, stu: 34, won: 35 };
 export const MONEY_MOST = 9999999;
 
@@ -109,6 +113,19 @@ export class Save {
   love(id) { return this.u16p(PEOPLE + id * PERSON + 4); }
   setFriendship(id, v) { this.setU16p(PEOPLE + id * PERSON + 2, clamp(v, 0, 255)); }
   setLove(id, v) { this.setU16p(PEOPLE + id * PERSON + 4, clamp(v, 0, 65535)); }
+
+  // marcas de evento do jogo (1 bit cada); 58..62 = obra do Gotz pendente, 57 = estufa pronta
+  flag(n) { return (this.byte(FLAGS + (n >> 3)) >> (n & 7)) & 1; }
+  setFlag(n, on) { const p = FLAGS + (n >> 3), b = this.byte(p); this.setByte(p, on ? b | (1 << (n & 7)) : b & ~(1 << (n & 7))); }
+  // sem isso uma obra pendente poderia sobrescrever o nível escolhido na noite seguinte
+  clearBuildOrders() { for (let n = 58; n <= 62; n++) this.setFlag(n, 0); }
+  setMaker(bit, on) { const f = this.u32(ADDR.makers); this.setU32(ADDR.makers, on ? f | bit : f & ~bit); }
+  setHouse(v) { this.setU16(ADDR.house, clamp(v, 0, 2)); }
+  // galinheiro: 0 normal, 1 maior, 2 maior + maionese
+  setCoop(v) { this.setU16(ADDR.coop, clamp(v, 0, 2)); this.setMaker(MAKER.mayo, v >= 2); }
+  // celeiro: 0 normal, 1 maior, 2 + queijo, 3 + queijo e lã
+  setBarn(v) { this.setU16(ADDR.barn, clamp(v, 0, 3)); this.setMaker(MAKER.cheese, v >= 2); this.setMaker(MAKER.yarn, v >= 3); }
+  setGreenhouse(on) { this.setU16(ADDR.greenhouse, on ? 1 : 0); this.setMaker(MAKER.greenhouse, !!on); this.setFlag(57, !!on); }
 
   read() {
     const d = [0, 1, 2, 3].map((i) => this.u16(ADDR.date + i * 2));
