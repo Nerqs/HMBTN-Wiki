@@ -16,7 +16,7 @@ const gifts = tastesFor(p.id);
 const giftGroups = ['loved', 'liked', 'disliked', 'hated'].filter((g) => gifts[g].length);
 ---
 <Base lang={lang} title={p.name} path={`pessoas/${p.id}`}>
-  <p><a href={L(lang, 'pessoas')}>← {ui.people}</a></p>
+  <a class="back-btn" href={L(lang, 'pessoas')}>← {ui.people}</a>
   <div class="person-head">
     <Art k={`face:${p.id}`} fallback="🧑‍🌾" size="xl" />
     <div><h1>{p.name}</h1><p class="muted" style="margin:0">{loc(p.role, lang)}</p></div>

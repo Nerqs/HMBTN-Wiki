@@ -23,7 +23,7 @@ const other = lang === 'pt' ? c.en : c.pt;
 const ingLabel = (x) => (typeof x === 'string' ? ui.seasonings[x] || x : null);
 ---
 <Base lang={lang} title={catName(c.id, lang)} path={`itens/${c.id}`}>
-  <p><a href={L(lang, 'itens')}>← {ui.items}</a></p>
+  <a class="back-btn" href={L(lang, 'itens')}>← {ui.items}</a>
   <div class="person-head">
     <span class="item-big"><Art k={catArt(c.id)} fallback="🎁" size="l" /></span>
     <div>

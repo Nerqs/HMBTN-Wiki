@@ -31,7 +31,15 @@ export function initDiary() {
   const save = () => localStorage.setItem(KEY, JSON.stringify(st));
 
   const festOn = (s, d) => D.fest.filter((f) => f.s === s && f.d === d);
-  const bdayOn = (s, d) => D.bday.filter((b) => b.s === s && b.d === d);
+  // aniversários: quem cai no dia do seu passa para o dia seguinte (como no jogo); o seu entra na lista
+  let BD = D.bday;
+  function bdays() {
+    const me = st.me;
+    BD = D.bday.map((b) => (me && b.s === me.s && b.d === me.d ? { ...b, s: me.d === 30 ? (me.s + 1) % 4 : me.s, d: me.d === 30 ? 1 : me.d + 1, moved: true } : b));
+    if (me) BD.push({ id: 'me', name: T.you, s: me.s, d: me.d, me: true });
+  }
+  bdays();
+  const bdayOn = (s, d) => BD.filter((b) => b.s === s && b.d === d);
   const isHoliday = (n) => { const p = parts(n); return festOn(p.s, p.d).length > 0; };
   const label = (n) => { const p = parts(n); return D.lang === 'en' ? `${D.seasons[p.s]} ${p.d}` : `${p.d} ${D.lang === 'es' ? 'de' : 'de'} ${D.seasons[p.s].toLowerCase()}`; };
   const when = (n) => { const k = n - st.now; return k >= 0 && k <= 7 ? `${T.inDays(k)} (${T.weekdays[parts(n).wd].toLowerCase()})` : label(n); };
@@ -42,7 +50,7 @@ export function initDiary() {
     const out = [];
     for (let n = from; n < from + YEAR && out.length < count; n++) {
       const p = parts(n);
-      if (D.bday.some((b) => b.id === g.id && b.s === p.s && b.d === p.d)) out.push({ n, icon: '🎂', text: `${T.legend.birthday}: ${g.name}`, tip: T.bdayToday });
+      if (BD.some((b) => b.id === g.id && b.s === p.s && b.d === p.d)) out.push({ n, icon: '🎂', text: `${T.legend.birthday}: ${g.name}`, tip: T.bdayToday });
       for (const f of festOn(p.s, p.d)) if (f.romance) out.push({ n, icon: '🎉', text: f.name, tip: f.desc, href: f.href });
       for (const f of festOn(parts(n + 1).s, parts(n + 1).d)) if (f.romance && f.eve) out.push({ n, icon: '💌', text: `${T.tomorrow}: ${f.name}`, tip: f.desc, href: f.href });
     }
@@ -77,7 +85,7 @@ export function initDiary() {
       a.append(ic, tx); box.append(a);
     };
     for (const f of festOn(p.s, p.d)) add('🎉', null, f.name, `${f.place} · ${f.desc}`, f.href);
-    for (const b of bdayOn(p.s, p.d)) add('🎂', `face:${b.id}`, `${T.legend.birthday}: ${b.name}`, null, b.href);
+    for (const b of bdayOn(p.s, p.d)) b.me ? add('🎂', null, T.myBdayToday) : add('🎂', `face:${b.id}`, `${T.legend.birthday}: ${b.name}`, null, b.href);
     for (const f of festOn(q.s, q.d)) add('🎉', null, `${T.tomorrow}: ${f.name}`, f.eve ? f.desc : f.place, f.href, 'ev-soon');
     for (const b of bdayOn(q.s, q.d)) add('🎂', `face:${b.id}`, `${T.tomorrow}: ${T.legend.birthday} ${b.name}`, null, b.href, 'ev-soon');
     if (!box.children.length) box.append(el('p', 'muted', T.nothing));
@@ -244,7 +252,7 @@ export function initDiary() {
     top.append(face, nm); box.append(top);
 
     const p = parts(view), q = parts(view + 1);
-    const bday = D.bday.find((b) => b.id === g.id);
+    const bday = BD.find((b) => b.id === g.id);
     if (bday.s === p.s && bday.d === p.d) box.append(el('p', 'tip tip-hot', '🎂 ' + T.bdayToday));
     else if (bday.s === q.s && bday.d === q.d) box.append(el('p', 'tip tip-hot', '🎂 ' + T.bdayTomorrow));
     for (const s of specialDays(g, view, 3).filter((s) => s.n === view && s.icon !== '🎂')) box.append(el('p', 'tip tip-hot', `${s.icon} ${s.text}: ${s.tip}`));
@@ -349,5 +357,18 @@ export function initDiary() {
   $('dy-today').addEventListener('click', () => { view = st.now; draw(); });
   const setDate = () => { st.now = view = make(Number($('dy-set-y').value), Number($('dy-set-s').value), Number($('dy-set-d').value)); save(); draw(); };
   ['dy-set-s', 'dy-set-d', 'dy-set-y'].forEach((id) => $(id).addEventListener('change', setDate));
+  // seu aniversário
+  function meNote() {
+    const moved = BD.filter((b) => b.moved);
+    $('dy-me-note').textContent = moved.length ? T.bdayMoved(moved.map((b) => b.name).join(', '), moved[0].d) : '';
+  }
+  if (st.me) { $('dy-me-s').value = String(st.me.s); $('dy-me-d').value = String(st.me.d); }
+  const setMe = () => {
+    const sv = $('dy-me-s').value;
+    st.me = sv === '' ? null : { s: Number(sv), d: Number($('dy-me-d').value) };
+    bdays(); meNote(); save(); draw();
+  };
+  ['dy-me-s', 'dy-me-d'].forEach((id) => $(id).addEventListener('change', setMe));
+  meNote();
   draw();
 }

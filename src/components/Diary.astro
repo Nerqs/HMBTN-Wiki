@@ -50,6 +50,12 @@ const data = {
         <select id="dy-set-d" aria-label="day">{Array.from({ length: 30 }, (_, i) => <option value={i + 1}>{i + 1}</option>)}</select>
         <select id="dy-set-y" aria-label={d.year}>{Array.from({ length: 30 }, (_, i) => <option value={i + 1}>{d.year} {i + 1}</option>)}</select>
       </div>
+      <p class="small" style="margin:10px 0 4px"><strong>🎂 {d.myBday}</strong></p>
+      <div class="today">
+        <select id="dy-me-s" aria-label="season"><option value="">—</option>{SEASONS.map((s, i) => <option value={i}>{seasonName(s, lang)}</option>)}</select>
+        <select id="dy-me-d" aria-label="day">{Array.from({ length: 30 }, (_, i) => <option value={i + 1}>{i + 1}</option>)}</select>
+      </div>
+      <p class="small muted" id="dy-me-note" style="margin:6px 0 0"></p>
     </details>
   </div>
 

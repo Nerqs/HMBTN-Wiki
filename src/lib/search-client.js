@@ -1,5 +1,7 @@
 import MiniSearch from 'minisearch';
 import { paintArt } from './art-client.js';
+import { App } from '@capacitor/app';
+import { Capacitor } from '@capacitor/core';
 
 const root = document.documentElement;
 const lang = root.dataset.lang;
@@ -78,6 +80,11 @@ input.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') { const first = box.querySelector('a'); if (first) location.href = first.href; }
 });
 document.addEventListener('click', (e) => { if (!e.target.closest('.search')) box.hidden = true; });
+// tocar num resultado fecha a busca (resultados na própria página, como as Power Berries, só mudam o #)
+function closeSearch() { input.value = ''; render([], ''); input.blur(); }
+box.addEventListener('click', (e) => { if (e.target.closest('a')) closeSearch(); });
+window.addEventListener('hashchange', closeSearch);
+window.addEventListener('pageshow', (e) => { if (e.persisted) closeSearch(); });
 
 // Atalho "/" para focar a busca no PC.
 document.addEventListener('keydown', (e) => {
@@ -88,4 +95,19 @@ document.addEventListener('keydown', (e) => {
 // (no app Android não: lá os arquivos já estão no aparelho)
 if (import.meta.env.PUBLIC_APP !== '1' && ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker?.register(`${base}sw.js`, { scope: base }).catch(() => {});
+}
+
+// Botão "voltar" das páginas: volta pelo histórico quando se veio de dentro da wiki.
+for (const a of document.querySelectorAll('.back-btn')) {
+  a.addEventListener('click', (e) => {
+    if (history.length > 1 && document.referrer.startsWith(location.origin)) { e.preventDefault(); history.back(); }
+  });
+}
+
+// App Android: o voltar do celular volta uma página (e fecha a busca primeiro); na primeira página, sai.
+if (Capacitor.isNativePlatform()) {
+  App.addListener('backButton', ({ canGoBack }) => {
+    if (!box.hidden || input.value) return closeSearch();
+    if (canGoBack) history.back(); else App.exitApp();
+  });
 }
