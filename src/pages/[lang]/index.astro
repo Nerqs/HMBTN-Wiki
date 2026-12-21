@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Diary from '../../components/Diary.astro';
 import { t } from '../../i18n/ui.js';
 import { L, langPaths } from '../../lib/site.js';
+import { SAVE } from '../../i18n/save.js';
+import { TIPS_TEXT } from '../../data/tips.js';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params;
 const ui = t(lang);
@@ -18,6 +20,8 @@ const tiles = [
   { href: 'mina', icon: 'mina', label: ui.mines },
   { href: 'fazenda', icon: 'fazenda', label: ui.farm },
   { href: 'importar', icon: 'importar', label: ui.importNav },
+  { href: 'save', icon: 'save', label: SAVE[lang].nav },
+  { href: 'dicas', icon: 'dicas', label: TIPS_TEXT[lang].nav },
 ];
 import Ico from '../../components/Ico.astro';
 ---
