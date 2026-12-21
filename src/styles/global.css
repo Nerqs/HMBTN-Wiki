@@ -383,3 +383,7 @@ h1 .ico-img { width: 1.4em; height: 1.4em; }
 .art .ico-inline { width: 70%; height: 70%; vertical-align: middle; }
 .ico-heart { width: 1.1em; height: 1.1em; }
 .hb .ico-heart { width: 22px; height: 22px; vertical-align: middle; }
+.sv-tabs { position: static; background: none; padding: 0 0 12px; margin: 0; }
+.sv-colors { justify-content: center; }
+.hb { display: inline-grid; place-items: center; padding: 0; }
+.hb .ico-heart { margin: 0; vertical-align: 0; display: block; }
