@@ -98,6 +98,7 @@ art belong to their owners. You need your own copy of the game to see its pictur
   with the texts written anew. Prices and gift tastes are read from the game itself.
 - [HMBTN-ReFarmed-3DS](https://github.com/Nerqs/HMBTN-ReFarmed-3ds), the 3DS port this wiki grew next to:
   the disc reader and the save format come from studying it.
+- Portuguese item names from the [Portuguese translation](https://github.com/GabriPires/traducao-hm-btn-ptbr) by GabriPires.
 - Icons and illustrations made for this project.
 - Built with [Astro](https://astro.build), [MiniSearch](https://lucaong.github.io/minisearch/) and
   [Capacitor](https://capacitorjs.com).

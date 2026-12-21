@@ -100,6 +100,7 @@ pertencem aos seus donos. Você precisa da sua própria cópia do jogo para ver 
   com os textos reescritos. Preços e gostos de presentes são lidos do próprio jogo.
 - [HMBTN-ReFarmed-3DS](https://github.com/Nerqs/HMBTN-ReFarmed-3ds), o port de 3DS ao lado do qual esta
   wiki nasceu: o leitor do disco e o formato do save vêm do estudo dele.
+- Nomes dos itens em português da [tradução](https://github.com/GabriPires/traducao-hm-btn-ptbr) do GabriPires.
 - Ícones e ilustrações feitos para este projeto.
 - Feita com [Astro](https://astro.build), [MiniSearch](https://lucaong.github.io/minisearch/) e
   [Capacitor](https://capacitorjs.com).
