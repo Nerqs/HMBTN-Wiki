@@ -29,6 +29,7 @@ const data = {
   ores: [124, 123, 122, 96].map((i) => catName(i, lang)),
   crops: crops.map((c) => ({ id: c.id, name: itemName(c.id, lang), days: c.days, regrow: c.regrow, price: c.price, seed: c.seed, seasons: c.season.map((s) => SEASONS.indexOf(s)), art: c.game ? `item:${c.game}` : null })),
 };
+import Ico from './Ico.astro';
 ---
 <section class="diary" id="diary">
   <div class="card day-head">
@@ -40,7 +41,7 @@ const data = {
     </div>
     <div class="day-btns">
       <button type="button" class="btn btn-ghost" id="dy-back" aria-label={d.back}>◀</button>
-      <button type="button" class="btn" id="dy-sleep" title={d.sleepHelp}>🌙 {d.sleep}</button>
+      <button type="button" class="btn" id="dy-sleep" title={d.sleepHelp}><Ico n="dormir" /> {d.sleep}</button>
     </div>
     <p class="muted planning" id="dy-planning" hidden>{d.planning} <button type="button" class="link" id="dy-today">{d.goToday}</button></p>
     <details class="set-date">
@@ -50,7 +51,7 @@ const data = {
         <select id="dy-set-d" aria-label="day">{Array.from({ length: 30 }, (_, i) => <option value={i + 1}>{i + 1}</option>)}</select>
         <select id="dy-set-y" aria-label={d.year}>{Array.from({ length: 30 }, (_, i) => <option value={i + 1}>{d.year} {i + 1}</option>)}</select>
       </div>
-      <p class="small" style="margin:10px 0 4px"><strong>🎂 {d.myBday}</strong></p>
+      <p class="small" style="margin:10px 0 4px"><strong><Ico n="aniversario" /> {d.myBday}</strong></p>
       <div class="today">
         <select id="dy-me-s" aria-label="season"><option value="">—</option>{SEASONS.map((s, i) => <option value={i}>{seasonName(s, lang)}</option>)}</select>
         <select id="dy-me-d" aria-label="day">{Array.from({ length: 30 }, (_, i) => <option value={i + 1}>{i + 1}</option>)}</select>
@@ -62,7 +63,7 @@ const data = {
   <div class="diary-cols">
     <div class="col">
       <section class="card">
-        <h2>📅 {d.calendar}</h2>
+        <h2><Ico n="calendario" /> {d.calendar}</h2>
         <div class="cal" id="dy-cal"></div>
         <p class="muted small legend">
           <span class="dot dot-f"></span> {d.legend.festival}
@@ -82,9 +83,9 @@ const data = {
         <h2>⏰ {d.reminders}</h2>
         <div id="dy-jobs" class="list"></div>
         <div class="job-add">
-          <button type="button" class="chip" data-open="tool">⚒️ {d.addTool}</button>
-          <button type="button" class="chip" data-open="crop">🌱 {d.addCrop}</button>
-          <button type="button" class="chip" data-open="custom">📝 {d.addCustom}</button>
+          <button type="button" class="chip" data-open="tool"><Ico n="ferramentas" /> {d.addTool}</button>
+          <button type="button" class="chip" data-open="crop"><Ico n="plantacoes" /> {d.addCrop}</button>
+          <button type="button" class="chip" data-open="custom"><Ico n="notas" /> {d.addCustom}</button>
         </div>
         <form class="job-form" id="f-tool" hidden>
           <label>{d.tool} <select name="tool"></select></label>
@@ -110,7 +111,7 @@ const data = {
 
     <div class="col">
       <section class="card">
-        <h2>📝 {d.plans}</h2>
+        <h2><Ico n="notas" /> {d.plans}</h2>
         <ul class="todo" id="dy-todo"></ul>
         <form class="todo-add" id="dy-todo-form">
           <input id="dy-todo-in" placeholder={d.planPlaceholder} maxlength="120" aria-label={d.plans} />
@@ -120,7 +121,7 @@ const data = {
         <textarea id="dy-notes" rows="4" placeholder={d.notesPlaceholder}></textarea>
       </section>
       <section class="card partner" id="dy-partner">
-        <h2>💗 {d.partner}</h2>
+        <h2><Ico n="coracao" /> {d.partner}</h2>
         <div id="dy-pick" class="pick" hidden>
           <p class="muted">{d.pickPartner}</p>
           <div class="pick-grid">

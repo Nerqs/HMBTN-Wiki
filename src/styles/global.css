@@ -340,3 +340,10 @@ button.link { background: none; border: 0; padding: 0; font: inherit; color: var
 .v-true { color: #2f7a2b; border-color: #8cc788; background: #eef8ec; }
 .v-false { color: #a8322f; border-color: #e3a19f; background: #fcefee; }
 .v-check { color: #8a6a12; border-color: #e3cf8a; background: #fdf7e3; }
+
+/* ícones em aquarela */
+.ico-img { display: inline-block; width: 1.35em; height: 1.35em; object-fit: contain; vertical-align: -.3em; filter: drop-shadow(0 1px 0 rgba(90, 60, 20, .18)); }
+.ico-s { width: 1.6em; height: 1.6em; vertical-align: middle; }
+.ico-nav { display: block; width: 30px; height: 30px; margin: 0 auto 1px; }
+.ico-tile { width: 56px; height: 56px; }
+h1 .ico-img { width: 1.4em; height: 1.4em; }

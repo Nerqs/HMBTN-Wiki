@@ -7,26 +7,27 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.params;
 const ui = t(lang);
 const tiles = [
-  { href: 'calendario', icon: '📅', label: ui.calendar },
-  { href: 'pessoas', icon: '🧑‍🌾', label: ui.people },
-  { href: 'itens', icon: '🎒', label: ui.items },
-  { href: 'receitas', icon: '🍳', label: ui.recipes },
-  { href: 'plantacoes', icon: '🌱', label: ui.crops },
-  { href: 'power-berries', icon: '🍓', label: ui.berries },
-  { href: 'pesca', icon: '🎣', label: ui.fishing },
-  { href: 'ferramentas', icon: '⚒️', label: ui.tools },
-  { href: 'mina', icon: '⛏️', label: ui.mines },
-  { href: 'fazenda', icon: '🏡', label: ui.farm },
-  { href: 'importar', icon: '💿', label: ui.importNav },
+  { href: 'calendario', icon: 'calendario', label: ui.calendar },
+  { href: 'pessoas', icon: 'pessoas', label: ui.people },
+  { href: 'itens', icon: 'itens', label: ui.items },
+  { href: 'receitas', icon: 'receitas', label: ui.recipes },
+  { href: 'plantacoes', icon: 'plantacoes', label: ui.crops },
+  { href: 'power-berries', icon: 'power-berries', label: ui.berries },
+  { href: 'pesca', icon: 'pesca', label: ui.fishing },
+  { href: 'ferramentas', icon: 'ferramentas', label: ui.tools },
+  { href: 'mina', icon: 'mina', label: ui.mines },
+  { href: 'fazenda', icon: 'fazenda', label: ui.farm },
+  { href: 'importar', icon: 'importar', label: ui.importNav },
 ];
+import Ico from '../../components/Ico.astro';
 ---
 <Base lang={lang}>
   <h1 class="sr">{ui.siteName}</h1>
-  <a class="card import-cta" href={L(lang, 'importar')}>💿 {ui.importCta}</a>
+  <a class="card import-cta" href={L(lang, 'importar')}><Ico n="importar" /> {ui.importCta}</a>
   <Diary lang={lang} />
   <h2>{ui.sections}</h2>
   <div class="grid">
-    {tiles.map((x) => <a class="card tile" href={L(lang, x.href)}><span class="ico">{x.icon}</span><strong>{x.label}</strong></a>)}
+    {tiles.map((x) => <a class="card tile" href={L(lang, x.href)}><Ico n={x.icon} size="tile" /><strong>{x.label}</strong></a>)}
   </div>
   <h2>📲 {ui.install}</h2>
   <p class="muted">{ui.installHelp}</p>

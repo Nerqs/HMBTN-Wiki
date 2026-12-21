@@ -7,9 +7,10 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.params;
 const ui = t(lang);
 const cats = Object.keys(ui.cats).filter((c) => catalog.some((x) => x.cat === c));
+import Ico from '../../../components/Ico.astro';
 ---
 <Base lang={lang} title={ui.items} path="itens">
-  <h1>🎒 {ui.items}</h1>
+  <h1><Ico n="itens" /> {ui.items}</h1>
   <div class="tabs" role="toolbar">
     <button aria-pressed="true" data-cat="all">{ui.allCats}</button>
     {cats.map((c) => <button data-cat={c} aria-pressed="false">{ui.cats[c]}</button>)}

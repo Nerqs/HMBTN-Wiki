@@ -11,9 +11,10 @@ const wanted = artWanted();
 const fx = FARM.text[lang];
 const shotName = (k) => (k.startsWith('maker') ? catName(+k.slice(5), lang) : fx.builds[k][0]);
 const msgs = { working: ui.importWorking, done: ui.importDone, wrong: ui.importWrong, error: ui.importError, removed: ui.importRemoved, has: ui.importHas };
+import Ico from '../../components/Ico.astro';
 ---
 <Base lang={lang} title={ui.importNav} path="importar">
-  <h1>💿 {ui.importTitle}</h1>
+  <h1><Ico n="importar" /> {ui.importTitle}</h1>
   <p>{ui.importIntro}</p>
   <div class="card">
     <label class="btn">

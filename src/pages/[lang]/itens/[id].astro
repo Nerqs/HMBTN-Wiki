@@ -21,6 +21,7 @@ const maker = FARM.makers.some((m) => m.id === c.id);
 const own = whereFor(c.id, lang, (i) => catName(i, lang));
 const other = lang === 'pt' ? c.en : c.pt;
 const ingLabel = (x) => (typeof x === 'string' ? ui.seasonings[x] || x : null);
+import Ico from '../../../components/Ico.astro';
 ---
 <Base lang={lang} title={catName(c.id, lang)} path={`itens/${c.id}`}>
   <a class="back-btn" href={L(lang, 'itens')}>← {ui.items}</a>
@@ -34,7 +35,7 @@ const ingLabel = (x) => (typeof x === 'string' ? ui.seasonings[x] || x : null);
 
   <div class="card">
     <dl class="facts">
-      <dt>💰 {ui.sellPrice}</dt><dd>{c.sell > 0 ? `${c.sell}G` : ui.cantSell}</dd>
+      <dt><Ico n="dinheiro" /> {ui.sellPrice}</dt><dd>{c.sell > 0 ? `${c.sell}G` : ui.cantSell}</dd>
       {c.buy > 0 && <><dt>🛒 {ui.buyPrice}</dt><dd>{c.buy}G</dd></>}
       {(own || ui.where[c.cat] || crop || maker) && <><dt>📍 {ui.whereGet}</dt><dd>
         {crop
@@ -43,14 +44,14 @@ const ingLabel = (x) => (typeof x === 'string' ? ui.seasonings[x] || x : null);
       </dd></>}
     </dl>
     <div id="game-desc" data-id={c.id} hidden>
-      <h3 style="margin-top:12px">📜 {ui.gameDesc}</h3>
+      <h3 style="margin-top:12px"><Ico n="dicas" /> {ui.gameDesc}</h3>
       <p class="desc" lang="en"></p>
     </div>
   </div>
 
   {recipe && (
     <>
-      <h2>🍳 {ui.howToCook}</h2>
+      <h2><Ico n="receitas" /> {ui.howToCook}</h2>
       <div class="card">
         <dl class="facts">
           <dt>{ui.ingredients}</dt>
@@ -72,7 +73,7 @@ const ingLabel = (x) => (typeof x === 'string' ? ui.seasonings[x] || x : null);
 
   {Object.keys(c.tastes).length > 0 && (
     <>
-      <h2>🎁 {ui.giftReactions}</h2>
+      <h2><Ico n="presente" /> {ui.giftReactions}</h2>
       {['loved', 'liked', 'disliked', 'hated'].map((g) => (
         <div class={`g-${g}`} style="margin-bottom:10px">
           <h3>{ui[g]}</h3>

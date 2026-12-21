@@ -23,9 +23,10 @@ const data = {
   sprites: FARM.sprites.map((x) => ({ id: x.id, name: x.name, color: x.color })),
   diary: L(lang, ''),
 };
+import Ico from '../../components/Ico.astro';
 ---
 <Base lang={lang} title={s.title} path="save">
-  <h1>💾 {s.title}</h1>
+  <h1><Ico n="save" /> {s.title}</h1>
   <p>{s.intro}</p>
   <div class="card">
     <label class="btn">{s.pick}<input id="card" type="file" hidden /></label>
@@ -38,7 +39,7 @@ const data = {
       <dl class="facts" id="sv-sum"></dl>
     </section>
     <section class="card">
-      <h2>💗 {s.girls}</h2>
+      <h2><Ico n="coracao" /> {s.girls}</h2>
       <div class="list" id="sv-girls"></div>
     </section>
     <section class="card">
@@ -46,11 +47,11 @@ const data = {
       <div class="list" id="sv-people"></div>
     </section>
     <section class="card">
-      <h2>🐄 {s.animals}</h2>
+      <h2><Ico n="animais" /> {s.animals}</h2>
       <div class="list" id="sv-animals"></div>
     </section>
     <section class="card">
-      <h2>🧚 {s.sprites}</h2>
+      <h2><Ico n="sprites" /> {s.sprites}</h2>
       <div class="list" id="sv-sprites"></div>
     </section>
     <section class="card sv-actions">
@@ -58,7 +59,7 @@ const data = {
       <p id="sv-changed" class="muted"></p>
       <div class="row">
         <button class="btn" id="sv-download" type="button">⬇️ {s.download}</button>
-        <button class="btn btn-ghost" id="sv-diary" type="button">📔 {s.toDiary}</button>
+        <button class="btn btn-ghost" id="sv-diary" type="button"><Ico n="diario" /> {s.toDiary}</button>
       </div>
     </section>
   </div>

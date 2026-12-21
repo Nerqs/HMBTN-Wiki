@@ -6,9 +6,10 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.params;
 const x = TIPS_TEXT[lang];
 const groups = [['mitos', x.myths, MYTHS], ['dicas', x.tips, TIPS]];
+import Ico from '../../components/Ico.astro';
 ---
 <Base lang={lang} title={x.title} path="dicas">
-  <h1>📜 {x.title}</h1>
+  <h1><Ico n="dicas" /> {x.title}</h1>
   <p class="muted">{x.intro}</p>
   {groups.map(([id, title, list]) => (
     <section id={id}>

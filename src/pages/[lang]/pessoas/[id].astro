@@ -14,6 +14,7 @@ const rival = p.rival && personById(p.rival);
 const heartColor = { black: '🖤', purple: '💜', blue: '💙', yellow: '💛', orange: '🧡', red: '❤️' };
 const gifts = tastesFor(p.id);
 const giftGroups = ['loved', 'liked', 'disliked', 'hated'].filter((g) => gifts[g].length);
+import Ico from '../../../components/Ico.astro';
 ---
 <Base lang={lang} title={p.name} path={`pessoas/${p.id}`}>
   <a class="back-btn" href={L(lang, 'pessoas')}>← {ui.people}</a>
@@ -23,7 +24,7 @@ const giftGroups = ['loved', 'liked', 'disliked', 'hated'].filter((g) => gifts[g
   </div>
   <div class="card">
     <dl class="facts">
-      <dt>🎂 {ui.birthday}</dt>
+      <dt><Ico n="aniversario" /> {ui.birthday}</dt>
       <dd>
         <span class={`season s-${p.birthday.season}`}>{dateLabel(p.birthday.season, p.birthday.day, lang)}</span>
         {p.birthday.verify && <span class="verify"> ⚠ {ui.toVerify}</span>}
@@ -34,7 +35,7 @@ const giftGroups = ['loved', 'liked', 'disliked', 'hated'].filter((g) => gifts[g
       {rival && <><dt>⚔️ {ui.rival}</dt><dd><a href={L(lang, `pessoas/${rival.id}`)}>{rival.name}</a>{p.rivalNote && <div class="muted small">{loc(p.rivalNote, lang).replace(/^[^,.]+[,.]\s*/, '')}</div>}</dd></>}
     </dl>
   </div>
-  {giftGroups.length > 0 && <h2>🎁 {ui.gifts}</h2>}
+  {giftGroups.length > 0 && <h2><Ico n="presente" /> {ui.gifts}</h2>}
   {giftGroups.map((g) => (
     <details class={`g-${g}`} open={g === 'loved' || g === 'hated'} style="margin-bottom:10px">
       <summary><h3 style="display:inline">{ui[g]} <span class="muted">({gifts[g].length})</span></h3></summary>
@@ -44,7 +45,7 @@ const giftGroups = ['loved', 'liked', 'disliked', 'hated'].filter((g) => gifts[g
   {giftGroups.length > 0 && <p class="foot" style="margin-top:4px">{ui.fromGame}</p>}
   {p.events?.length > 0 && (
     <>
-      <h2>💗 {ui.heartEvents}</h2>
+      <h2><Ico n="coracao" /> {ui.heartEvents}</h2>
       <div class="list">
         {p.events.map((e) => (
           <div class="card">
@@ -66,5 +67,5 @@ const giftGroups = ['loved', 'liked', 'disliked', 'hated'].filter((g) => gifts[g
       )}
     </>
   )}
-  {p.notes && <><h2>📝 {ui.note}</h2><p>{loc(p.notes, lang)}</p></>}
+  {p.notes && <><h2><Ico n="notas" /> {ui.note}</h2><p>{loc(p.notes, lang)}</p></>}
 </Base>

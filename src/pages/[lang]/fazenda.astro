@@ -8,9 +8,10 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.params;
 const x = FARM.text[lang];
 const loves = tastesFor('sprites').loved;
+import Ico from '../../components/Ico.astro';
 ---
 <Base lang={lang} title={x.title} path="fazenda">
-  <h1>🏡 {x.title}</h1>
+  <h1><Ico n="fazenda" /> {x.title}</h1>
   <h2 id="ampliacoes">🔨 {x.buildsTitle}</h2>
   <p class="muted">{x.buildsIntro}</p>
   <div class="list">
@@ -36,7 +37,7 @@ const loves = tastesFor('sprites').loved;
     ))}
   </div>
   <p class="small muted shot-hint"><a href={L(lang, 'importar')}>{x.illHint}</a></p>
-  <h2 id="animais">🐄 {x.animalsTitle}</h2>
+  <h2 id="animais"><Ico n="animais" /> {x.animalsTitle}</h2>
   <div class="card"><ul style="margin:0;padding-left:1.2em">{x.animals.map((a) => <li>{a}</li>)}</ul></div>
   {(['chicken', 'cow', 'sheep']).map((k) => (
     <>
@@ -54,14 +55,14 @@ const loves = tastesFor('sprites').loved;
       <a class="chip" href={L(lang, `itens/${id}`)}><Art k={catArt(id)} size="s" />{catName(id, lang)}{cat(id).buy ? ` · ${cat(id).buy}G` : ''}</a>
     ))}
   </div>
-  <h2 id="sprites">🧚 {x.spritesTitle}</h2>
+  <h2 id="sprites"><Ico n="sprites" /> {x.spritesTitle}</h2>
   <p class="muted">{x.spritesIntro}</p>
   <div class="grid">
     {FARM.sprites.map((s) => (
       <div class="card tile person">
         <Art k={`face:${s.id}`} size="l" fallback="🧚" />
         <strong style={`color:${s.color}`}>{s.name}</strong>
-        <small class="muted">🎂 {dateLabel(s.s, s.d, lang)}</small>
+        <small class="muted"><Ico n="aniversario" /> {dateLabel(s.s, s.d, lang)}</small>
       </div>
     ))}
   </div>

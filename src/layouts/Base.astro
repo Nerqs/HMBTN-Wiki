@@ -9,22 +9,23 @@ const { lang, title, path = '' } = Astro.props;
 const ui = t(lang);
 const pageTitle = title ? `${title} · ${ui.siteName}` : ui.siteName;
 const nav = [
-  { href: '', label: ui.home, icon: '📔' },
-  { href: 'calendario', label: ui.calendar, icon: '📅' },
-  { href: 'pessoas', label: ui.people, icon: '🧑‍🌾' },
-  { href: 'itens', label: ui.items, icon: '🎒' },
-  { href: 'receitas', label: ui.recipes, icon: '🍳' },
-  { href: 'plantacoes', label: ui.crops, icon: '🌱' },
-  { href: 'power-berries', label: ui.berries, icon: '🍓' },
-  { href: 'pesca', label: ui.fishing, icon: '🎣' },
-  { href: 'ferramentas', label: ui.tools, icon: '⚒️' },
-  { href: 'mina', label: ui.mines, icon: '⛏️' },
-  { href: 'fazenda', label: ui.farm, icon: '🏡' },
-  { href: 'importar', label: ui.importNav, icon: '💿' },
-  { href: 'save', label: SAVE[lang].nav, icon: '💾' },
-  { href: 'dicas', label: TIPS_TEXT[lang].nav, icon: '📜' },
+  { href: '', label: ui.home, icon: 'diario' },
+  { href: 'calendario', label: ui.calendar, icon: 'calendario' },
+  { href: 'pessoas', label: ui.people, icon: 'pessoas' },
+  { href: 'itens', label: ui.items, icon: 'itens' },
+  { href: 'receitas', label: ui.recipes, icon: 'receitas' },
+  { href: 'plantacoes', label: ui.crops, icon: 'plantacoes' },
+  { href: 'power-berries', label: ui.berries, icon: 'power-berries' },
+  { href: 'pesca', label: ui.fishing, icon: 'pesca' },
+  { href: 'ferramentas', label: ui.tools, icon: 'ferramentas' },
+  { href: 'mina', label: ui.mines, icon: 'mina' },
+  { href: 'fazenda', label: ui.farm, icon: 'fazenda' },
+  { href: 'importar', label: ui.importNav, icon: 'importar' },
+  { href: 'save', label: SAVE[lang].nav, icon: 'save' },
+  { href: 'dicas', label: TIPS_TEXT[lang].nav, icon: 'dicas' },
 ];
 const current = path.split('/')[0];
+import Ico from '../components/Ico.astro';
 ---
 <!doctype html>
 <html lang={LANG_HTML[lang]} data-lang={lang} data-base={url('')}>
@@ -57,7 +58,7 @@ const current = path.split('/')[0];
     <nav class="side" aria-label={ui.sections}>
       {nav.map((n) => (
         <a href={L(lang, n.href)} aria-current={current === n.href ? 'page' : undefined}>
-          <span aria-hidden="true">{n.icon}</span> {n.label}
+          <Ico n={n.icon} size="s" /> {n.label}
         </a>
       ))}
     </nav>
@@ -69,7 +70,7 @@ const current = path.split('/')[0];
     <nav class="bottom" aria-label={ui.sections}>
       {nav.slice(0, 5).map((n) => (
         <a href={L(lang, n.href)} aria-current={current === n.href ? 'page' : undefined}>
-          <span aria-hidden="true">{n.icon}</span><small>{n.label}</small>
+          <Ico n={n.icon} size="nav" /><small>{n.label}</small>
         </a>
       ))}
     </nav>

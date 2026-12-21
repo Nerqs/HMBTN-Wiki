@@ -8,9 +8,10 @@ const cf = COMMON_FISH.text[Astro.params.lang];
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params;
 const ui = t(lang);
+import Ico from '../../components/Ico.astro';
 ---
 <Base lang={lang} title={ui.fishing} path="pesca">
-  <h1>🎣 {ui.fishing}</h1>
+  <h1><Ico n="pesca" /> {ui.fishing}</h1>
   <div class="card"><strong>{ui.fishingPole}:</strong> {loc(fish.pole, lang)}</div>
   <h2>🐟 {cf.title}</h2>
   <p class="muted">{cf.intro}</p>

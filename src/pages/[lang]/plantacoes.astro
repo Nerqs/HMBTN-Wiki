@@ -8,9 +8,10 @@ const { lang } = Astro.params;
 const ui = t(lang);
 const groups = ['spring', 'summer', 'fall', 'hothouse'];
 const label = (s) => (s === 'hothouse' ? ui.hothouse : seasonName(s, lang));
+import Ico from '../../components/Ico.astro';
 ---
 <Base lang={lang} title={ui.crops} path="plantacoes">
-  <h1>🌱 {ui.crops}</h1>
+  <h1><Ico n="plantacoes" /> {ui.crops}</h1>
   <div class="tabs" role="toolbar">
     <button aria-pressed="true" data-season="all">{ui.seeAll}</button>
     {groups.map((s) => <button class={`s-${s}`} data-season={s} aria-pressed="false">{label(s)}</button>)}

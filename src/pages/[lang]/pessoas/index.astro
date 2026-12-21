@@ -8,16 +8,17 @@ const { lang } = Astro.params;
 const ui = t(lang);
 const girls = people.filter((p) => p.group === 'bachelorette');
 const others = people.filter((p) => p.group !== 'bachelorette').sort((a, b) => a.name.localeCompare(b.name));
+import Ico from '../../../components/Ico.astro';
 ---
 <Base lang={lang} title={ui.people} path="pessoas">
-  <h1>🧑‍🌾 {ui.people}</h1>
+  <h1><Ico n="pessoas" /> {ui.people}</h1>
   <h2>💕 {ui.bachelorettes}</h2>
   <div class="grid">
     {girls.map((p) => (
       <a class="card tile person" href={L(lang, `pessoas/${p.id}`)}>
         <Art k={`face:${p.id}`} fallback="💕" size="l" />
         <strong>{p.name}</strong>
-        <small class="muted">🎂 {dateLabel(p.birthday.season, p.birthday.day, lang)}</small>
+        <small class="muted"><Ico n="aniversario" /> {dateLabel(p.birthday.season, p.birthday.day, lang)}</small>
       </a>
     ))}
   </div>
@@ -26,7 +27,7 @@ const others = people.filter((p) => p.group !== 'bachelorette').sort((a, b) => a
     {others.map((p) => (
       <a class="card tile row" href={L(lang, `pessoas/${p.id}`)}>
         <Art k={`face:${p.id}`} fallback="🧑‍🌾" size="m" />
-        <span><strong>{p.name} <span class={`season s-${p.birthday.season}`} style="font-size:.7rem">🎂 {dateLabel(p.birthday.season, p.birthday.day, lang)}</span></strong>
+        <span><strong>{p.name} <span class={`season s-${p.birthday.season}`} style="font-size:.7rem"><Ico n="aniversario" /> {dateLabel(p.birthday.season, p.birthday.day, lang)}</span></strong>
         <small class="muted" style="display:block">{loc(p.role, lang)}</small></span>
       </a>
     ))}

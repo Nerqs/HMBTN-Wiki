@@ -7,9 +7,10 @@ import { catName, catArt, cat, L, langPaths } from '../../lib/site.js';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params;
 const x = TOOLS.text[lang];
+import Ico from '../../components/Ico.astro';
 ---
 <Base lang={lang} title={x.title} path="ferramentas">
-  <h1>⚒️ {x.title}</h1>
+  <h1><Ico n="ferramentas" /> {x.title}</h1>
   <p class="muted">{x.intro}</p>
   <div class="list">
     {TOOLS.base.map((b) => (

@@ -10,9 +10,10 @@ const { lang } = Astro.params;
 const ui = t(lang);
 const list = [...recipes].sort((a, b) => catName(a.dish, lang).localeCompare(catName(b.dish, lang)));
 const ingLabel = (x) => (typeof x === 'string' ? ui.seasonings[x] || x : null);
+import Ico from '../../components/Ico.astro';
 ---
 <Base lang={lang} title={ui.recipes} path="receitas">
-  <h1>🍳 {ui.recipes}</h1>
+  <h1><Ico n="receitas" /> {ui.recipes}</h1>
   <div class="list">
     {list.map((r) => (
       <div class="card" id={`r${r.dish}`}>
