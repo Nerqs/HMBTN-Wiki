@@ -1,44 +1,103 @@
-# Wiki Back to Nature
+# Back to Nature Wiki
 
-Guia rápido, offline e sem anúncios de **Harvest Moon: Back to Nature** (PS1), em português, inglês e espanhol.
-Funciona no navegador do PC e pode ser instalado no celular Android como app (PWA).
+*[Leia em português](README.pt-BR.md)*
 
-## Rodar no PC
+A fast, offline, ad-free guide to *Harvest Moon: Back to Nature* (PlayStation), in **English, Portuguese
+and Spanish**. It works in any browser, installs on an Android phone as an app, and is laid out as a
+farmer's diary: what to do today comes first, and everything else is one tap away.
 
-Precisa do [Node.js](https://nodejs.org) 20 ou mais novo.
+> **No game files are in this repository.** The game's pictures (faces, item icons, maps) come from
+> **your own disc**, read on your own device. See [Pictures from your game](#pictures-from-your-game).
+
+| Your day | The season's calendar | Villagers |
+|---|---|---|
+| ![Today's date in the game, the Sleep button and the season calendar](https://github.com/Nerqs/HMBTN-Wiki/releases/download/readme-media/en-diary.png) | ![Festivals, birthdays and good days for hearts](https://github.com/Nerqs/HMBTN-Wiki/releases/download/readme-media/en-calendar.png) | ![Ann's page: birthday, where to find her, rival and loved gifts](https://github.com/Nerqs/HMBTN-Wiki/releases/download/readme-media/en-person.png) |
+
+| Items and gifts | Search everything | Tips and myths |
+|---|---|---|
+| ![The turnip: price, how to get it, recipes and who likes it](https://github.com/Nerqs/HMBTN-Wiki/releases/download/readme-media/en-item.png) | ![Searching for egg](https://github.com/Nerqs/HMBTN-Wiki/releases/download/readme-media/en-search.png) | ![Famous rumours, checked one by one](https://github.com/Nerqs/HMBTN-Wiki/releases/download/readme-media/en-tips.png) |
+
+| Power Berries | My save: farm | My save: girls |
+|---|---|---|
+| ![A checklist of the berries, kept on the device](https://github.com/Nerqs/HMBTN-Wiki/releases/download/readme-media/en-berries.png) | ![Editing names, money, materials and buildings](https://github.com/Nerqs/HMBTN-Wiki/releases/download/readme-media/en-save-farm.png) | ![Heart colour, love and friendship of each girl](https://github.com/Nerqs/HMBTN-Wiki/releases/download/readme-media/en-save-girls.png) |
+
+![The wiki on a computer, with the menu on the side](https://github.com/Nerqs/HMBTN-Wiki/releases/download/readme-media/en-desktop.png)
+
+The pictures are kept in the [readme-media](https://github.com/Nerqs/HMBTN-Wiki/releases/tag/readme-media)
+release, not in the code, because they show art imported from the game.
+
+## What is in it
+
+- **My day.** The game's date and weekday, a *Sleep* button that moves to the next day and carries over
+  what you didn't finish, your notes, and reminders (Saibara's three days, crops to harvest, birthdays, yours too). Choose your
+  sweetheart and the diary shows her loved gifts, good days and heart events.
+- **Calendar.** Festivals and birthdays for each season.
+- **Villagers.** All 32 people: birthday, where to find them, and how each one reacts to every gift,
+  taken from the game's own table. The five girls have their heart events and colours.
+- **Items and recipes.** 259 items with prices and how to get them, and 60 recipes with their utensils.
+- **The farm.** Crops with a planner (does it ripen before the season ends? how much does a bag make?),
+  Power Berries, fishing, the mines, tools and Gotz's buildings.
+- **Tips and myths.** Famous rumours about the game, each one marked as true or a myth.
+- **My save.** Open your memory card and edit it: names, money, lumber and feed, rucksack size,
+  house, coop, barn, greenhouse and the makers, the girls' love and friendship, villagers, animals and
+  the Harvest Sprites. Changes follow the game's own rules, and the checksums are fixed so the game
+  loads it. Works with PlayStation memory cards (`.mcd`, `.mcr`, `.srm`, `.gme`, `.mcs`), including the 3DS port's card.
+  The open save stays on the device until you choose to close it.
+- **Search.** One box for everything. It ignores accents and forgives typos.
+- **Offline.** After the first visit it works without internet, and it can be installed as an app.
+
+## Pictures from your game
+
+The wiki brings its own icons and illustrations. The game's art is never in this repository: on the
+**Import game** page you choose the `.bin` of your own disc (*Harvest Moon: Back to Nature*, USA,
+SLUS-01115) and the wiki extracts the portraits, item icons, item descriptions and town maps right
+there in the browser. They are stored on your device (IndexedDB) and nothing is sent anywhere.
+
+You can also add your own screenshots of the buildings on the same page.
+
+## Running it
+
+You need [Node.js](https://nodejs.org) 20 or newer.
 
 ```
 npm install
 npm run dev
 ```
 
-Abra http://localhost:4321 no navegador.
+Then open http://localhost:4321.
 
-Para gerar a versão final (pasta `dist/`): `npm run build`, e `npm run preview` para ver.
+- `npm run build` makes the final site in `dist/`, and `npm run preview` shows it.
+- **GitHub Pages:** build with `SITE_BASE=/HMBTN-Wiki npm run build` (the repository's name) and
+  publish `dist/`.
+- **Android app:** the *APK* workflow (`.github/workflows/apk.yml`) builds it on GitHub when started by
+  hand, under *Actions*. It needs Node 24. Locally: `npm run apk`, then open `android/` in Android Studio.
 
-## Imagens do jogo
+## Where things are
 
-A wiki não traz nenhuma imagem do jogo. Na página **Importar jogo**, a pessoa escolhe o `.bin` do próprio disco
-(Harvest Moon: Back to Nature, USA, SLUS-01115) e a wiki extrai retratos, ícones de itens e mapas ali mesmo,
-no navegador, e guarda no aparelho (IndexedDB). Nada é enviado para a internet. O código está em `src/lib/disc.js`,
-baseado no `3ds/ui_art.c` do port do 3DS.
+| Path | What |
+|---|---|
+| `src/data/` | All the content: people, festivals, crops, berries, fish, items, recipes, tips. To fix or add something, edit it here. |
+| `src/i18n/` | The interface's texts in the three languages. |
+| `src/pages/[lang]/` | The pages. |
+| `src/lib/save.js` | The memory card reader and writer. |
+| `src/lib/disc.js` | The importer that reads your disc in the browser. |
+| `src/lib/search-client.js` | The search (MiniSearch). |
+| `public/icones/`, `public/ilustracoes/` | The wiki's own icons and illustrations. |
+| `ferramentas/` | Python tools used to study the disc. |
+| `scripts/` | Build helpers (offline mode, icons, catalogue). |
 
-`ferramentas/` tem as versões em Python usadas para estudar o disco (precisam do `A_FILE.BIN` já extraído).
+## Legal
 
-## Onde fica cada coisa
+A fan project, not affiliated with Natsume, Marvelous or Sony. *Harvest Moon: Back to Nature* and its
+art belong to their owners. You need your own copy of the game to see its pictures in the wiki.
 
-- `src/data/*.json`: todo o conteúdo (em `items.json`, `game` é o número do item no jogo) (pessoas, festivais, plantações, power berries, pesca, nomes de itens e lugares nos 3 idiomas). Para corrigir ou adicionar algo, é só editar aqui.
-- `src/i18n/ui.js`: textos da interface nos 3 idiomas.
-- `src/pages/[lang]/`: as páginas.
-- `src/lib/search-client.js`: a busca geral (MiniSearch, ignora acentos e aceita erro de digitação).
-- `scripts/gen-sw.mjs`: gera o modo offline depois do build.
+## Credits
 
-## Publicar no GitHub Pages
-
-Faça o build com `SITE_BASE=/HMBTN-Wiki npm run build` (o nome do repositório) e publique a pasta `dist/`.
-
-## Fontes
-
-Fatos levantados de [Ranch Story Wiki](https://wiki.ranchstory.farm/index.php/Harvest_Moon:_Back_to_Nature) e
-[Almar's Guides](https://almarsguides.com/retro/walkthroughs/ps1/games/harvestmoonbacktonature/), com textos reescritos.
-Harvest Moon: Back to Nature © Marvelous / Natsume. Projeto de fã, sem fins lucrativos.
+- Facts gathered from the [Ranch Story Wiki](https://wiki.ranchstory.farm/index.php/Harvest_Moon:_Back_to_Nature)
+  and [Almar's Guides](https://almarsguides.com/retro/walkthroughs/ps1/games/harvestmoonbacktonature/),
+  with the texts written anew. Prices and gift tastes are read from the game itself.
+- [HMBTN-ReFarmed-3DS](https://github.com/Nerqs/HMBTN-ReFarmed-3ds), the 3DS port this wiki grew next to:
+  the disc reader and the save format come from studying it.
+- Icons and illustrations made for this project.
+- Built with [Astro](https://astro.build), [MiniSearch](https://lucaong.github.io/minisearch/) and
+  [Capacitor](https://capacitorjs.com).
