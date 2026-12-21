@@ -1,12 +1,17 @@
 name: APK Android
 
 # Manual run: builds the APK and keeps it as an artifact.
-# A tag such as v1.0.0: builds it and publishes it in Releases.
+# Manual run with a version (e.g. 1.0.0), or a tag such as v1.0.0: also publishes it in Releases.
 # With the ANDROID_KEYSTORE secrets set, every build is signed with the same key,
 # so a new version installs over the old one without losing the app's data.
 
 on:
   workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Versão para publicar em Releases (ex.: 1.0.0). Vazio = só testar.'
+        required: false
+        default: ''
   push:
     tags: ['v*']
 
@@ -41,6 +46,8 @@ jobs:
         run: |
           name="${GITHUB_REF_NAME#v}"
           case "$GITHUB_REF" in refs/tags/*) ;; *) name="0.0.${{ github.run_number }}-teste" ;; esac
+          if [ -n "${{ inputs.versao }}" ]; then name="${{ inputs.versao }}"; echo "PUBLISH=v$name" >> "$GITHUB_ENV"; fi
+          case "$GITHUB_REF" in refs/tags/*) echo "PUBLISH=$GITHUB_REF_NAME" >> "$GITHUB_ENV" ;; esac
           sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"$name\"/" android/app/build.gradle
           grep -n "versionCode\|versionName" android/app/build.gradle
           echo "VERSION=$name" >> "$GITHUB_ENV"
@@ -77,9 +84,9 @@ jobs:
           name: btn-wiki-apk
           path: out/*.apk
       - name: Publicar em Releases
-        if: startsWith(github.ref, 'refs/tags/') && env.KEYSTORE != ''
+        if: env.PUBLISH != '' && env.KEYSTORE != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" out/*.apk --title "Wiki Back to Nature $VERSION" \
+          gh release create "$PUBLISH" out/*.apk --target "$GITHUB_SHA" --title "Wiki Back to Nature $VERSION" \
             --notes "App para Android / Android app. Baixe o arquivo .apk abaixo e abra no celular. Download the .apk below and open it on your phone."
