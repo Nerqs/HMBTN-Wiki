@@ -16,6 +16,7 @@ const MAP = [
   [0x23cf, 0x59c1, 0x80070cf0], // data, construções, fazenda, jogador, campo
   [0x59ca, 0x6400, 0x8007a5c3], // Harvest Sprites
 ];
+const HEAD_FARM = 0x08, HEAD_PLAYER = 0x1a;
 const PEOPLE = 0x1fb5, PERSON = 14, PEOPLE_N = 36;
 
 export const ADDR = {
@@ -96,6 +97,12 @@ export class Save {
   u32(addr) { const p = streamOf(addr); return p < 0 ? null : (this.u16p(p) | (this.u16p(p + 2) << 16)) >>> 0; }
   setU16(addr, v) { for (const [lo, hi, a] of MAP) if (addr >= a && addr + 1 < a + (hi - lo)) this.setU16p(lo + addr - a, v); }
   setU32(addr, v) { this.setU16(addr, v & 0xffff); this.setU16(addr + 2, v >>> 16); }
+  /** nome do jogo: até 8 letras, o resto com FFFF (9 lugares) */
+  setText(addr, str) { encodeName(str).forEach((v, i) => this.setU16(addr + i * 2, v)); }
+  setTextP(p, str) { encodeName(str).forEach((v, i) => this.setU16p(p + i * 2, v)); }
+  // o resumo do começo do save (tela de carregar) também guarda a fazenda e o jogador
+  setPlayer(str) { this.setText(ADDR.player, str); this.setTextP(HEAD_PLAYER, str); }
+  setFarm(str) { this.setText(ADDR.farmName, str); this.setTextP(HEAD_FARM, str); }
   text(addr, n = 8) { return decodeName([...Array(n)].map((_, i) => this.u16(addr + i * 2))); }
   // pessoas: registro curto; +2 amizade (0-255), +4 amor das garotas (0-65535)
   friendship(id) { return this.u16p(PEOPLE + id * PERSON + 2); }
@@ -159,6 +166,18 @@ export class Save {
 }
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, Math.round(Number(v) || 0)));
+
+/** letras do jogo a partir de um texto: só A-Z, a-z e 0-9, até 8; null se não der */
+export function encodeName(str) {
+  if (!/^[A-Za-z0-9]{1,8}$/.test(str)) return null;
+  const out = [...str].map((ch) => {
+    const c = ch.charCodeAt(0);
+    return c >= 65 && c <= 90 ? c - 65 : c >= 97 && c <= 122 ? 0x20 + c - 97 : 0x40 + c - 48;
+  });
+  while (out.length < 9) out.push(0xffff);
+  return out;
+}
+export const validName = (s) => /^[A-Za-z0-9]{1,8}$/.test(s);
 
 // letras do jogo: A-Z = 0-25, a-z = 0x20-0x39, algarismos e alguns sinais
 export function decodeName(hw) {

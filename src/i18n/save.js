@@ -79,3 +79,29 @@ export const SAVE = {
     appNote: 'En la app, el archivo va a la carpeta Descargas.',
   },
 };
+
+// textos da página nova (abas, botões, nomes)
+Object.assign(SAVE.pt, {
+  tabs: { farm: 'Fazenda', girls: 'Garotas', town: 'Cidade', animals: 'Animais', sprites: 'Sprites' },
+  names: 'Nomes', nameHelp: 'Até 8 letras ou números, sem acento.', badName: 'Use só letras sem acento e números (1 a 8).',
+  bag: 'Mochila', bagSizes: ['Pequena (2 lugares)', 'Média (4 lugares)', 'Grande (8 lugares)'], bagWarn: 'Se diminuir a mochila, os itens dos lugares que somem podem se perder.',
+  open: 'Aberto', cached: 'Este save fica guardado neste aparelho, mesmo se você sair da página.', close: 'Fechar e apagar do aparelho',
+  closeAsk: 'Apagar a cópia deste save guardada no aparelho? Mudanças não baixadas se perdem.', other: 'Abrir outro',
+  max: 'Máx', allMax: 'Todos no máximo', love: 'Amor', friendship: 'Amizade', affection: 'Carinho', game: 'Jogo', moneyMats: 'Dinheiro e materiais',
+});
+Object.assign(SAVE.en, {
+  tabs: { farm: 'Farm', girls: 'Girls', town: 'Town', animals: 'Animals', sprites: 'Sprites' },
+  names: 'Names', nameHelp: 'Up to 8 letters or digits, no accents.', badName: 'Use only plain letters and digits (1 to 8).',
+  bag: 'Rucksack', bagSizes: ['Small (2 places)', 'Medium (4 places)', 'Large (8 places)'], bagWarn: 'If you make the rucksack smaller, items in the places that go away may be lost.',
+  open: 'Open', cached: 'This save stays on this device, even if you leave the page.', close: 'Close and delete from device',
+  closeAsk: 'Delete the copy of this save kept on this device? Changes not downloaded will be lost.', other: 'Open another',
+  max: 'Max', allMax: 'All to max', love: 'Love', friendship: 'Friendship', affection: 'Affection', game: 'Game', moneyMats: 'Money and materials',
+});
+Object.assign(SAVE.es, {
+  tabs: { farm: 'Granja', girls: 'Chicas', town: 'Pueblo', animals: 'Animales', sprites: 'Sprites' },
+  names: 'Nombres', nameHelp: 'Hasta 8 letras o números, sin tildes.', badName: 'Usa solo letras sin tilde y números (1 a 8).',
+  bag: 'Mochila', bagSizes: ['Pequeña (2 huecos)', 'Mediana (4 huecos)', 'Grande (8 huecos)'], bagWarn: 'Si achicas la mochila, los objetos de los huecos que desaparecen pueden perderse.',
+  open: 'Abierto', cached: 'Esta partida queda guardada en este dispositivo, aunque salgas de la página.', close: 'Cerrar y borrar del dispositivo',
+  closeAsk: '¿Borrar la copia de esta partida guardada en el dispositivo? Los cambios sin descargar se pierden.', other: 'Abrir otra',
+  max: 'Máx', allMax: 'Todos al máximo', love: 'Amor', friendship: 'Amistad', affection: 'Cariño', game: 'Partida', moneyMats: 'Dinero y materiales',
+});
