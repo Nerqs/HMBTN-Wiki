@@ -79,6 +79,8 @@ import Ico from '../components/Ico.astro';
     <script>
       import './../lib/search-client.js';
       import './../lib/art-client.js';
+      import { iconsInit } from './../lib/emoji-icons.js';
+      iconsInit(import.meta.env.BASE_URL.replace(/\/?$/, '/'));
     </script>
   </body>
 </html>
