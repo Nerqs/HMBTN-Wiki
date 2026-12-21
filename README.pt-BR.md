@@ -6,6 +6,8 @@ Um guia rápido, offline e sem anúncios de *Harvest Moon: Back to Nature* (Play
 inglês e espanhol**. Funciona em qualquer navegador, pode ser instalado no celular Android como app e é
 organizado como o diário de um fazendeiro: o que fazer hoje vem primeiro, e o resto está a um toque.
 
+**[Baixe o app para Android](https://github.com/Nerqs/HMBTN-Wiki/releases/latest)** (o arquivo `.apk` da última versão).
+
 > **Nenhum arquivo do jogo está neste repositório.** As imagens do jogo (rostos, ícones de itens, mapas)
 > vêm **do seu próprio disco**, lidas no seu próprio aparelho. Veja [Imagens do seu jogo](#imagens-do-seu-jogo).
 
