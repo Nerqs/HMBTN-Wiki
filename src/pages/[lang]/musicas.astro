@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ico from '../../components/Ico.astro';
+import { MUSIC_TEXT, SONGS, songName } from '../../data/music.js';
+import { L, langPaths } from '../../lib/site.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const x = MUSIC_TEXT[lang];
+const all = Array.from({ length: SONGS }, (_, i) => i + 1);
+const list = [...all.filter((n) => songName(n, lang)), ...all.filter((n) => !songName(n, lang))];
+---
+<Base lang={lang} title={x.title} path="musicas">
+  <h1><Ico n="musicas" /> {x.title}</h1>
+  <p class="muted">{x.intro}</p>
+  <div class="card" id="mu-need" hidden>
+    <p>{x.need}</p>
+    <a class="btn" href={L(lang, 'importar')}>{x.needBtn}</a>
+  </div>
+  <div id="mu-main" hidden>
+    <div class="card song-player">
+      <strong id="mu-name">{x.title}</strong>
+      <p class="muted small" id="mu-status" aria-live="polite"></p>
+      <audio id="mu-audio" controls preload="auto"></audio>
+      <div class="row">
+        <button type="button" class="chip" id="mu-prev">⏮ {x.prev}</button>
+        <button type="button" class="chip" id="mu-next">{x.next} ⏭</button>
+        <button type="button" class="chip" id="mu-repeat" aria-pressed="false">🔁 {x.repeat}</button>
+      </div>
+    </div>
+    <div class="song-list">
+      {list.map((n) => <button type="button" class="card song" data-song={n} data-no-icons><span class="song-n">{n}</span> <span class="song-t">{songName(n, lang) || x.song(n)}</span></button>)}
+    </div>
+    <p class="muted small">{x.unnamed}</p>
+  </div>
+  <script type="application/json" id="mu-text" set:html={JSON.stringify({ making: x.making, error: x.error, album: x.title })}></script>
+  <script>
+    import { artGet } from '../../lib/store.js';
+    const $ = (id) => document.getElementById(id);
+    const T = JSON.parse($('mu-text').textContent);
+    const audio = $('mu-audio'), status = $('mu-status');
+    const buttons = [...document.querySelectorAll('.song')];
+    let worker = null, now = -1, src = '', turn = 0;
+
+    async function play(i) {
+      now = (i + buttons.length) % buttons.length;
+      const mine = ++turn;
+      const b = buttons[now], n = +b.dataset.song, name = b.querySelector('.song-t').textContent;
+      buttons.forEach((e) => e.toggleAttribute('aria-current', e === b));
+      worker?.terminate();
+      audio.pause();
+      $('mu-name').textContent = name;
+      status.textContent = T.making;
+      const fail = (e) => { if (mine === turn) { console.error(e); status.textContent = T.error; } };
+      try {
+        const song = await artGet(`song:${n}`);
+        if (mine !== turn) return;
+        if (!song) throw new Error('no-song');
+        worker = new Worker(new URL('../../lib/song-worker.js', import.meta.url), { type: 'module' });
+        worker.onerror = fail;
+        worker.onmessage = ({ data }) => {
+          if (mine !== turn || !data.wav) return;
+          worker.terminate();
+          URL.revokeObjectURL(src);
+          audio.src = src = URL.createObjectURL(data.wav);
+          status.textContent = '';
+          if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: name, album: T.album });
+          audio.play().catch(() => {}); // se o navegador não deixar começar sozinho, os controles estão na tela
+        };
+        worker.postMessage({ n, ...song });
+      } catch (e) { fail(e); }
+    }
+    buttons.forEach((b, i) => b.addEventListener('click', () => play(i)));
+    $('mu-prev').addEventListener('click', () => play(now < 0 ? -1 : now - 1));
+    $('mu-next').addEventListener('click', () => play(now + 1));
+    $('mu-repeat').addEventListener('click', (e) => {
+      audio.loop = !audio.loop;
+      e.currentTarget.setAttribute('aria-pressed', String(audio.loop));
+    });
+    audio.addEventListener('ended', () => play(now + 1));
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.setActionHandler('previoustrack', () => play(now - 1));
+      navigator.mediaSession.setActionHandler('nexttrack', () => play(now + 1));
+    }
+    artGet('song:1').catch(() => null).then((s) => { $(s ? 'mu-main' : 'mu-need').hidden = false; });
+  </script>
+</Base>

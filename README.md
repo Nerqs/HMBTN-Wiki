@@ -48,11 +48,11 @@ release, not in the code, because they show art imported from the game.
 - **Search.** One box for everything. It ignores accents and forgives typos.
 - **Offline.** After the first visit it works without internet, and it can be installed as an app.
 
-## Pictures from your game
+## Pictures and music from your game
 
 The wiki brings its own icons and illustrations. The game's art is never in this repository: on the
 **Import game** page you choose the `.bin` of your own disc (*Harvest Moon: Back to Nature*, USA,
-SLUS-01115) and the wiki extracts the portraits, item icons, item descriptions and town maps right
+SLUS-01115) and the wiki extracts the portraits, item icons, item descriptions, town maps and the 36 songs right
 there in the browser. They are stored on your device (IndexedDB) and nothing is sent anywhere.
 
 You can also add your own screenshots of the buildings on the same page.

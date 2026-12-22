@@ -2,5 +2,7 @@
 // ícone em aquarela (public/icones/<n>.webp), desenhado pelo Jean
 import { url } from '../lib/site.js';
 const { n, size = 'm' } = Astro.props;
+const emoji = { musicas: '🎵' }[n]; // ainda sem aquarela
 ---
-<img class={`ico-img ico-${size}`} src={url(`icones/${n}.webp`)} alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async" />
+{emoji ? <span class={`ico-img ico-emoji ico-${size}`} aria-hidden="true">{emoji}</span> :
+<img class={`ico-img ico-${size}`} src={url(`icones/${n}.webp`)} alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async" />}

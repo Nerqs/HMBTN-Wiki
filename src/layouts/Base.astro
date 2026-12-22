@@ -6,6 +6,8 @@ import { EVENTS_TEXT } from '../data/events.js';
 import { SAVE } from '../i18n/save.js';
 import { TIPS_TEXT } from '../data/tips.js';
 
+import { MUSIC_TEXT } from '../data/music.js';
+
 const { lang, title, path = '' } = Astro.props;
 const ui = t(lang);
 const pageTitle = title ? `${title} · ${ui.siteName}` : ui.siteName;
@@ -22,6 +24,7 @@ const nav = [
   { href: 'ferramentas', label: ui.tools, icon: 'ferramentas' },
   { href: 'mina', label: ui.mines, icon: 'mina' },
   { href: 'fazenda', label: ui.farm, icon: 'fazenda' },
+  { href: 'musicas', label: MUSIC_TEXT[lang].nav, icon: 'musicas' },
   { href: 'importar', label: ui.importNav, icon: 'importar' },
   { href: 'save', label: SAVE[lang].nav, icon: 'save' },
   { href: 'dicas', label: TIPS_TEXT[lang].nav, icon: 'dicas' },

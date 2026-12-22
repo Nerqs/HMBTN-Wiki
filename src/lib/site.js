@@ -9,6 +9,7 @@ import catalog from '../data/catalog.json';
 import recipes from '../data/recipes.json';
 import { t, SEASON_NAME, LANGS } from '../i18n/ui.js';
 import { TOOLS, MINES, FARM } from '../data/guides.js';
+import { MUSIC_TEXT, SONG_NAMES, songName } from '../data/music.js';
 import { MYTHS, TIPS, TIPS_TEXT } from '../data/tips.js';
 import { EVENTS, EVENTS_TEXT } from '../data/events.js';
 import { SAVE } from '../i18n/save.js';
@@ -176,6 +177,7 @@ export function searchDocs(lang) {
     const [title, when, what, need] = e[lang];
     add({ type: 'event', title, sub: [e.who.map((p) => personById(p).name).join(', '), when, e.year ? `${ex.year} ${e.year}` : ''].filter(Boolean).join(' · '), text: `${placeName(e.place, lang)} ${what} ${need || ''}`, href: L(lang, 'eventos') + `#${e.id}` });
   }
+  add({ type: 'page', title: MUSIC_TEXT[lang].title, sub: MUSIC_TEXT[lang].nav, text: Object.keys(SONG_NAMES).map((n) => songName(n, lang)).join(', '), href: L(lang, 'musicas') });
   add({ type: 'page', title: SAVE[lang].title, sub: SAVE[lang].nav, text: SAVE[lang].intro, href: L(lang, 'save') });
   return docs;
 }

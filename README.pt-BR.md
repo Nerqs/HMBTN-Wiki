@@ -49,12 +49,12 @@ fora do código, porque mostram arte importada do jogo.
 - **Busca.** Uma caixa para tudo. Ignora acentos e perdoa erros de digitação.
 - **Offline.** Depois da primeira visita funciona sem internet, e pode ser instalada como app.
 
-## Imagens do seu jogo
+## Imagens e músicas do seu jogo
 
 A wiki traz seus próprios ícones e ilustrações. A arte do jogo nunca está neste repositório: na página
 **Importar jogo** você escolhe o `.bin` do seu próprio disco (*Harvest Moon: Back to Nature*, USA,
-SLUS-01115) e a wiki extrai os retratos, ícones e descrições dos itens e os mapas da cidade ali mesmo, no
-navegador. Eles ficam guardados no seu aparelho (IndexedDB) e nada é enviado para lugar nenhum.
+SLUS-01115) e a wiki extrai os retratos, ícones e descrições dos itens, os mapas da cidade e as 36 músicas ali
+mesmo, no navegador. Eles ficam guardados no seu aparelho (IndexedDB) e nada é enviado para lugar nenhum.
 
 Na mesma página dá para adicionar seus próprios prints das construções.
 
