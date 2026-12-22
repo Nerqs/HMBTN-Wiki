@@ -62,6 +62,11 @@ Na mesma página dá para adicionar seus próprios prints das construções.
 
 Precisa do [Node.js](https://nodejs.org) 20 ou mais novo.
 
+**No Windows:** dê dois cliques em `abrir-wiki.bat`. Ele monta a wiki quando precisa e abre no navegador;
+para sair, feche a janela preta. A primeira vez demora mais e precisa de internet.
+
+Pelo terminal:
+
 ```
 npm install
 npm run dev

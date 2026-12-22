@@ -61,6 +61,11 @@ You can also add your own screenshots of the buildings on the same page.
 
 You need [Node.js](https://nodejs.org) 20 or newer.
 
+**On Windows:** double-click `abrir-wiki.bat`. It builds the wiki when needed and opens it in the browser;
+to quit, close the black window. The first time takes longer and needs internet.
+
+From a terminal:
+
 ```
 npm install
 npm run dev
