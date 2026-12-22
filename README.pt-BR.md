@@ -8,8 +8,9 @@ organizado como o diário de um fazendeiro: o que fazer hoje vem primeiro, e o r
 
 **[Baixe o app para Android](https://github.com/Nerqs/HMBTN-Wiki/releases/latest)** (o arquivo `.apk` da última versão).
 
-> **Nenhum arquivo do jogo está neste repositório.** As imagens do jogo (rostos, ícones de itens, mapas)
-> vêm **do seu próprio disco**, lidas no seu próprio aparelho. Veja [Imagens do seu jogo](#imagens-do-seu-jogo).
+> **Nenhum arquivo do jogo está neste repositório.** As imagens (rostos, ícones de itens, mapas) e as
+> músicas do jogo vêm **do seu próprio disco**, lidas no seu próprio aparelho. Veja
+> [Imagens e músicas do seu jogo](#imagens-e-músicas-do-seu-jogo).
 
 | Seu dia | O calendário da estação | Moradores |
 |---|---|---|
@@ -32,15 +33,19 @@ fora do código, porque mostram arte importada do jogo.
 
 - **Meu dia.** A data e o dia da semana no jogo, um botão *Dormir* que passa para o dia seguinte e leva
   junto o que ficou por fazer, suas anotações e lembretes (os três dias do Saibara, colheitas,
-  aniversários, o seu também). Escolha sua namorada e o diário mostra os presentes que ela adora, os dias
+  aniversários, o seu também, e os animais: quando o ovo choca, quando a vaca ou a ovelha dá cria e quando o
+  filhote vira adulto). Escolha sua namorada e o diário mostra os presentes que ela adora, os dias
   bons e os eventos de coração.
 - **Calendário.** Festivais e aniversários de cada estação.
 - **Moradores.** As 32 pessoas: aniversário, onde encontrar e como cada uma reage a cada presente, tirado
   da tabela do próprio jogo. As cinco garotas têm seus eventos e cores de coração.
+- **Eventos.** As cenas dos moradores e dos casais rivais: quando, onde e o que precisa para ver cada uma.
+  Dá para filtrar por estação, e elas também aparecem na página de cada pessoa.
 - **Itens e receitas.** 259 itens com preço e como conseguir, e 60 receitas com seus utensílios.
 - **A fazenda.** Plantações com planejador (amadurece antes de a estação acabar? quanto rende um saco?),
-  Power Berries, pesca, minas, ferramentas e as construções do Gotz.
-- **Dicas e mitos.** Boatos famosos sobre o jogo, cada um marcado como verdade ou mito.
+  as 10 Power Berries e como pegar cada uma, a Mystic Berry e o que ela faz, pesca, minas, ferramentas e as construções do Gotz.
+- **Dicas e mitos.** Boatos famosos sobre o jogo, cada um conferido, com o veredito e a fonte.
+- **Músicas.** As 36 músicas do jogo num toca-discos, tocadas a partir do seu próprio disco.
 - **Meu save.** Abra seu cartão de memória e edite: nomes, dinheiro, madeira e ração, tamanho da mochila,
   casa, galinheiro, celeiro, estufa e as máquinas, amor e amizade das garotas, moradores, animais e os
   Duendes da Colheita. As mudanças seguem as regras do jogo, e as somas de verificação são corrigidas
@@ -85,26 +90,28 @@ Depois abra http://localhost:4321.
 
 | Caminho | O quê |
 |---|---|
-| `src/data/` | Todo o conteúdo: pessoas, festivais, plantações, berries, peixes, itens, receitas, dicas. Para corrigir ou adicionar algo, edite aqui. |
+| `src/data/` | Todo o conteúdo: pessoas, eventos, festivais, plantações, berries, peixes, itens, receitas, dicas. Para corrigir ou adicionar algo, edite aqui. |
 | `src/i18n/` | Os textos da interface nos três idiomas. |
 | `src/pages/[lang]/` | As páginas. |
 | `src/lib/save.js` | O leitor e editor do cartão de memória. |
 | `src/lib/disc.js` | O importador que lê seu disco no navegador. |
+| `src/lib/song.js` | O tocador que recria o som do PlayStation. |
 | `src/lib/search-client.js` | A busca (MiniSearch). |
 | `public/icones/`, `public/ilustracoes/` | Os ícones e ilustrações da própria wiki. |
 | `ferramentas/` | Ferramentas em Python usadas para estudar o disco. |
-| `scripts/` | Ajudantes do build (modo offline, catálogo). |
+| `scripts/` | Ajudantes do build (modo offline, catálogo) e o que abre a wiki no Windows. |
 
 ## Legal
 
 Projeto de fã, sem ligação com Natsume, Marvelous ou Sony. *Harvest Moon: Back to Nature* e sua arte
-pertencem aos seus donos. Você precisa da sua própria cópia do jogo para ver as imagens dele na wiki.
+pertencem aos seus donos. Você precisa da sua própria cópia do jogo para ver as imagens e ouvir as músicas dele na wiki.
 
 ## Créditos
 
 - Fatos levantados na [Ranch Story Wiki](https://wiki.ranchstory.farm/index.php/Harvest_Moon:_Back_to_Nature)
   e nos [Almar's Guides](https://almarsguides.com/retro/walkthroughs/ps1/games/harvestmoonbacktonature/),
-  com os textos reescritos. Preços e gostos de presentes são lidos do próprio jogo.
+  com os textos reescritos. Os eventos e os mitos têm a fonte
+  em cada um. Preços, gostos de presentes e prazos dos animais são lidos do próprio jogo.
 - [HMBTN-ReFarmed-3DS](https://github.com/Nerqs/HMBTN-ReFarmed-3ds), o port de 3DS ao lado do qual esta
   wiki nasceu: o leitor do disco e o formato do save vêm do estudo dele.
 - Nomes dos itens em português da [tradução](https://github.com/GabriPires/traducao-hm-btn-ptbr) do GabriPires.
