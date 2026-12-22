@@ -11,7 +11,8 @@ const ICONS = {
   '🗺️': 'mapa', '🔪': 'utensilios', '🔨': 'construcao', '📷': 'capturas', '📲': 'instalar', '📖': 'livro',
   '📋': 'resumo', '📆': 'mudar-data', '💬': 'conversa', '💌': 'carta', '🏆': 'trofeu', '🌾': 'logo',
   '⬇️': 'baixar', '⚙️': 'maquinas', '⚔️': 'rival', '⏰': 'lembretes', '⬅️': 'voltar', '🗑️': 'remover',
-  '✏️': 'editar', '⭐': 'favorito',
+  '✏️': 'editar', '⭐': 'favorito', '💒': 'casamento', '🫐': 'mystic',
+  '🥚': 'ovo', '🐤': 'pintinho', '🐮': 'bezerro', '🐑': 'ovelha', '🐏': 'cordeiro', // não há emoji de cordeiro
   '🖤': 'heart-black', '💜': 'heart-purple', '💙': 'heart-blue', '💚': 'heart-green', '💛': 'heart-yellow', '🧡': 'heart-orange', '❤️': 'heart-red',
 };
 const COLORS = ['black', 'purple', 'blue', 'green', 'yellow', 'orange', 'red'];

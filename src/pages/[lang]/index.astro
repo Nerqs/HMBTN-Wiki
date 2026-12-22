@@ -3,7 +3,9 @@ import Base from '../../layouts/Base.astro';
 import Diary from '../../components/Diary.astro';
 import { t } from '../../i18n/ui.js';
 import { L, langPaths } from '../../lib/site.js';
+import { EVENTS_TEXT } from '../../data/events.js';
 import { SAVE } from '../../i18n/save.js';
+import { MUSIC_TEXT } from '../../data/music.js';
 import { TIPS_TEXT } from '../../data/tips.js';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params;
@@ -11,6 +13,7 @@ const ui = t(lang);
 const tiles = [
   { href: 'calendario', icon: 'calendario', label: ui.calendar },
   { href: 'pessoas', icon: 'pessoas', label: ui.people },
+  { href: 'eventos', icon: 'hoje', label: EVENTS_TEXT[lang].nav },
   { href: 'itens', icon: 'itens', label: ui.items },
   { href: 'receitas', icon: 'receitas', label: ui.recipes },
   { href: 'plantacoes', icon: 'plantacoes', label: ui.crops },
@@ -21,6 +24,7 @@ const tiles = [
   { href: 'fazenda', icon: 'fazenda', label: ui.farm },
   { href: 'importar', icon: 'importar', label: ui.importNav },
   { href: 'save', icon: 'save', label: SAVE[lang].nav },
+  { href: 'musicas', icon: 'musicas', label: MUSIC_TEXT[lang].nav },
   { href: 'dicas', icon: 'dicas', label: TIPS_TEXT[lang].nav },
 ];
 import Ico from '../../components/Ico.astro';

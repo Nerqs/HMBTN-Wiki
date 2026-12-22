@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventCard from '../../components/EventCard.astro';
+import PersonChip from '../../components/PersonChip.astro';
+import Ico from '../../components/Ico.astro';
+import { SEASONS, t } from '../../i18n/ui.js';
+import { EVENTS, EVENTS_TEXT } from '../../data/events.js';
+import { people, personById, seasonName, langPaths } from '../../lib/site.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const ui = t(lang);
+const x = EVENTS_TEXT[lang];
+const town = EVENTS.filter((e) => !e.rival);
+const couples = ['ann', 'elli', 'karen', 'mary', 'popuri'];
+const rivalOf = (g) => personById(personById(g).rival);
+// a estação "all" mostra os que valem em qualquer uma
+const inSeason = (e, s) => !e.s.length || e.s.includes(s);
+---
+<Base lang={lang} title={x.title} path="eventos">
+  <h1><Ico n="hoje" /> {x.title}</h1>
+  <p class="muted">{x.intro}</p>
+  <div class="tabs" role="toolbar">
+    <button type="button" aria-pressed="true" data-season="all">{ui.seeAll}</button>
+    {SEASONS.map((s) => <button type="button" class={`s-${s}`} data-season={s} aria-pressed="false">{seasonName(s, lang)}</button>)}
+  </div>
+  <div class="list" style="margin-top:12px">
+    {town.map((e) => <div class="ev-wrap" data-seasons={SEASONS.filter((s) => inSeason(e, s)).join(' ')}><EventCard e={e} lang={lang} withId /></div>)}
+  </div>
+  <h2 id="rivais"><Ico n="rival" /> {x.rivals}</h2>
+  <p class="muted">{x.rivalIntro}</p>
+  {couples.map((g) => (
+    <details class="couple" id={`casal-${g}`}>
+      <summary><h3 style="display:inline">{personById(g).name} + {rivalOf(g).name}</h3></summary>
+      <div class="list" style="margin-top:8px">{EVENTS.filter((e) => e.rival === g).map((e) => <EventCard e={e} lang={lang} withId />)}</div>
+    </details>
+  ))}
+  <h2><Ico n="coracao" /> {x.girls}</h2>
+  <div class="chips">{people.filter((p) => p.group === 'bachelorette').map((p) => <PersonChip id={p.id} lang={lang} />)}</div>
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.tabs button');
+    const show = (s: string) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.season === s)));
+      document.querySelectorAll<HTMLElement>('.ev-wrap').forEach((c) => { c.hidden = s !== 'all' && !c.dataset.seasons!.split(' ').includes(s); });
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.season!)));
+    // vindo da busca: abre o casal e desfaz o filtro para o evento aparecer
+    const open = () => {
+      const el = location.hash && document.getElementById(location.hash.slice(1));
+      if (!el) return;
+      show('all');
+      const d = el.closest('details'); if (d) d.open = true;
+      el.scrollIntoView();
+    };
+    addEventListener('hashchange', open); open();
+  </script>
+</Base>

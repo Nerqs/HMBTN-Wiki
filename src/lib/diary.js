@@ -5,6 +5,14 @@ import { paintArt } from './art-client.js';
 const YEAR = 120; // 4 estações de 30 dias
 const COST = [1000, 2000, 3000, 5000];
 const KEY = 'diary';
+// dias até nascer ou crescer, e o que vem depois. Lidos nos contadores que o jogo soma a cada noite
+// (galinha: ovo até 3, pinto até 10; bezerro até 28; cordeiro até 14; gestação de 1 até 21).
+// Os guias dizem 21 dias de gestação: conferir no jogo se o parto aparece na mesma manhã.
+const ANIMAL = {
+  egg: { days: 3, next: 'chick', icon: '🥚' }, chick: { days: 7, icon: '🐤' },
+  cow: { days: 20, next: 'calf', icon: '🐄' }, calf: { days: 28, icon: '🐮' },
+  sheep: { days: 20, next: 'lamb', icon: '🐑' }, lamb: { days: 14, icon: '🐏' },
+};
 
 // dia absoluto n: 0 = 1 de primavera do ano 1 (um domingo no jogo)
 const parts = (n) => ({ y: Math.floor(n / YEAR) + 1, s: Math.floor((n % YEAR) / 30), d: (n % 30) + 1, wd: n % 7 });
@@ -107,20 +115,26 @@ export function initDiary() {
     for (const j of list) {
       const due = j.ready <= view;
       const row = el('div', 'job' + (due ? ' job-due' : ''));
-      const ic = el('span', 'art art-m', j.kind === 'tool' ? '⚒️' : j.kind === 'crop' ? '🌱' : '📝');
+      const ic = el('span', 'art art-m', j.kind === 'tool' ? '⚒️' : j.kind === 'crop' ? '🌱' : j.kind === 'animal' ? ANIMAL[j.what].icon : '📝');
       if (j.art) ic.dataset.art = j.art;
       const tx = el('span', 'ev-text');
       let title;
       if (j.kind === 'tool') title = due ? T.toolReady(j.name) : T.toolWait(j.name, when(j.ready));
       else if (j.kind === 'crop') title = due ? T.cropReady(j.name) : T.cropWait(j.name, when(j.ready));
+      else if (j.kind === 'animal') title = `${due ? T.animalDue[j.what] : T.animalWait[j.what]}${j.name ? ` (${j.name})` : ''}${due ? '' : ` · ${when(j.ready)}`}`;
       else title = due ? j.name : `${j.name} · ${when(j.ready)}`;
-      tx.append(el('strong', null, title));
+      // plantação e ferramenta abrem a página do item
+      const item = /^item:(\d+)$/.exec(j.art || '')?.[1];
+      const head = el(item ? 'a' : 'strong', item ? 'job-link' : null, title);
+      if (item) head.href = D.itemHref.replace('ID', item);
+      tx.append(head);
       if (j.kind === 'tool' && j.cost) tx.append(el('small', 'muted', j.cost));
       if (j.dies) tx.append(el('small', 'warn', T.cropDies));
       else if (j.kind === 'crop' && j.regrow && j.last != null) {
         const left = Math.floor((j.last - j.ready) / j.regrow) + 1;
         if (left >= 1) tx.append(el('small', 'muted', T.harvestsLeft(left)));
       }
+      const next = due && j.kind === 'animal' && ANIMAL[j.what].next;
       const btn = el('button', 'chip', due ? '✓ ' + T.done : T.remove);
       btn.type = 'button';
       btn.addEventListener('click', () => {
@@ -131,7 +145,19 @@ export function initDiary() {
         else st.jobs = st.jobs.filter((x) => x !== j);
         save(); jobs(); cal();
       });
-      row.append(ic, tx, btn); box.append(row);
+      row.append(ic, tx);
+      if (next) {
+        const grow = el('button', 'chip', T.animalBorn);
+        grow.type = 'button';
+        // conta do dia em que nasceu, mesmo que o aviso seja visto depois
+        grow.addEventListener('click', () => {
+          Object.assign(j, { what: next, from: j.ready, ready: j.ready + ANIMAL[next].days });
+          save(); jobs(); cal();
+        });
+        row.classList.add('job-wrap');
+        row.append(grow);
+      }
+      row.append(btn); box.append(row);
     }
     paintArt(box);
   }
@@ -159,7 +185,7 @@ export function initDiary() {
     if (c.regrow) out.push(T.planStop(parts(p.last).d));
     return out;
   }
-  const forms = { tool: $('f-tool'), crop: $('f-crop'), custom: $('f-custom') };
+  const forms = { tool: $('f-tool'), crop: $('f-crop'), animal: $('f-animal'), custom: $('f-custom') };
   const tSel = forms.tool.elements.tool, lSel = forms.tool.elements.lvl, cSel = forms.crop.elements.crop;
   D.tools.forEach((t, i) => tSel.append(new Option(t.names[0], String(i))));
   T.levels.forEach((l, i) => lSel.append(new Option(l, String(i))));
@@ -178,9 +204,17 @@ export function initDiary() {
   }
   cSel.addEventListener('change', showPlan);
   hBox.addEventListener('change', cropOptions);
+  const aSel = forms.animal.elements.what;
+  Object.keys(ANIMAL).forEach((k) => aSel.append(new Option(T.animals[k], k)));
+  function animalPlan() {
+    const k = aSel.value, days = ANIMAL[k].days;
+    $('f-animal-plan').replaceChildren(...[`${T.animalWait[k]}: ${T.animalPlan(days, label(st.now + days))}`, T.animalNote[k]].filter(Boolean).map((t) => el('p', null, t)));
+  }
+  aSel.addEventListener('change', animalPlan);
   root.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => {
     Object.values(forms).forEach((f) => (f.hidden = true));
     if (b.dataset.open === 'crop') cropOptions();
+    if (b.dataset.open === 'animal') animalPlan();
     forms[b.dataset.open].hidden = false;
   }));
   root.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => { b.closest('form').hidden = true; }));
@@ -198,6 +232,12 @@ export function initDiary() {
     const p = plan(c, st.now, house);
     st.jobs.push({ kind: 'crop', name: c.name, art: c.art, from: st.now, ready, regrow: c.regrow, house, dies: !p.n, last: p.last });
     forms.crop.hidden = true; save(); jobs(); cal();
+  });
+  forms.animal.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = forms.animal.elements;
+    st.jobs.push({ kind: 'animal', what: f.what.value, name: f.label.value.trim().slice(0, 20), from: st.now, ready: st.now + ANIMAL[f.what.value].days });
+    forms.animal.reset(); forms.animal.hidden = true; save(); jobs(); cal();
   });
   forms.custom.addEventListener('submit', (e) => {
     e.preventDefault();

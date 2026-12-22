@@ -7,31 +7,43 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.params;
 const ui = t(lang);
 const intro = {
-  pt: 'Cada Power Berry aumenta sua energia máxima. Marque as que já pegou: fica salvo neste aparelho.',
-  en: 'Each Power Berry raises your max stamina. Tick the ones you have: saved on this device.',
-  es: 'Cada Power Berry aumenta tu energía máxima. Marca las que ya tienes: se guarda en este dispositivo.',
+  pt: 'Cada Power Berry aumenta em 10 a sua energia máxima, que começa em 100. Marque as que já pegou: fica salvo neste aparelho.',
+  en: 'Each Power Berry raises your max stamina, which starts at 100, by 10. Tick the ones you have: saved on this device.',
+  es: 'Cada Power Berry sube en 10 tu energía máxima, que empieza en 100. Marca las que ya tienes: se guarda en este dispositivo.',
 };
+const extra = {
+  pt: ['A fruta extra: Mystic Berry', 'Ela não aumenta a energia: faz o cansaço acumular pela metade, então você trabalha por mais tempo antes de desmaiar. Não conta entre as 10.'],
+  en: ['The extra one: Mystic Berry', 'It does not raise stamina: it makes fatigue build up at half the rate, so you can work longer before fainting. It is not one of the 10.'],
+  es: ['La baya extra: Mystic Berry', 'No sube la energía: hace que el cansancio se acumule a la mitad, así trabajas más tiempo antes de desmayarte. No cuenta entre las 10.'],
+};
+const groups = [berries.filter((b) => !b.mystic), berries.filter((b) => b.mystic)];
 ---
 <Base lang={lang} title={ui.berries} path="power-berries">
   <h1><Art k={itemArt('power_berry')} fallback="🍓" size="l" /> {ui.berries}</h1>
   <p class="muted">{loc(intro, lang)} <strong id="berry-count"></strong></p>
-  <div class="list">
-    {berries.map((b) => (
-      <label class="card" id={b.id} style="display:flex;gap:12px;align-items:flex-start;cursor:pointer">
-        <input type="checkbox" data-berry={b.id} style="width:22px;height:22px;margin-top:2px" />
-        <span>
-          <strong>{loc(b.name, lang)}</strong> <span class="pill">{placeName(b.place, lang)}</span>
-          <div>{loc(b.how, lang)}</div>
-        </span>
-      </label>
-    ))}
-  </div>
+  {groups.map((list, g) => (
+    <>
+      {g === 1 && <><h2 id="mystic">🫐 {loc(extra, lang)[0]}</h2><p class="muted">{loc(extra, lang)[1]}</p></>}
+      <div class="list">
+        {list.map((b) => (
+          <label class="card" id={b.id} style="display:flex;gap:12px;align-items:flex-start;cursor:pointer">
+            <input type="checkbox" data-berry={b.id} data-main={g === 0 ? '' : undefined} style="flex:none;width:22px;height:22px;margin-top:2px" />
+            <span>
+              <strong>{loc(b.name, lang)}</strong> <span class="pill">{placeName(b.place, lang)}</span>
+              <div>{loc(b.how, lang)}</div>
+            </span>
+          </label>
+        ))}
+      </div>
+    </>
+  ))}
   <script>
     const key = 'berries';
     const got = new Set(JSON.parse(localStorage.getItem(key) || '[]'));
     const boxes = document.querySelectorAll('[data-berry]');
     const count = document.getElementById('berry-count');
-    const update = () => (count.textContent = `${got.size}/${boxes.length}`);
+    const main = [...boxes].filter((b) => 'main' in b.dataset);
+    const update = () => (count.textContent = `${main.filter((b) => b.checked).length}/${main.length}`);
     boxes.forEach((b) => {
       b.checked = got.has(b.dataset.berry);
       b.addEventListener('change', () => {

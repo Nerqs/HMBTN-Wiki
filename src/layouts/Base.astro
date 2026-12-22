@@ -2,8 +2,11 @@
 import '../styles/global.css';
 import { t, LANGS, LANG_LABEL, LANG_HTML } from '../i18n/ui.js';
 import { L, url } from '../lib/site.js';
+import { EVENTS_TEXT } from '../data/events.js';
 import { SAVE } from '../i18n/save.js';
 import { TIPS_TEXT } from '../data/tips.js';
+
+import { MUSIC_TEXT } from '../data/music.js';
 
 const { lang, title, path = '' } = Astro.props;
 const ui = t(lang);
@@ -12,6 +15,7 @@ const nav = [
   { href: '', label: ui.home, icon: 'diario' },
   { href: 'calendario', label: ui.calendar, icon: 'calendario' },
   { href: 'pessoas', label: ui.people, icon: 'pessoas' },
+  { href: 'eventos', label: EVENTS_TEXT[lang].nav, icon: 'hoje' },
   { href: 'itens', label: ui.items, icon: 'itens' },
   { href: 'receitas', label: ui.recipes, icon: 'receitas' },
   { href: 'plantacoes', label: ui.crops, icon: 'plantacoes' },
@@ -20,6 +24,7 @@ const nav = [
   { href: 'ferramentas', label: ui.tools, icon: 'ferramentas' },
   { href: 'mina', label: ui.mines, icon: 'mina' },
   { href: 'fazenda', label: ui.farm, icon: 'fazenda' },
+  { href: 'musicas', label: MUSIC_TEXT[lang].nav, icon: 'musicas' },
   { href: 'importar', label: ui.importNav, icon: 'importar' },
   { href: 'save', label: SAVE[lang].nav, icon: 'save' },
   { href: 'dicas', label: TIPS_TEXT[lang].nav, icon: 'dicas' },

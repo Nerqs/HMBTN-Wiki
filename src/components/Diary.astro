@@ -9,7 +9,7 @@ const d = DIARY[lang];
 const ROMANCE = ['new-year', 'goddess', 'spring-thanks', 'fireworks', 'music', 'moon', 'winter-thanks', 'star-night'];
 const EVE = ['goddess', 'star-night', 'dog-race'];
 const data = {
-  lang,
+  lang, itemHref: L(lang, 'itens/ID'),
   seasons: SEASONS.map((s) => seasonName(s, lang)),
   fest: festivals.map((f) => ({ id: f.id, s: SEASONS.indexOf(f.season), d: f.day, name: loc(f.name, lang), place: placeName(f.place, lang), desc: loc(f.desc, lang), romance: ROMANCE.includes(f.id), eve: EVE.includes(f.id), href: L(lang, 'calendario') + '#' + f.id })),
   bday: [...people.map((p) => ({ id: p.id, name: p.name, s: SEASONS.indexOf(p.birthday.season), d: p.birthday.day, href: L(lang, `pessoas/${p.id}`) })),
@@ -85,6 +85,7 @@ import Ico from './Ico.astro';
         <div class="job-add">
           <button type="button" class="chip" data-open="tool"><Ico n="ferramentas" /> {d.addTool}</button>
           <button type="button" class="chip" data-open="crop"><Ico n="plantacoes" /> {d.addCrop}</button>
+          <button type="button" class="chip" data-open="animal"><Ico n="animais" /> {d.addAnimal}</button>
           <button type="button" class="chip" data-open="custom"><Ico n="notas" /> {d.addCustom}</button>
         </div>
         <form class="job-form" id="f-tool" hidden>
@@ -98,6 +99,12 @@ import Ico from './Ico.astro';
           <label>{d.crop} <select name="crop"></select></label>
           <label class="inline"><input type="checkbox" name="house" /> {d.inHouse}</label>
           <div class="tip plan" id="f-crop-plan" aria-live="polite"></div>
+          <div class="row"><button class="btn">{d.save}</button><button type="button" class="btn btn-ghost" data-close>{d.cancel}</button></div>
+        </form>
+        <form class="job-form" id="f-animal" hidden>
+          <label>{d.animalWhat} <select name="what"></select></label>
+          <label>{d.animalName} <input name="label" maxlength="20" /></label>
+          <div class="tip plan" id="f-animal-plan" aria-live="polite"></div>
           <div class="row"><button class="btn">{d.save}</button><button type="button" class="btn btn-ghost" data-close>{d.cancel}</button></div>
         </form>
         <form class="job-form" id="f-custom" hidden>

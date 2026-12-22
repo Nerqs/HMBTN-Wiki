@@ -2,9 +2,13 @@
 // Nada sai do aparelho: o arquivo é lido em pedaços com File.slice e as imagens ficam no IndexedDB.
 // Os formatos e endereços vêm do port do 3DS (3ds/ui_art.c).
 
+import { findSongs } from './song.js';
+
 const ITEM_PICTURES = 0x3c19000;
 const MAP_PACK = 0x3d17400;
 const MAP_SIZE = 0xe800;
+const MUSIC = 0x6e90800;
+const MUSIC_SIZE = 0x54b800;
 
 const u16 = (b, p) => b[p] | (b[p + 1] << 8);
 const u32 = (b, p) => (b[p] | (b[p + 1] << 8) | (b[p + 2] << 16) | (b[p + 3] << 24)) >>> 0;
@@ -217,7 +221,8 @@ async function description(disc, id) {
 
 /**
  * Extrai tudo. faces: { chave: número do retrato }, items: lista de números de itens do jogo.
- * Devolve { chave: Blob } com chaves "face:karen", "item:65", "map:0".
+ * Devolve { chave: Blob } com chaves "face:karen", "item:65", "map:0", e as músicas em "song:1"
+ * ({ data: instrumentos + partitura, seq: onde a partitura começa }).
  */
 export async function extract(file, faces, items, progress = () => {}) {
   const disc = new Disc(file);
@@ -232,5 +237,9 @@ export async function extract(file, faces, items, progress = () => {}) {
   for (let s = 0; s < 4; s++) { const b = await map(disc, s); if (b) out[`map:${s}`] = b; tick(); }
   try { const g = await ground(disc); if (g) out['ground'] = g; } catch {}
   for (const id of items) { try { const d = await description(disc, id); if (d) out[`desc:${id}`] = d; } catch {} }
+  try {
+    const m = await disc.read(MUSIC, MUSIC_SIZE);
+    findSongs(m).forEach((s, i) => { out[`song:${i + 1}`] = { data: m.slice(s.vab, s.end), seq: s.seq - s.vab }; });
+  } catch (e) { console.error(e); }
   return out;
 }

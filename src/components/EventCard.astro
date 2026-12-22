@@ -1,0 +1,23 @@
+---
+// um evento: quando, onde, o que precisa, o que acontece e quem aparece
+import PersonChip from './PersonChip.astro';
+import Ico from './Ico.astro';
+import { EVENTS_TEXT } from '../data/events.js';
+import { placeName, seasonName, dateLabel, L } from '../lib/site.js';
+const { e, lang, except, withId = false } = Astro.props;
+const x = EVENTS_TEXT[lang];
+const [title, when, what, need] = e[lang];
+const who = e.who.filter((p) => p !== except);
+const seen = e.seen && [e.seen[0] && dateLabel(e.seen[0], e.seen[1], lang), e.seen[2]].filter(Boolean).join(', ');
+---
+<div class="card event" id={withId ? e.id : undefined}>
+  <h3>{title} {e.s.map((s) => <span class={`season s-${s}`}>{seasonName(s, lang)}</span>)}{e.final && <span class="pill">💒 {x.final}</span>}</h3>
+  <dl class="facts">
+    <dt>{x.when}</dt><dd>{when}{e.year ? ` · ${x.year} ${e.year}` : ''}</dd>
+    <dt><Ico n="local" /></dt><dd>{placeName(e.place, lang)}</dd>
+    {need && <><dt>{x.need}</dt><dd>{need}</dd></>}
+  </dl>
+  <p>{what}</p>
+  {(who.length > 0 || e.sprites) && <div class="chips">{who.map((p) => <PersonChip id={p} lang={lang} />)}{e.sprites && <a class="chip" href={L(lang, 'fazenda') + '#sprites'}>{x.sprites}</a>}</div>}
+  <p class="muted tip-src">{seen && <>{x.seen(seen)} · </>}<a href={e.src} target="_blank" rel="noopener">{x.source}</a>{e.src2 && <>, <a href={e.src2} target="_blank" rel="noopener">{x.source} 2</a></>}</p>
+</div>

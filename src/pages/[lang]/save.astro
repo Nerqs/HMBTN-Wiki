@@ -162,7 +162,7 @@ const tabs = [['farm', 'fazenda'], ['girls', 'coracao'], ['town', 'pessoas'], ['
       return box;
     }
     const heartsOf = (v, step) => Math.min(10, Math.floor(v / step));
-    const art = (key) => { const a = el('span', 'art art-m'); a.dataset.art = key; a.textContent = '🙂'; return a; };
+    const art = (key) => { const a = el('span', 'art art-m'); a.dataset.art = key; a.textContent = '🧑‍🌾'; return a; };
     const nameInput = (value, onSet, key) => {
       const i = el('input', 'sv-text'); i.maxLength = 8; i.value = value; i.autocomplete = 'off'; i.spellcheck = false;
       i.addEventListener('input', () => {

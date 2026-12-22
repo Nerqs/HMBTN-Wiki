@@ -1,8 +1,8 @@
 {
  "pole": {
-  "pt": "O Greg te dá a vara de pesca melhor depois que você pescar 50 peixes.",
-  "en": "Greg gives you the better fishing pole after you catch 50 fish.",
-  "es": "Greg te da la caña mejor después de pescar 50 peces."
+  "pt": "O Greg te dá a vara melhor quando o lago da sua fazenda chega a 50 peixes. A vara comum também pega os peixes lendários.",
+  "en": "Greg gives you the better pole when your farm pond reaches 50 fish. The normal rod can catch the legendary fish too.",
+  "es": "Greg te da la caña mejor cuando el estanque de tu granja llega a 50 peces. La caña normal también pesca los legendarios."
  },
  "legendary": [
   {

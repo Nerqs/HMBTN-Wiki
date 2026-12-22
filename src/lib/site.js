@@ -9,7 +9,9 @@ import catalog from '../data/catalog.json';
 import recipes from '../data/recipes.json';
 import { t, SEASON_NAME, LANGS } from '../i18n/ui.js';
 import { TOOLS, MINES, FARM } from '../data/guides.js';
+import { MUSIC_TEXT, SONG_NAMES, songName } from '../data/music.js';
 import { MYTHS, TIPS, TIPS_TEXT } from '../data/tips.js';
+import { EVENTS, EVENTS_TEXT } from '../data/events.js';
 import { SAVE } from '../i18n/save.js';
 
 export { people, festivals, crops, berries, fish, places, items, catalog, recipes };
@@ -123,7 +125,7 @@ export function searchDocs(lang) {
       title: itemName(c.id, lang),
       sub: `${seasons} · ${ui.seed} ${c.seed}G${c.price ? ` · ${ui.sellPrice} ${c.price}G` : ''}`,
       text: `${loc(c.note, lang)} ${placeName(c.shop, lang)}`,
-      href: L(lang, 'plantacoes') + `#${c.id}`,
+      href: L(lang, `itens/${c.game}`),
       art: itemArt(c.id),
     });
   }
@@ -142,9 +144,9 @@ export function searchDocs(lang) {
   for (const b of berries) {
     add({
       type: 'berry',
-      title: `Power Berry: ${loc(b.name, lang)}`,
+      title: `${b.mystic ? 'Mystic Berry' : 'Power Berry'}: ${loc(b.name, lang)}`,
       sub: placeName(b.place, lang),
-      text: loc(b.how, lang),
+      text: `${b.mystic ? 'berry mística, baya mística. ' : ''}${loc(b.how, lang)}`,
       href: L(lang, 'power-berries') + `#${b.id}`,
       art: itemArt('power_berry'),
     });
@@ -170,6 +172,12 @@ export function searchDocs(lang) {
   for (const m of [...MYTHS, ...TIPS]) {
     add({ type: 'page', title: m[lang][0], sub: `${tx.title} · ${tx.v[m.verdict]}`, text: m[lang][1], href: L(lang, 'dicas') + `#${m.id}` });
   }
+  const ex = EVENTS_TEXT[lang];
+  for (const e of EVENTS) {
+    const [title, when, what, need] = e[lang];
+    add({ type: 'event', title, sub: [e.who.map((p) => personById(p).name).join(', '), when, e.year ? `${ex.year} ${e.year}` : ''].filter(Boolean).join(' · '), text: `${placeName(e.place, lang)} ${what} ${need || ''}`, href: L(lang, 'eventos') + `#${e.id}` });
+  }
+  add({ type: 'page', title: MUSIC_TEXT[lang].title, sub: MUSIC_TEXT[lang].nav, text: Object.keys(SONG_NAMES).map((n) => songName(n, lang)).join(', '), href: L(lang, 'musicas') });
   add({ type: 'page', title: SAVE[lang].title, sub: SAVE[lang].nav, text: SAVE[lang].intro, href: L(lang, 'save') });
   return docs;
 }
