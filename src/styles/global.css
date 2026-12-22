@@ -404,19 +404,118 @@ h1 .ico-img { width: 1.4em; height: 1.4em; }
 /* lembrete com dois botões: o texto ocupa a linha e os botões descem */
 .job-wrap { flex-wrap: wrap; }
 .job-wrap > :nth-child(2) { flex: 1 1 calc(100% - 50px); }
-/* músicas */
-.song-player { position: sticky; top: 80px; z-index: 2; }
-@media (max-width: 640px) { .song-player { top: 124px; } } /* cabeçalho em duas linhas */
-.song-player p { margin: 4px 0; }
-.song-player p:empty { display: none; }
-.song-player audio { width: 100%; }
-.song-player .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.song-player .chip { cursor: pointer; font: inherit; font-size: .85rem; font-weight: 700; }
-.song-player .chip[aria-pressed='true'] { background: var(--leaf-soft); border-color: var(--leaf); }
-.song-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 12px 0; }
-.song { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px; font: inherit; font-weight: 700; color: inherit; text-align: left; cursor: pointer; }
-.song-n { min-width: 1.6em; color: var(--muted); font-size: .8rem; }
-.song[aria-current] { background: var(--leaf-soft); border-color: var(--leaf); }
+/* músicas: um toca-discos de madeira, as estações e uma estante de discos */
+.music {
+  --disc-0: #c4622d; --disc-1: #4f8a2b; --disc-2: #5b8fc7; --disc-3: #b5527e; --disc-4: #d0951c; --disc-5: #7d68b3;
+  --now: var(--leaf);
+}
+.vinyl {
+  position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(rgba(255, 255, 255, .22), transparent 12% 38%, rgba(255, 255, 255, .22) 50%, transparent 62% 88%, rgba(255, 255, 255, .22)),
+    repeating-radial-gradient(#2b211b 0 2px, #3a2d25 2px 4px);
+  box-shadow: 0 0 0 2px #1d1511, 0 3px 6px rgba(40, 20, 5, .45);
+}
+.vinyl-label {
+  display: grid; place-items: center; width: 46%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--label, var(--leaf)); color: #fff; font-weight: 800; line-height: 1; text-shadow: 0 1px 1px rgba(0, 0, 0, .45);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .45);
+}
+.turntable {
+  position: sticky; top: 80px; z-index: 2; margin: 12px 0 18px; padding: 14px; color: #fff8e6;
+  display: grid; grid-template-columns: 170px 1fr; grid-template-rows: 1fr auto; column-gap: 20px; row-gap: 8px;
+  background: repeating-linear-gradient(92deg, rgba(60, 30, 5, .1) 0 3px, transparent 3px 11px), linear-gradient(#b98149, #8a5627);
+  border: 4px solid var(--wood-dark); border-radius: 18px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), 0 5px 0 #4c2d13, 0 9px 16px rgba(60, 35, 10, .35);
+}
+.deck { position: relative; grid-row: 1 / 3; align-self: center; padding: 8px; border-radius: 14px; background: #6b4220; box-shadow: inset 0 2px 6px rgba(30, 12, 0, .6); }
+.deck .vinyl { --label: var(--now); }
+.deck .vinyl-label { font-size: 1.5rem; }
+.arm {
+  position: absolute; right: 7%; top: 5%; width: 5%; height: 58%; border-radius: 99px;
+  background: linear-gradient(90deg, #f7ecc9, #b9a678); box-shadow: 0 2px 4px rgba(0, 0, 0, .5);
+  transform: rotate(-4deg); transform-origin: 50% 6%; transition: transform .5s;
+}
+.arm::before { content: ''; position: absolute; left: 50%; top: -4%; width: 260%; aspect-ratio: 1; border-radius: 50%; transform: translateX(-50%); background: #d9b45a; box-shadow: inset 0 0 0 2px #9a7428; }
+.arm::after { content: ''; position: absolute; left: 50%; bottom: -4%; width: 200%; height: 16%; border-radius: 3px; transform: translateX(-50%); background: #d9b45a; }
+.playing .arm { transform: rotate(20deg); }
+.note { position: absolute; right: 12%; top: 10%; font-size: 1.5rem; color: #fff3c4; text-shadow: 0 1px 2px #4c2d13; opacity: 0; pointer-events: none; }
+.deck-info { min-width: 0; align-self: center; }
+.deck-info strong { display: block; font-size: 1.35rem; line-height: 1.2; text-shadow: 0 2px 0 var(--wood-dark); }
+.deck-info p { margin: 2px 0 8px; min-height: 1.5em; font-size: .9rem; color: #fdeac0; }
+.seek { display: flex; align-items: center; gap: 8px; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.turntable input[type='range'] { appearance: none; min-width: 0; height: 24px; margin: 0; background: none; cursor: pointer; }
+.turntable input[type='range']:disabled { cursor: default; }
+.seek input { flex: 1; }
+.turntable input::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(#f6d36b, #f6d36b) 0 / var(--at, 0%) 100% no-repeat #5a3617; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .4); }
+.turntable input::-moz-range-track { height: 8px; border-radius: 99px; background: #5a3617; }
+.turntable input::-moz-range-progress { height: 8px; border-radius: 99px; background: #f6d36b; }
+.turntable input::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -5px; border-radius: 50%; background: var(--paper); border: 3px solid var(--wood-dark); }
+.turntable input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 3px solid var(--wood-dark); }
+.knobs { display: flex; align-items: center; gap: 10px; }
+.knob {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%; cursor: pointer;
+  background: linear-gradient(var(--paper), #ecd498); color: var(--wood-dark); border: 3px solid var(--wood-dark); box-shadow: 0 3px 0 #4c2d13;
+}
+.knob:active { transform: translateY(2px); box-shadow: 0 1px 0 #4c2d13; }
+.knob svg, .volume svg { width: 20px; height: 20px; fill: currentColor; }
+.knob-play { width: 56px; height: 56px; background: linear-gradient(#8cc152, #4f8a2b); color: #fff; }
+.knob-play svg { width: 26px; height: 26px; }
+.knob[aria-pressed='true'] { background: #f6d36b; }
+.i-pause, .playing .i-play { display: none; }
+.playing .i-pause { display: inline; }
+.volume { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.volume input { width: 96px; }
+.volume input::-webkit-slider-runnable-track { background: #5a3617; }
+.music-h { display: inline-block; margin: 0 0 8px; padding: 4px 14px; border-radius: 10px; background: linear-gradient(#b07a43, #8a5627); color: #fff8e6; border: 3px solid var(--wood-dark); text-shadow: 0 1px 0 var(--wood-dark); }
+.song { font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
+.season-songs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+.season-song {
+  position: relative; overflow: hidden; display: grid; justify-items: center; gap: 2px; padding: 12px 8px 10px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, .55), transparent 60%), color-mix(in srgb, var(--s) 88%, #40200a);
+  border: 3px solid var(--wood-dark); border-radius: var(--radius); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .4), 0 3px 0 var(--wood-dark);
+}
+.season-pic { font-size: 2.6rem; line-height: 1.2; text-shadow: none; }
+.shelf {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); overflow: hidden;
+  border: 4px solid var(--wood-dark); border-radius: 14px; background: #7b4d26; box-shadow: 0 4px 0 #4c2d13;
+}
+/* cada fileira tem a sua tábua embaixo */
+.record {
+  display: grid; justify-items: center; align-content: start; gap: 8px; padding: 14px 8px 20px; border: 0; color: #fff3d6; font-size: .88rem; line-height: 1.2;
+  background: linear-gradient(transparent calc(100% - 11px), #4c2d13 0 calc(100% - 10px), #c99559 0 calc(100% - 3px), #6b4220 0), linear-gradient(#5d3819, #7f5029);
+}
+.record .vinyl { width: 100%; max-width: 76px; transition: transform .15s; }
+.record:hover .vinyl { transform: translateY(-4px); }
+.song[aria-current] { color: #ffe48a; }
+.record[aria-current] .vinyl { box-shadow: 0 0 0 3px #f6d36b, 0 0 14px 3px rgba(246, 211, 107, .7); }
+.season-song[aria-current] { color: #fff; outline: 4px solid #f6d36b; outline-offset: 1px; }
+.song:focus-visible, .turntable :focus-visible { outline: 3px solid #f6d36b; outline-offset: 2px; }
+.record:focus-visible { outline-offset: -4px; }
+@media (max-width: 640px) {
+  .turntable { top: 124px; grid-template-columns: 96px 1fr; column-gap: 12px; padding: 10px; } /* cabeçalho em duas linhas */
+  .deck { grid-row: 1; padding: 5px; }
+  .deck .vinyl-label { font-size: 1.05rem; }
+  .deck-info strong { font-size: 1.1rem; }
+  .deck-info p { margin: 0 0 2px; font-size: .82rem; }
+  .knobs { grid-column: 1 / -1; justify-content: center; gap: 16px; }
+  .knob { width: 40px; height: 40px; }
+  .knob-play { width: 48px; height: 48px; }
+  .volume { display: none; } /* no celular, os botões do aparelho */
+  .season-songs { grid-template-columns: repeat(2, 1fr); }
+  .shelf { grid-template-columns: repeat(4, 1fr); }
+  .record { padding: 12px 4px 18px; font-size: .78rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .deck .vinyl, .record[aria-current] .vinyl-label { animation: spin 3s linear infinite paused; }
+  .playing .deck .vinyl, .playing .record[aria-current] .vinyl-label { animation-play-state: running; }
+  .playing .note { animation: note 3s ease-out infinite; }
+  .note:nth-of-type(4) { animation-delay: 1s !important; }
+  .note:nth-of-type(5) { animation-delay: 2s !important; }
+  .playing .season-song[aria-current] .season-pic { animation: sway 1.6s ease-in-out infinite alternate; }
+}
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes note { 0% { opacity: 0; translate: 0 0; } 20% { opacity: 1; } 100% { opacity: 0; translate: 26px -52px; rotate: 22deg; } }
+@keyframes sway { from { rotate: -10deg; } to { rotate: 10deg; } }
 .ico-emoji { line-height: 1; text-align: center; font-size: 1.1em; }
 .ico-emoji.ico-s { font-size: 1.2em; }
 .ico-emoji.ico-nav { font-size: 24px; }
