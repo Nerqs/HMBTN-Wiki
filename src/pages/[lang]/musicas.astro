@@ -39,7 +39,7 @@ const name = (n) => songName(n, lang) || x.song(n);
     </section>
     <h2 class="music-h">{x.seasons}</h2>
     <div class="season-songs">
-      {Object.entries(SEASON_SONGS).map(([n, [season, emoji]]) => <button type="button" class={`song season-song s-${season}`} data-song={n} data-name={name(n)} data-of={x.of(n)} data-no-icons><span class="season-pic" aria-hidden="true">{emoji}</span><span>{name(n)}</span></button>)}
+      {Object.entries(SEASON_SONGS).map(([n, [season, icon]]) => <button type="button" class={`song season-song s-${season}`} data-song={n} data-name={name(n)} data-of={x.of(n)}><Ico n={icon} size="season" /><span>{name(n)}</span></button>)}
     </div>
     <h2 class="music-h">{x.others}</h2>
     <div class="shelf">

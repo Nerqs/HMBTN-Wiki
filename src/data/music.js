@@ -6,8 +6,8 @@ export const SONG_NAMES = {
   3: ['Outono', 'Fall', 'Otoño'],
   4: ['Inverno', 'Winter', 'Invierno'],
 };
-// as das estações ganham um cartão com a cor e o enfeite da estação
-export const SEASON_SONGS = { 1: ['spring', '🌸'], 2: ['summer', '☀️'], 3: ['fall', '🍂'], 4: ['winter', '❄️'] };
+// as das estações ganham um cartão com a cor e o ícone da estação
+export const SEASON_SONGS = { 1: ['spring', 'primavera'], 2: ['summer', 'verao'], 3: ['fall', 'outono'], 4: ['winter', 'inverno'] };
 export const songName = (n, lang) => SONG_NAMES[n]?.[{ pt: 0, en: 1, es: 2 }[lang]];
 export const MUSIC_TEXT = {
   pt: {

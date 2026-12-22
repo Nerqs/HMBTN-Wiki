@@ -11,7 +11,7 @@ const KEY = 'diary';
 const ANIMAL = {
   egg: { days: 3, next: 'chick', icon: '🥚' }, chick: { days: 7, icon: '🐤' },
   cow: { days: 20, next: 'calf', icon: '🐄' }, calf: { days: 28, icon: '🐮' },
-  sheep: { days: 20, next: 'lamb', icon: '🐑' }, lamb: { days: 14, icon: '🐑' },
+  sheep: { days: 20, next: 'lamb', icon: '🐑' }, lamb: { days: 14, icon: '🐏' },
 };
 
 // dia absoluto n: 0 = 1 de primavera do ano 1 (um domingo no jogo)
