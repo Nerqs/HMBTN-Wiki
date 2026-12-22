@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { t, LANGS, LANG_LABEL, LANG_HTML } from '../i18n/ui.js';
 import { L, url } from '../lib/site.js';
+import { EVENTS_TEXT } from '../data/events.js';
 import { SAVE } from '../i18n/save.js';
 import { TIPS_TEXT } from '../data/tips.js';
 
@@ -12,6 +13,7 @@ const nav = [
   { href: '', label: ui.home, icon: 'diario' },
   { href: 'calendario', label: ui.calendar, icon: 'calendario' },
   { href: 'pessoas', label: ui.people, icon: 'pessoas' },
+  { href: 'eventos', label: EVENTS_TEXT[lang].nav, icon: 'hoje' },
   { href: 'itens', label: ui.items, icon: 'itens' },
   { href: 'receitas', label: ui.recipes, icon: 'receitas' },
   { href: 'plantacoes', label: ui.crops, icon: 'plantacoes' },

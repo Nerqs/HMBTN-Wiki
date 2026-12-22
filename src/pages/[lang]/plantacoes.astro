@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
 import { t } from '../../i18n/ui.js';
-import { crops, loc, itemName, itemArt, placeName, seasonName, langPaths } from '../../lib/site.js';
+import { crops, loc, itemName, itemArt, placeName, seasonName, L, langPaths } from '../../lib/site.js';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params;
 const ui = t(lang);
@@ -18,10 +18,10 @@ import Ico from '../../components/Ico.astro';
   </div>
   <div class="list" style="margin-top:12px">
     {crops.map((c) => (
-      <div class="card crop" id={c.id} data-seasons={c.season.join(' ')}>
-        <h3><Art k={itemArt(c.id)} fallback="🌱" size="m" /> {itemName(c.id, lang)} {c.season.map((s) => <span class={`season s-${s}`}>{label(s)}</span>)}</h3>
+      <div class="card crop card-link" id={c.id} data-seasons={c.season.join(' ')}>
+        <h3><Art k={itemArt(c.id)} fallback="🌱" size="m" /> <a class="stretch" href={L(lang, `itens/${c.game}`)}>{itemName(c.id, lang)}</a> {c.season.map((s) => <span class={`season s-${s}`}>{label(s)}</span>)}</h3>
         <dl class="facts">
-          <dt>{ui.seed}</dt><dd>{c.seed}G · {placeName(c.shop, lang)}</dd>
+          <dt>{ui.seed}</dt><dd><a href={L(lang, `itens/${c.seedGame}`)}>{c.seed}G</a> · {placeName(c.shop, lang)}</dd>
           <dt>{ui.daysToHarvest}</dt><dd>{c.days}</dd>
           <dt>{ui.regrows}</dt><dd>{c.regrow ? `${ui.every} ${c.regrow} ${ui.days}` : ui.no}</dd>
           {c.price && <><dt>{ui.sellPrice}</dt><dd>{c.price}G</dd></>}

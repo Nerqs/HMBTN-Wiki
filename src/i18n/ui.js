@@ -103,7 +103,7 @@ const ui = {
     sources: 'Fontes dos dados',
     allYear: 'Ano todo',
     hothouse: 'Só na estufa',
-    types: { item: 'Item', recipe: 'Receita', person: 'Pessoa', festival: 'Festival', crop: 'Plantação', berry: 'Power Berry', fish: 'Peixe', page: 'Página' },
+    types: { item: 'Item', recipe: 'Receita', person: 'Pessoa', festival: 'Festival', crop: 'Plantação', berry: 'Power Berry', fish: 'Peixe', event: 'Evento', page: 'Página' },
   },
   en: {
     items: 'Items',
@@ -202,7 +202,7 @@ const ui = {
     sources: 'Data sources',
     allYear: 'All year',
     hothouse: 'Greenhouse only',
-    types: { item: 'Item', recipe: 'Recipe', person: 'Person', festival: 'Festival', crop: 'Crop', berry: 'Power Berry', fish: 'Fish', page: 'Page' },
+    types: { item: 'Item', recipe: 'Recipe', person: 'Person', festival: 'Festival', crop: 'Crop', berry: 'Power Berry', fish: 'Fish', event: 'Event', page: 'Page' },
   },
   es: {
     items: 'Objetos',
@@ -301,7 +301,7 @@ const ui = {
     sources: 'Fuentes de datos',
     allYear: 'Todo el año',
     hothouse: 'Solo en invernadero',
-    types: { item: 'Objeto', recipe: 'Receta', person: 'Persona', festival: 'Festival', crop: 'Cultivo', berry: 'Power Berry', fish: 'Pez', page: 'Página' },
+    types: { item: 'Objeto', recipe: 'Receta', person: 'Persona', festival: 'Festival', crop: 'Cultivo', berry: 'Power Berry', fish: 'Pez', event: 'Evento', page: 'Página' },
   },
 };
 

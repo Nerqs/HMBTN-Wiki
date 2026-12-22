@@ -392,3 +392,15 @@ h1 .ico-img { width: 1.4em; height: 1.4em; }
 .item-sec { margin: 14px 0; }
 .item-sec h3 { margin-top: 4px; }
 .item-sec > h2:first-child { margin-top: 0; }
+
+/* cartão inteiro clicável; outros links dentro dele ficam por cima */
+.card-link { position: relative; }
+.card-link .stretch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.card-link .facts a { position: relative; z-index: 1; }
+.event h3 { margin-top: 0; }
+.event p { margin: .6em 0; }
+.couple { margin-bottom: 10px; }
+.job-link { font-weight: 700; }
+/* lembrete com dois botões: o texto ocupa a linha e os botões descem */
+.job-wrap { flex-wrap: wrap; }
+.job-wrap > :nth-child(2) { flex: 1 1 calc(100% - 50px); }
