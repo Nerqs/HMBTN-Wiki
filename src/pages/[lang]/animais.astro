@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ico from '../../components/Ico.astro';
+import { ANIMALS, SOURCES } from '../../data/animals.js';
+import { langPaths } from '../../lib/site.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params;
+const x = ANIMALS[lang];
+const tone = (c) => (/^\+/.test(c) ? 'up' : /^−/.test(c) ? 'down' : undefined);
+---
+<Base lang={lang} title={x.title} path="animais">
+  <h1><Ico n="animais" /> {x.title}</h1>
+  <div class="card">
+    <h2 style="margin-top:0"><Ico n="dica" /> {x.summary}</h2>
+    <ul class="care">{x.quick.map((q) => <li>{q}</li>)}</ul>
+    <p class="small muted" style="margin:.6em 0 0">{x.intro}</p>
+  </div>
+  <div class="chips" style="margin-top:12px">
+    {x.sections.map((s) => <a class="chip" href={`#${s.id}`}><Ico n={s.icon} size="s" />{s.title}</a>)}
+  </div>
+  {x.sections.map((s) => (
+    <section>
+      <h2 id={s.id}><Ico n={s.icon} /> {s.title}</h2>
+      <div class="card">
+        {s.p?.map((p) => <p class="care-p">{p}</p>)}
+        {s.table && (
+          <div class="care-scroll">
+            <table class="care-table">
+              <thead><tr>{s.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+              <tbody>
+                {s.table.rows.map(([first, ...rest]) => (
+                  <tr><th scope="row">{first}</th>{rest.map((c) => <td class={tone(c)}>{c}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {s.note && <p class="small muted care-p">{s.note}</p>}
+        {s.list && <ul class="care">{s.list.map((a) => <li>{a}</li>)}</ul>}
+      </div>
+    </section>
+  ))}
+  <p class="foot">{x.sources} {SOURCES.map(([name, href], i) => <>{i > 0 && ', '}<a href={href} rel="noopener">{name}</a></>)}.</p>
+</Base>

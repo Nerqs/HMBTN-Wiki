@@ -537,3 +537,13 @@ h1 .ico-img { width: 1.4em; height: 1.4em; }
 @keyframes spin { to { rotate: 360deg; } }
 @keyframes note { 0% { opacity: 0; translate: 0 0; } 20% { opacity: 1; } 100% { opacity: 0; translate: 26px -52px; rotate: 22deg; } }
 @keyframes sway { from { rotate: -10deg; } to { rotate: 10deg; } }
+
+/* guia de cuidados dos animais */
+.care { margin: 0; padding-left: 1.2em; }
+.care li + li { margin-top: .35em; }
+.care-p { margin: 0 0 .6em; }
+.care-scroll { overflow-x: auto; margin-bottom: .7em; }
+.care-scroll:last-child { margin-bottom: 0; }
+.care-table th[scope=row] { font-weight: 600; }
+.care-table .up { color: var(--leaf-dark); font-weight: 700; }
+.care-table .down { color: #a3301f; font-weight: 700; }
