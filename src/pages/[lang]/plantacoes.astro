@@ -2,16 +2,22 @@
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
 import { t } from '../../i18n/ui.js';
+import { DIARY } from '../../i18n/diary.js';
 import { crops, loc, itemName, itemArt, placeName, seasonName, L, langPaths } from '../../lib/site.js';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params;
 const ui = t(lang);
+const d = DIARY[lang];
 const groups = ['spring', 'summer', 'fall', 'hothouse'];
 const label = (s) => (s === 'hothouse' ? ui.hothouse : seasonName(s, lang));
 import Ico from '../../components/Ico.astro';
 ---
 <Base lang={lang} title={ui.crops} path="plantacoes">
   <h1><Ico n="plantacoes" /> {ui.crops}</h1>
+  <div class="card" style="margin-bottom:14px">
+    <h2 style="margin-top:0"><Ico n="loja" /> {d.sellersTitle}</h2>
+    {['supermarket', 'won_shop'].map((x) => <p style="margin:.3em 0"><strong>{placeName(x, lang)}</strong>: {d.sellerInfo[x]}</p>)}
+  </div>
   <div class="tabs" role="toolbar">
     <button aria-pressed="true" data-season="all">{ui.seeAll}</button>
     {groups.map((s) => <button class={`s-${s}`} data-season={s} aria-pressed="false">{label(s)}</button>)}

@@ -11,7 +11,7 @@ const EVE = ['goddess', 'star-night', 'dog-race'];
 const data = {
   lang, itemHref: L(lang, 'itens/ID'),
   seasons: SEASONS.map((s) => seasonName(s, lang)),
-  fest: festivals.map((f) => ({ id: f.id, s: SEASONS.indexOf(f.season), d: f.day, name: loc(f.name, lang), place: placeName(f.place, lang), desc: loc(f.desc, lang), romance: ROMANCE.includes(f.id), eve: EVE.includes(f.id), href: L(lang, 'calendario') + '#' + f.id })),
+  fest: festivals.map((f) => ({ id: f.id, s: SEASONS.indexOf(f.season), d: f.day, name: loc(f.name, lang), place: placeName(f.place, lang), desc: loc(f.desc, lang), shut: !!f.shut, romance: ROMANCE.includes(f.id), eve: EVE.includes(f.id), href: L(lang, 'calendario') + '#' + f.id })),
   bday: [...people.map((p) => ({ id: p.id, name: p.name, s: SEASONS.indexOf(p.birthday.season), d: p.birthday.day, href: L(lang, `pessoas/${p.id}`) })),
     ...FARM.sprites.map((x) => ({ id: x.id, name: x.name, s: SEASONS.indexOf(x.s), d: x.d, href: L(lang, 'fazenda') + '#sprites' }))],
   girls: people.filter((p) => p.group === 'bachelorette').map((p) => ({
@@ -24,10 +24,10 @@ const data = {
     0: ['supermarket', 'poultry_farm', 'gotz_house'], 1: ['yodel_ranch', 'library'], 2: ['supermarket'],
     3: ['clinic'], 4: ['blacksmith'], 5: [], 6: ['winery'],
   },
-  places: Object.fromEntries(['supermarket', 'poultry_farm', 'gotz_house', 'yodel_ranch', 'library', 'clinic', 'blacksmith', 'winery', 'kai_house'].map((x) => [x, placeName(x, lang)])),
+  places: Object.fromEntries(['supermarket', 'poultry_farm', 'gotz_house', 'yodel_ranch', 'library', 'clinic', 'blacksmith', 'winery', 'kai_house', 'won_shop'].map((x) => [x, placeName(x, lang)])),
   tools: [1, 6, 11, 16, 21].map((base) => ({ base, names: [0, 1, 2, 3, 4].map((k) => catName(base + k, lang)) })),
   ores: [124, 123, 122, 96].map((i) => catName(i, lang)),
-  crops: crops.map((c) => ({ id: c.id, name: itemName(c.id, lang), days: c.days, regrow: c.regrow, price: c.price, seed: c.seed, seasons: c.season.map((s) => SEASONS.indexOf(s)), art: c.game ? `item:${c.game}` : null })),
+  crops: crops.map((c) => ({ id: c.id, name: itemName(c.id, lang), days: c.days, regrow: c.regrow, price: c.price, seed: c.seed, shop: c.shop, game: c.game, dry: !!c.dry, luck: c.luck, locked: !!c.locked, note: c.locked ? loc(c.note, lang) : null, seasons: c.season.map((s) => SEASONS.indexOf(s)), art: c.game ? `item:${c.game}` : null })),
 };
 import Ico from './Ico.astro';
 ---
@@ -60,6 +60,12 @@ import Ico from './Ico.astro';
     </details>
   </div>
 
+  <section class="card turn" id="dy-turn" role="status" hidden></section>
+  <details class="card best" id="dy-best">
+    <summary><Ico n="plantacoes" /> <strong id="dy-best-title"></strong></summary>
+    <div id="dy-best-body" class="list"></div>
+  </details>
+
   <div class="diary-cols">
     <div class="col">
       <section class="card">
@@ -77,6 +83,7 @@ import Ico from './Ico.astro';
         <h2>✨ {d.happens}</h2>
         <div id="dy-events" class="list"></div>
         <p class="closed" id="dy-closed"></p>
+        <p class="sellers" id="dy-shops"></p>
       </section>
 
       <section class="card">
@@ -97,6 +104,8 @@ import Ico from './Ico.astro';
         </form>
         <form class="job-form" id="f-crop" hidden>
           <label>{d.crop} <select name="crop"></select></label>
+          <label>{d.mode} <select name="mode">{Object.entries(d.modes).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+          <label id="f-crop-day" hidden><span id="f-crop-day-label">{d.dayPlanted}</span> <select name="day"></select></label>
           <label class="inline"><input type="checkbox" name="house" /> {d.inHouse}</label>
           <div class="tip plan" id="f-crop-plan" aria-live="polite"></div>
           <div class="row"><button class="btn">{d.save}</button><button type="button" class="btn btn-ghost" data-close>{d.cancel}</button></div>

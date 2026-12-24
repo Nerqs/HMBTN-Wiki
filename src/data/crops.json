@@ -32,7 +32,7 @@
   ],
   "seed": 200,
   "days": 9,
-  "regrow": 4,
+  "regrow": 6,
   "price": 60,
   "shop": "supermarket",
   "game": 67,
@@ -58,7 +58,7 @@
   ],
   "seed": 150,
   "days": 8,
-  "regrow": 2,
+  "regrow": 6,
   "price": 30,
   "shop": "supermarket",
   "note": {
@@ -67,7 +67,8 @@
    "es": "Se desbloquea tras enviar 100 de cada: nabo, patata, pepino y repollo."
   },
   "game": 68,
-  "seedGame": 37
+  "seedGame": 37,
+  "locked": true
  },
  {
   "id": "moondrop",
@@ -93,10 +94,10 @@
    "spring"
   ],
   "seed": 500,
-  "days": 13,
+  "days": 12,
   "regrow": null,
   "price": null,
-  "shop": "supermarket",
+  "shop": "won_shop",
   "game": 85,
   "seedGame": 52
  },
@@ -107,7 +108,7 @@
   ],
   "seed": 200,
   "days": 9,
-  "regrow": 3,
+  "regrow": 4,
   "price": 60,
   "shop": "supermarket",
   "game": 70,
@@ -120,7 +121,7 @@
   ],
   "seed": 300,
   "days": 14,
-  "regrow": 3,
+  "regrow": 4,
   "price": 100,
   "shop": "supermarket",
   "game": 71,
@@ -132,7 +133,7 @@
    "summer"
   ],
   "seed": 150,
-  "days": 7,
+  "days": 8,
   "regrow": null,
   "price": 80,
   "shop": "supermarket",
@@ -146,7 +147,7 @@
   ],
   "seed": 1000,
   "days": 20,
-  "regrow": 5,
+  "regrow": 6,
   "price": 500,
   "shop": "won_shop",
   "game": 74,
@@ -168,7 +169,8 @@
    "es": "Se desbloquea tras enviar 100 de cada: tomate, maíz, cebolla y piña."
   },
   "game": 73,
-  "seedGame": 42
+  "seedGame": 42,
+  "locked": true
  },
  {
   "id": "pink_cat",
@@ -190,7 +192,7 @@
   ],
   "seed": 120,
   "days": 9,
-  "regrow": 3,
+  "regrow": 4,
   "price": 80,
   "shop": "supermarket",
   "game": 75,
@@ -228,8 +230,8 @@
    "fall"
   ],
   "seed": 150,
-  "days": 8,
-  "regrow": null,
+  "days": 7,
+  "regrow": 3,
   "price": 40,
   "shop": "won_shop",
   "game": 79,
@@ -251,7 +253,8 @@
    "es": "Se desbloquea tras enviar 100 de cada: berenjena, zanahoria, batata y pimiento."
   },
   "game": 78,
-  "seedGame": 47
+  "seedGame": 47,
+  "locked": true
  },
  {
   "id": "magic_red",
@@ -264,12 +267,13 @@
   "price": 200,
   "shop": "won_shop",
   "note": {
-   "pt": "Nasce azul; 1 em 16 vira vermelha, a única flor que pode ser vendida (200G).",
-   "en": "Grows blue; 1 in 16 turns red, the only flower you can sell (200G).",
-   "es": "Nace azul; 1 de cada 16 sale roja, la única flor que se puede vender (200G)."
+   "pt": "Nasce azul; 1 em 25 vira vermelha, a única flor que pode ser vendida (200G).",
+   "en": "Grows blue; 1 in 25 turns red, the only flower you can sell (200G).",
+   "es": "Nace azul; 1 de cada 25 sale roja, la única flor que se puede vender (200G)."
   },
   "game": 83,
-  "seedGame": 51
+  "seedGame": 51,
+  "luck": 25
  },
  {
   "id": "grass",
@@ -279,8 +283,8 @@
    "fall"
   ],
   "seed": 500,
-  "days": 12,
-  "regrow": 10,
+  "days": 11,
+  "regrow": 9,
   "price": null,
   "shop": "supermarket",
   "note": {
@@ -289,7 +293,8 @@
    "es": "No hace falta regar. Córtalo con la hoz para llenar el silo para vacas y ovejas."
   },
   "game": 80,
-  "seedGame": 54
+  "seedGame": 54,
+  "dry": true
  },
  {
   "id": "orange_cup",
@@ -297,7 +302,7 @@
    "hothouse"
   ],
   "seed": 1000,
-  "days": 9,
+  "days": 8,
   "regrow": null,
   "price": null,
   "shop": "won_shop",
