@@ -1,8 +1,8 @@
 // Diário do jogo: tudo fica guardado neste aparelho (localStorage).
 import { DIARY } from '../i18n/diary.js';
 import { paintArt } from './art-client.js';
+import { YEAR, TILES, SELLERS, parts, make, seasonOf, isOpen, nextOpen, lastOpen, harvests, outlook, endOf, bestPlans } from './farm.js';
 
-const YEAR = 120; // 4 estações de 30 dias
 const COST = [1000, 2000, 3000, 5000];
 const KEY = 'diary';
 // dias até nascer ou crescer, e o que vem depois. Lidos nos contadores que o jogo soma a cada noite
@@ -13,10 +13,6 @@ const ANIMAL = {
   cow: { days: 20, next: 'calf', icon: '🐄' }, calf: { days: 28, icon: '🐮' },
   sheep: { days: 20, next: 'lamb', icon: '🐑' }, lamb: { days: 14, icon: '🐏' },
 };
-
-// dia absoluto n: 0 = 1 de primavera do ano 1 (um domingo no jogo)
-const parts = (n) => ({ y: Math.floor(n / YEAR) + 1, s: Math.floor((n % YEAR) / 30), d: (n % 30) + 1, wd: n % 7 });
-const make = (y, s, d) => (y - 1) * YEAR + s * 30 + (d - 1);
 
 function load() {
   try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
@@ -35,6 +31,17 @@ export function initDiary() {
   if (!localStorage.getItem(KEY)) {
     try { const old = JSON.parse(localStorage.getItem('today')); if (old) st.now = make(1, ['spring', 'summer', 'fall', 'winter'].indexOf(old.s), old.d); } catch {}
   }
+  // plantações anotadas antes de 24/12/2026 não guardavam a planta, só o nome e o desenho, e usavam dias de outro guia
+  const cropOf = (j) => D.crops.find((c) => c.id === j.crop);
+  st.jobs = st.jobs.filter((j) => {
+    if (j.kind !== 'crop' || j.crop) return true;
+    const c = D.crops.find((x) => x.art === j.art) || D.crops.find((x) => x.name === j.name);
+    if (!c) return false;
+    if (Math.abs(j.ready - j.from - c.days) <= 1) j.ready = j.from + c.days;
+    j.crop = c.id;
+    delete j.dies; delete j.last; delete j.regrow;
+    return true;
+  });
   let view = st.now;
   const save = () => localStorage.setItem(KEY, JSON.stringify(st));
 
@@ -48,8 +55,10 @@ export function initDiary() {
   }
   bdays();
   const bdayOn = (s, d) => BD.filter((b) => b.s === s && b.d === d);
-  const isHoliday = (n) => { const p = parts(n); return festOn(p.s, p.d).length > 0; };
+  // nem todo festival fecha as lojas (Ação de Graças, lua cheia e fim de ano não fecham)
+  const isHoliday = (n) => { const p = parts(n); return festOn(p.s, p.d).some((f) => f.shut); };
   const label = (n) => { const p = parts(n); return D.lang === 'en' ? `${D.seasons[p.s]} ${p.d}` : `${p.d} ${D.lang === 'es' ? 'de' : 'de'} ${D.seasons[p.s].toLowerCase()}`; };
+  const dayName = (n) => `${label(n)} (${T.weekdays[parts(n).wd].toLowerCase()})`;
   const when = (n) => { const k = n - st.now; return k >= 0 && k <= 7 ? `${T.inDays(k)} (${T.weekdays[parts(n).wd].toLowerCase()})` : label(n); };
 
   // dias bons para corações do par escolhido, a partir de n
@@ -98,51 +107,116 @@ export function initDiary() {
     for (const b of bdayOn(q.s, q.d)) add('🎂', `face:${b.id}`, `${T.tomorrow}: ${T.legend.birthday} ${b.name}`, null, b.href, 'ev-soon');
     if (!box.children.length) box.append(el('p', 'muted', T.nothing));
     const closed = $('dy-closed');
-    if (festOn(p.s, p.d).length) closed.textContent = '🔒 ' + T.festivalClosed;
+    if (isHoliday(view)) closed.textContent = '🔒 ' + T.festivalClosed;
     else {
       const list = [...D.closed[p.wd]];
       if (p.wd === 1 && p.s === 1) list.push('kai_house');
       closed.textContent = list.length ? `🔒 ${T.closed}: ${list.map((x) => D.places[x]).join(', ')}` : '';
     }
+    sellers();
+  }
+
+  // ---------- quem vende sementes hoje ----------
+  function sellers() {
+    $('dy-shops').replaceChildren(el('strong', null, `🛒 ${T.seedsToday}`), ...Object.keys(SELLERS).map((shop) => {
+      const open = isOpen(shop, view, isHoliday);
+      const li = el('span', 'seller' + (open ? ' seller-on' : ''));
+      const back = nextOpen(shop, view, isHoliday);
+      li.append(el('b', null, D.places[shop]), ' ', open ? T.sellerOpen[shop] : view < SELLERS[shop].from ? T.sellerArrives(label(back)) : T.sellerClosed(dayName(back)));
+      return li;
+    }));
+  }
+
+  // ---------- o que plantar na estação ----------
+  let bestAll = false, bestView = null;
+  const list = (days) => T.join(days.map((n) => parts(n).d));
+  function best() {
+    const box = $('dy-best'), p = parts(view), season = D.seasons[p.s];
+    if (bestView !== view) { box.open = p.d === 1; bestView = view; bestAll = false; }
+    box.classList.toggle('best-hot', p.d === 1);
+    $('dy-best-title').textContent = T.bestTitle(season.toLowerCase());
+    const body = $('dy-best-body');
+    if (p.s === 3) { body.replaceChildren(el('p', null, T.bestWinter)); return; }
+    const plans = bestPlans(D.crops, view, isHoliday);
+    if (!plans.length) { body.replaceChildren(el('p', null, T.bestLate)); return; }
+    const rows = plans.slice(0, bestAll ? plans.length : 3).map(({ c, plants, picks, early, cost, profit }) => {
+      const row = el('div', 'job best-row');
+      const ic = el('span', 'art art-m', '🌱'); if (c.art) ic.dataset.art = c.art;
+      const tx = el('span', 'ev-text');
+      const a = el('a', 'job-link', c.name); a.href = D.itemHref.replace('ID', c.game);
+      const top = el('span', 'best-top'); top.append(a, el('b', 'best-gain', T.gain(profit)));
+      const first = parts(plants[0]).d, last = parts(picks.at(-1)).d;
+      tx.append(top,
+        el('small', null, c.regrow
+          ? picks.length > 1 ? T.bestRegrow(first, parts(picks[0]).d, c.regrow, picks.length, last) : T.bestOnce(first, last)
+          : plants.length > 1 ? T.bestAgain(first, c.days, list(plants.slice(1)), picks.length, last) : T.bestOnce(first, last)),
+        el('small', 'muted', T.bestCost(D.places[c.shop], plants.length, cost)));
+      if (early.length) tx.append(el('small', 'warn', T.bestEarly(D.places[c.shop], early.map((e) => [parts(e.n).d, parts(e.by).d]))));
+      if (c.locked) tx.append(el('small', 'muted', `🔒 ${c.note}`));
+      row.append(ic, tx);
+      if (view === st.now) {
+        const b = el('button', 'chip', T.planted); b.type = 'button';
+        b.addEventListener('click', () => { openCrop(c.id); forms.crop.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+        row.append(b);
+      }
+      return row;
+    });
+    body.replaceChildren(...rows);
+    if (plans.length > 3) {
+      const more = el('button', 'link', bestAll ? T.bestLess : T.bestMore(plans.length)); more.type = 'button';
+      more.addEventListener('click', () => { bestAll = !bestAll; best(); });
+      body.append(more);
+    }
+    body.append(el('p', 'muted small', T.bestNote));
+    paintArt(body);
+  }
+
+  // ---------- virada de estação ----------
+  function turn() {
+    const box = $('dy-turn'), now = seasonOf(st.now);
+    const old = st.jobs.filter((j) => j.kind === 'crop' && !j.house && st.now > endOf(cropOf(j), j.from) && j.kept !== now);
+    box.hidden = !old.length;
+    if (!old.length) return;
+    const names = old.map((j) => cropOf(j).name);
+    const yes = el('button', 'btn', T.turnRemove); yes.type = 'button';
+    yes.addEventListener('click', () => { st.jobs = st.jobs.filter((j) => !old.includes(j)); save(); draw(); });
+    const no = el('button', 'btn btn-ghost', T.turnKeep); no.type = 'button';
+    no.addEventListener('click', () => { old.forEach((j) => { j.kept = now; }); save(); draw(); });
+    const row = el('div', 'row'); row.append(yes, no);
+    box.replaceChildren(el('h2', null, `🌱 ${T.turnTitle(D.seasons[parts(st.now).s].toLowerCase())}`), el('p', null, T.turnAsk(T.join([...new Set(names)]))));
+    if (old.some((j) => cropOf(j).dry)) box.append(el('p', 'muted small', T.turnGrass));
+    box.append(row);
   }
 
   // ---------- lembretes ----------
   function jobs() {
     const box = $('dy-jobs');
     box.replaceChildren();
-    const list = st.jobs.slice().sort((a, b) => a.ready - b.ready);
+    const over = (j) => (j.kind === 'crop' && !cropLook(j).n ? 1 : 0);
+    const list = st.jobs.slice().sort((a, b) => over(a) - over(b) || a.ready - b.ready);
     if (!list.length) box.append(el('p', 'muted', T.noReminders));
     for (const j of list) {
+      if (j.kind === 'crop') { box.append(cropRow(j)); continue; }
       const due = j.ready <= view;
       const row = el('div', 'job' + (due ? ' job-due' : ''));
-      const ic = el('span', 'art art-m', j.kind === 'tool' ? '⚒️' : j.kind === 'crop' ? '🌱' : j.kind === 'animal' ? ANIMAL[j.what].icon : '📝');
+      const ic = el('span', 'art art-m', j.kind === 'tool' ? '⚒️' : j.kind === 'animal' ? ANIMAL[j.what].icon : '📝');
       if (j.art) ic.dataset.art = j.art;
       const tx = el('span', 'ev-text');
       let title;
       if (j.kind === 'tool') title = due ? T.toolReady(j.name) : T.toolWait(j.name, when(j.ready));
-      else if (j.kind === 'crop') title = due ? T.cropReady(j.name) : T.cropWait(j.name, when(j.ready));
       else if (j.kind === 'animal') title = `${due ? T.animalDue[j.what] : T.animalWait[j.what]}${j.name ? ` (${j.name})` : ''}${due ? '' : ` · ${when(j.ready)}`}`;
       else title = due ? j.name : `${j.name} · ${when(j.ready)}`;
-      // plantação e ferramenta abrem a página do item
+      // a ferramenta abre a página do item
       const item = /^item:(\d+)$/.exec(j.art || '')?.[1];
       const head = el(item ? 'a' : 'strong', item ? 'job-link' : null, title);
       if (item) head.href = D.itemHref.replace('ID', item);
       tx.append(head);
       if (j.kind === 'tool' && j.cost) tx.append(el('small', 'muted', j.cost));
-      if (j.dies) tx.append(el('small', 'warn', T.cropDies));
-      else if (j.kind === 'crop' && j.regrow && j.last != null) {
-        const left = Math.floor((j.last - j.ready) / j.regrow) + 1;
-        if (left >= 1) tx.append(el('small', 'muted', T.harvestsLeft(left)));
-      }
       const next = due && j.kind === 'animal' && ANIMAL[j.what].next;
       const btn = el('button', 'chip', due ? '✓ ' + T.done : T.remove);
       btn.type = 'button';
       btn.addEventListener('click', () => {
-        if (due && j.kind === 'crop' && j.regrow && (j.house || j.last == null || j.ready < j.last)) {
-          j.ready = Math.max(view, j.ready) + j.regrow;
-          if (j.last == null && !j.house) j.dies = parts(j.ready).s !== parts(j.from).s;
-        }
-        else st.jobs = st.jobs.filter((x) => x !== j);
+        st.jobs = st.jobs.filter((x) => x !== j);
         save(); jobs(); cal();
       });
       row.append(ic, tx);
@@ -161,28 +235,85 @@ export function initDiary() {
     }
     paintArt(box);
   }
+  // uma colheita atrasada empurra as próximas
+  const cropLook = (j) => outlook(cropOf(j), { ...j, ready: Math.max(j.ready, view) });
+  // dá para plantar de novo no dia da colheita? E a loja vende nesse dia?
+  function replant(c, day, end) {
+    if (c.regrow || day + c.days > end) return null;
+    const shop = D.places[c.shop];
+    if (isOpen(c.shop, day, isHoliday)) return { text: T.replantOk(dayName(day), shop, label(day + c.days)) };
+    const by = lastOpen(c.shop, day - 1, isHoliday, view);
+    if (by != null) return { warn: true, text: T.replantEarly(dayName(day), shop, dayName(by)) };
+    const next = nextOpen(c.shop, day, isHoliday);
+    return { warn: true, text: next + c.days > end ? T.replantNo(shop, dayName(next)) : T.replantLate(shop, dayName(next)) };
+  }
+  function cropRow(j) {
+    const c = cropOf(j), o = cropLook(j), due = o.n > 0 && j.ready <= view, dead = view > o.end;
+    const row = el('div', 'job job-wrap' + (due ? ' job-due' : o.n ? '' : ' job-over'));
+    const ic = el('span', 'art art-m', '🌱'); if (c.art) ic.dataset.art = c.art;
+    const tx = el('span', 'ev-text');
+    const head = el('a', 'job-link', dead ? T.cropGone(c.name) : due ? T.cropReady(c.name) : o.n ? T.cropWait(c.name, when(j.ready)) : c.name);
+    head.href = D.itemHref.replace('ID', c.game);
+    tx.append(head);
+    const say = (t, cls = 'muted') => tx.append(el('small', cls, t));
+    if (dead) { /* o título já diz */ }
+    else if (!o.n) j.got ? say(`✅ ${T.cropOver}`, 'ok') : say(T.cropDies, 'warn');
+    else {
+      if (c.regrow && o.n > 1 && o.n < Infinity) say(T.harvestsLeft(o.n, label(o.last)));
+      else if (c.regrow && o.n === 1) say(T.harvestsLeft(1));
+      if (c.dry) say(T.noWater);
+      else if (o.n === Infinity) say(c.regrow ? T.houseEvery(c.regrow) : T.waterUntil(label(j.ready - 1)));
+      else if (view > o.water) say(`✅ ${T.stopWater}`, 'ok');
+      else say(due ? T.waterToday(label(o.water)) : T.waterUntil(label(o.water)));
+      const again = j.house ? null : replant(c, Math.max(j.ready, view), o.end);
+      if (again) say(again.text, again.warn ? 'warn' : 'muted');
+    }
+    if (j.house) say(`🏠 ${T.inHouseShort}`);
+    row.append(ic, tx);
+    const btns = el('span', 'job-btns');
+    const button = (text, act) => { const b = el('button', 'chip', text); b.type = 'button'; b.addEventListener('click', () => { act(); save(); jobs(); cal(); }); btns.append(b); };
+    const drop = () => { st.jobs = st.jobs.filter((x) => x !== j); };
+    if (due && j.ready <= st.now) {
+      const day = Math.max(j.ready, Math.min(view, st.now));
+      button(`✓ ${T.picked}`, () => { if (c.regrow) { j.ready = day + c.regrow; j.got = (j.got || 0) + 1; } else drop(); });
+      if (!c.regrow && day + c.days <= o.end) button(T.pickedAgain, () => { j.from = day; j.ready = day + c.days; });
+    }
+    button(T.remove, drop);
+    row.append(btns);
+    return row;
+  }
+  // dias em que o calendário marca a plantação: a próxima colheita e as seguintes que ainda cabem
+  function cropDays(j) {
+    const c = cropOf(j), o = outlook(c, j);
+    const n = o.n === Infinity ? (c.regrow ? 15 : 1) : o.n;
+    return Array.from({ length: n }, (_, i) => j.ready + i * (c.regrow || 0));
+  }
   function toolReady(from) {
     let n = from + 3;
     while (parts(n).wd === 4 || isHoliday(n)) n++;
     return n;
   }
-  // plano de uma plantação: colheitas até o fim da estação (na estufa não há limite)
-  function plan(c, from, house) {
-    const end = from - (from % 30) + 29, first = from + c.days;
-    if (house) return { first, n: Infinity, last: null };
-    if (first > end) return { first, n: 0, last: null, left: end - from + 1 };
-    const n = c.regrow ? 1 + Math.floor((end - first) / c.regrow) : 1;
-    return { first, n, last: first + (n - 1) * (c.regrow || 0) };
+  // o que o formulário descreve: plantada hoje, em outro dia, já adulta (colhida no dia tal) ou madura
+  function cropJob() {
+    const f = forms.crop.elements, c = D.crops.find((x) => x.id === f.crop.value);
+    if (!c) return null;
+    const mode = f.mode.value, day = mode === 'past' || mode === 'adult' ? seasonOf(st.now) * 30 + Number(f.day.value) - 1 : st.now;
+    const ready = mode === 'ripe' ? st.now : day + (mode === 'adult' ? c.regrow : c.days);
+    return { c, mode, job: { kind: 'crop', crop: c.id, name: c.name, art: c.art, from: day, ready, house: f.house.checked || c.seasons.includes(-1), got: mode === 'adult' ? 1 : 0 } };
   }
-  function planText(c, from, house) {
-    const p = plan(c, from, house), out = [];
-    if (house) return [T.planHouse(label(p.first), c.regrow)];
-    if (!p.n) return [T.planNo(c.days, p.left)];
-    if (!c.regrow) out.push(T.planOne(parts(p.first).d));
-    else if (p.n === 1) out.push(T.planFew(parts(p.first).d));
-    else out.push(T.planMany(parts(p.first).d, p.n, parts(p.last).d));
-    if (c.price && c.seed) { const bag = 9 * p.n * c.price; out.push(T.planMoney(bag, c.seed, bag - c.seed)); }
-    if (c.regrow) out.push(T.planStop(parts(p.last).d));
+  function planText({ c, mode, job }) {
+    const out = [], late = job.ready < st.now, ready = Math.max(job.ready, st.now), end = job.house ? Infinity : endOf(c, job.from);
+    const h = harvests(c, ready, end);
+    if (job.house) return [T.planHouse(label(ready), c.regrow)];
+    if (!h.n) return [mode === 'adult' ? T.adultNone : T.planNo(c.days, end - job.from)];
+    if (mode === 'ripe' || late) out.push(T.planRipe);
+    if (!c.regrow) { if (mode !== 'ripe' && !late) out.push(T.planOne(label(h.first))); }
+    else if (h.n === 1) out.push(mode === 'today' ? T.planFew(label(h.first)) : T.planLast(label(h.first)));
+    else out.push(T.planMany(label(h.first), h.n, label(h.last)));
+    if (mode === 'today' && c.price && c.seed && !c.luck) { const bag = TILES * h.n * c.price; out.push(T.planMoney(bag, c.seed, bag - c.seed)); }
+    out.push(c.dry ? T.noWater : h.last > st.now ? T.planStop(label(h.last - 1)) : `✅ ${T.stopWater}`);
+    const again = replant(c, ready, end);
+    if (again) out.push(again.text);
     return out;
   }
   const forms = { tool: $('f-tool'), crop: $('f-crop'), animal: $('f-animal'), custom: $('f-custom') };
@@ -191,7 +322,7 @@ export function initDiary() {
   T.levels.forEach((l, i) => lSel.append(new Option(l, String(i))));
   const showCost = () => { $('f-tool-cost').textContent = T.toolCost(COST[lSel.value], D.ores[lSel.value]); };
   lSel.addEventListener('change', showCost); showCost();
-  const hBox = forms.crop.elements.house;
+  const hBox = forms.crop.elements.house, mSel = forms.crop.elements.mode, dSel = forms.crop.elements.day;
   function cropOptions() {
     cSel.replaceChildren();
     const s = parts(st.now).s, house = hBox.checked;
@@ -200,9 +331,26 @@ export function initDiary() {
   }
   function showPlan() {
     const c = D.crops.find((x) => x.id === cSel.value), box = $('f-crop-plan');
-    box.replaceChildren(...(c ? planText(c, st.now, hBox.checked || c.seasons.includes(-1)) : []).map((t) => el('p', null, t)));
+    // só quem renasce tem "última colheita"
+    const adult = mSel.querySelector('[value=adult]');
+    adult.disabled = adult.hidden = !c?.regrow;
+    if (adult.disabled && mSel.value === 'adult') mSel.value = 'today';
+    const back = mSel.value === 'past' || mSel.value === 'adult';
+    $('f-crop-day').hidden = !back;
+    $('f-crop-day-label').textContent = mSel.value === 'adult' ? T.dayPicked : T.dayPlanted;
+    const plan = cropJob();
+    box.replaceChildren(...(plan ? planText(plan) : []).map((t) => el('p', null, t)));
   }
-  cSel.addEventListener('change', showPlan);
+  function openCrop(id) {
+    Object.values(forms).forEach((f) => (f.hidden = true));
+    mSel.value = 'today'; hBox.checked = false;
+    const today = parts(st.now).d;
+    dSel.replaceChildren(...Array.from({ length: today }, (_, i) => new Option(String(today - i), String(today - i))));
+    cropOptions();
+    if (id) { cSel.value = id; showPlan(); }
+    forms.crop.hidden = false;
+  }
+  [cSel, mSel, dSel].forEach((x) => x.addEventListener('change', showPlan));
   hBox.addEventListener('change', cropOptions);
   const aSel = forms.animal.elements.what;
   Object.keys(ANIMAL).forEach((k) => aSel.append(new Option(T.animals[k], k)));
@@ -213,7 +361,7 @@ export function initDiary() {
   aSel.addEventListener('change', animalPlan);
   root.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => {
     Object.values(forms).forEach((f) => (f.hidden = true));
-    if (b.dataset.open === 'crop') cropOptions();
+    if (b.dataset.open === 'crop') return openCrop();
     if (b.dataset.open === 'animal') animalPlan();
     forms[b.dataset.open].hidden = false;
   }));
@@ -226,11 +374,9 @@ export function initDiary() {
   });
   forms.crop.addEventListener('submit', (e) => {
     e.preventDefault();
-    const c = D.crops.find((x) => x.id === cSel.value);
-    if (!c) return;
-    const ready = st.now + c.days, house = hBox.checked || c.seasons.includes(-1);
-    const p = plan(c, st.now, house);
-    st.jobs.push({ kind: 'crop', name: c.name, art: c.art, from: st.now, ready, regrow: c.regrow, house, dies: !p.n, last: p.last });
+    const plan = cropJob();
+    if (!plan) return;
+    st.jobs.push(plan.job);
     forms.crop.hidden = true; save(); jobs(); cal();
   });
   forms.animal.addEventListener('submit', (e) => {
@@ -355,6 +501,7 @@ export function initDiary() {
     T.wd.forEach((w, i) => grid.append(el('span', 'cal-wd' + (i === 0 ? ' sun' : i === 6 ? ' sat' : ''), w)));
     for (let i = 0; i < parts(first).wd; i++) grid.append(el('span', 'cal-empty'));
     const g = girl();
+    const picks = new Set(st.jobs.flatMap((j) => (j.kind === 'crop' ? cropDays(j) : [j.ready])));
     const hearts = new Set(specialDays(g, first, 60).map((s) => s.n));
     for (let d = 1; d <= 30; d++) {
       const n = first + d - 1;
@@ -366,7 +513,7 @@ export function initDiary() {
       if (festOn(p.s, d).length) b.classList.add('cal-fest');
       if (bdayOn(p.s, d).length) dots.append(el('span', 'dot dot-b'));
       if (hearts.has(n)) dots.append(el('span', 'dot dot-h'));
-      if (st.jobs.some((j) => j.ready === n) || (st.todo[n] || []).length) dots.append(el('span', 'dot dot-r'));
+      if (picks.has(n) || (st.todo[n] || []).length) dots.append(el('span', 'dot dot-r'));
       b.append(dots);
       if (n === st.now) b.classList.add('cal-today');
       if (n === view) b.classList.add('cal-view');
@@ -381,7 +528,7 @@ export function initDiary() {
   }
 
   // ---------- navegação ----------
-  function draw() { head(); events(); jobs(); todo(); partner(); cal(); paintArt(root); }
+  function draw() { head(); turn(); best(); events(); jobs(); todo(); partner(); cal(); paintArt(root); }
   $('dy-sleep').addEventListener('click', () => {
     const from = st.now;
     const left = (st.todo[from] || []).filter((i) => !i.done);
