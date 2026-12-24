@@ -118,8 +118,12 @@ main { max-width: 920px; margin: 0 auto; padding: 16px 14px 24px; }
   padding: 14px;
   box-shadow: inset 0 0 0 2px var(--paper-2), 0 3px 0 var(--wood-dark);
 }
-main > h1, main > p.muted, main > h2, main > p:not([class]), .cat-block > h2, .season-block > h2 {
-  background: rgba(253, 245, 220, .9); display: table; padding: 2px 12px; border-radius: 10px;
+/* textos fora das janelas ganham uma placa, senão somem no fundo do jogo importado */
+main > h1, main > p.muted, main > h2, main > h3, main > p:not([class]), main > section:not(.card) > h2, .cat-block > h2, .season-block > h2 {
+  background: var(--paper); display: table; padding: 2px 12px; border-radius: 10px;
+}
+main > h1, main > h2, main > h3, main > section:not(.card) > h2, .cat-block > h2, .season-block > h2 {
+  border: 2px solid var(--wood); padding: 4px 14px;
 }
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .tile { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; transition: transform .08s; }
@@ -157,7 +161,7 @@ th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line
 .today { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
 .today select { font: inherit; font-weight: 600; padding: 6px 8px; border-radius: 10px; border: 2px solid var(--wood); background: #fffaf0; color: var(--ink); }
 .today-card .tile { box-shadow: none; border-width: 2px; border-color: var(--line); background: #fffaf0; }
-.foot { margin-top: 24px; font-size: .82rem; color: var(--muted); background: rgba(253, 245, 220, .9); padding: 6px 10px; border-radius: 10px; }
+.foot { margin-top: 24px; font-size: .82rem; color: var(--muted); background: var(--paper); padding: 6px 10px; border-radius: 10px; }
 
 /* Itens */
 .item-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
