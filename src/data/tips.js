@@ -9,6 +9,7 @@ const GODDESS = 'https://harvestmoon.fandom.com/wiki/Harvest_Goddess_(BTN)';
 const CRIT = 'https://criticalhits.com.br/dicas/harvest-moon-back-to-nature-cheats-codigos-dicas-e-desbloqueaveis/';
 const FOGU = 'https://www.fogu.com/hm/btn/randomevents.php';
 const GAMEFAQS = 'https://gamefaqs.gamespot.com/ps/446412-harvest-moon-back-to-nature/cheats';
+const HENDRA = 'https://hendranak90.blogspot.com/2012/11/animals-harvest-moon-back-to-nature.html';
 const REFARMED = 'https://github.com/d4rksp4rt4n/HMBTN-ReFarmed';
 
 export const MYTHS = [
@@ -24,6 +25,10 @@ export const MYTHS = [
     pt: ["Um segundo cavalo", "Não dá para ter dois cavalos ao mesmo tempo. Só dá para receber outro se o seu for levado."],
     en: ["A second horse", "You cannot keep two horses at once. You can only get another one if yours was taken away."],
     es: ["Un segundo caballo", "No se pueden tener dos caballos a la vez. Solo recibes otro si se llevaron el tuyo."] },
+  { id: 'brush', verdict: 'false', src: HENDRA,
+    pt: ['Escovar a vaca e a ovelha aumenta o carinho', 'O animal faz a animação feliz, mas o jogo não soma nada. O que conta é conversar, dar comida e deixar no sol. A escova só funciona com o cavalo.'],
+    en: ['Brushing cows and sheep raises affection', 'The animal plays its happy animation, but the game adds nothing. Talking, feeding and sunny days are what count. The brush only works on the horse.'],
+    es: ['Cepillar a la vaca y la oveja sube el cariño', 'El animal hace la animación feliz, pero el juego no suma nada. Lo que cuenta es hablarle, darle de comer y los días de sol. El cepillo solo funciona con el caballo.'] },
   { id: 'ice', verdict: 'false', src: SUPER,
     pt: ['Gelo', 'Dizia-se que dava para fazer ou achar gelo no inverno. Não existe esse item.'],
     en: ['Ice', 'People said you could make or find ice in winter. There is no such item.'],

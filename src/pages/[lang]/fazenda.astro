@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
 import ItemChip from '../../components/ItemChip.astro';
+import { ANIMALS } from '../../data/animals.js';
 import { FARM } from '../../data/guides.js';
 import { catName, catArt, cat, L, langPaths, tastesFor, dateLabel } from '../../lib/site.js';
 export const getStaticPaths = langPaths;
@@ -39,6 +40,7 @@ import Ico from '../../components/Ico.astro';
   <p class="small muted shot-hint"><a href={L(lang, 'importar')}>{x.illHint}</a></p>
   <h2 id="animais"><Ico n="animais" /> {x.animalsTitle}</h2>
   <div class="card"><ul style="margin:0;padding-left:1.2em">{x.animals.map((a) => <li>{a}</li>)}</ul></div>
+  <a class="card import-cta" style="margin-top:12px" href={L(lang, 'animais')}><Ico n="dica" /> {ANIMALS[lang].title}</a>
   {(['chicken', 'cow', 'sheep']).map((k) => (
     <>
       <h3 style="margin-top:14px">{x[k]}</h3>

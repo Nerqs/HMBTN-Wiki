@@ -178,7 +178,7 @@ export const FARM = {
       },
       animalsTitle: 'Animais',
       animals: [
-        'Todo dia: converse, escove e alimente. Animais felizes dão produtos maiores, que valem mais.',
+        'Todo dia: alimente todos e converse com as vacas e ovelhas. Tire da chuva. Animais felizes dão produtos maiores, que valem mais.',
         'As galinhas são da Granja de galinhas (Lillia e Rick); vacas e ovelhas, do Rancho Yodel (Barley e May).',
         'Ganhar o festival da vaca, da ovelha ou das galinhas faz o animal dar produtos de ouro.',
         'As máquinas de maionese, queijo e lã precisam da Adamantita da Mina de inverno e das ampliações de galinheiro ou celeiro.',
@@ -220,7 +220,7 @@ export const FARM = {
       },
       animalsTitle: 'Animals',
       animals: [
-        'Every day: talk to them, brush them and feed them. Happy animals give bigger products that are worth more.',
+        'Every day: feed them all and talk to the cows and sheep. Keep them out of the rain. Happy animals give bigger products that are worth more.',
         'Chickens come from the Poultry Farm (Lillia and Rick); cows and sheep from Yodel Ranch (Barley and May).',
         'Winning the cow, sheep or chicken festival makes that animal give golden products.',
         'The mayonnaise, cheese and yarn makers need Adamantite from the Winter Mine and the coop or barn extension.',
@@ -262,7 +262,7 @@ export const FARM = {
       },
       animalsTitle: 'Animales',
       animals: [
-        'Cada día: háblales, cepíllalos y dales de comer. Los animales felices dan productos más grandes, que valen más.',
+        'Cada día: dales de comer a todos y habla con las vacas y ovejas. Sácalos de la lluvia. Los animales felices dan productos más grandes, que valen más.',
         'Las gallinas son de la Granja avícola (Lillia y Rick); vacas y ovejas, del Rancho Yodel (Barley y May).',
         'Ganar el festival de la vaca, de la oveja o de las gallinas hace que el animal dé productos de oro.',
         'Las máquinas de mayonesa, queso y lana necesitan Adamantita de la Mina de invierno y la ampliación del gallinero o del establo.',
